@@ -10,6 +10,11 @@
 
 ## Version History
 
+### v6.7.0 - 2026-11-29
+
+- :rocket: Increase number of style options for ESRI Feature Server to MapLibre Style conversion
+- :white_check_mark: Add tests for new style options
+
 ### v6.6.0 - 2026-06-26
 
 - :rocket: Only require extent when using `BBOX` fetch method

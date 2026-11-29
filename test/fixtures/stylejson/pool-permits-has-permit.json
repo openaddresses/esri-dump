@@ -1,0 +1,66 @@
+{
+ "url": "https://sampleserver6.arcgisonline.com/arcgis/rest/services/PoolPermits/FeatureServer/1",
+ "name": "Has Permit",
+ "geometryType": "esriGeometryPolygon",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "apn",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "address",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "pool_permit",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "has_pool",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Shape__Area",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Shape__Length",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSFS",
+    "style": "esriSFSBackwardDiagonal",
+    "color": [
+     255,
+     255,
+     0,
+     255
+    ],
+    "outline": {
+     "type": "esriSLS",
+     "style": "esriSLSSolid",
+     "color": [
+      255,
+      255,
+      0,
+      255
+     ],
+     "width": 2
+    }
+   }
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": null
+ }
+}

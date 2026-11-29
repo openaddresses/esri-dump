@@ -1,0 +1,70 @@
+{
+ "url": "https://sampleserver6.arcgisonline.com/arcgis/rest/services/LocalGovernment/Recreation/FeatureServer/2",
+ "name": "Recreational Area",
+ "geometryType": "esriGeometryPolygon",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "website",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "rank",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "classification",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Shape__Area",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Shape__Length",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "globalid",
+   "type": "esriFieldTypeGlobalID"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSFS",
+    "style": "esriSFSSolid",
+    "color": [
+     115,
+     178,
+     115,
+     255
+    ],
+    "outline": {
+     "type": "esriSLS",
+     "style": "esriSLSNull",
+     "color": [
+      110,
+      110,
+      110,
+      255
+     ],
+     "width": 0
+    }
+   }
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": null
+ }
+}

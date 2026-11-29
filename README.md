@@ -47,6 +47,48 @@ esri.on('error', (err) => {
 const tilejson = await esri.tilejson();
 ```
 
+### MapLibre Style
+
+`stylejson()` converts the layer's `drawingInfo` into a [MapLibre Style](https://maplibre.org/maplibre-style-spec/).
+
+```js
+const style = await esri.stylejson({
+    source: 'esri',           // source name used by the layers (default: esri)
+    sourceLayer: 'out',       // vector tile layer name (default: out)
+    tiles: ['https://example.com/{z}/{x}/{y}.mvt']
+});
+```
+
+| ESRI | MapLibre |
+| ---- | -------- |
+| Simple, unique value & class breaks renderers | `circle`, `line`, `fill` & `symbol` layers with `match` / `case` expressions |
+| Heatmap renderer | `heatmap` layer (intensity is approximate) |
+| `colorInfo`, `sizeInfo`, `transparencyInfo` & `rotationInfo` visual variables on a field | `interpolate` expressions |
+| Picture markers & fills, non-circle markers, hatched fills | `icon-image` / `fill-pattern` referencing `metadata["esri:sprites"]` |
+| `labelingInfo` label expressions, `where`, placement & scale range | `symbol` layers with `text-field`, `filter`, `minzoom` & `maxzoom` |
+| Layer `minScale` / `maxScale` & `transparency` | `minzoom` / `maxzoom` & opacity |
+
+The style does not include `glyphs`, so MapLibre GL JS (5.11+) draws labels with locally installed fonts:
+`text-font` is `["<family> <Bold|Italic|Regular>", "<family>"]` using the font family named by the ESRI
+text symbol. To use a glyph server instead, set `style.glyphs` and pass a `fontstack` function that maps an
+ESRI font to the fontstacks it serves.
+
+The style does not include a `sprite`. Every image a layer references is listed in `metadata["esri:sprites"]`
+as `{ id, contentType, width, height, imageData | url }` where `width` & `height` are the size in pixels the
+image should be displayed at. Generated marker & hatch images are SVG.
+
+```js
+for (const sprite of style.metadata['esri:sprites'] || []) {
+    const img = new Image();
+    img.src = sprite.url || `data:${sprite.contentType};base64,${sprite.imageData}`;
+    await img.decode();
+    map.addImage(sprite.id, await createImageBitmap(img), { pixelRatio: img.naturalWidth / sprite.width });
+}
+```
+
+Anything that could not be converted, such as Arcade driven renderers, multi-statement Arcade labels or
+CIM symbols, is listed in `metadata["esri:warnings"]`.
+
 ## Command Line
 
 Streams a geojson feature collection to stdout

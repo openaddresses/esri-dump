@@ -1,0 +1,1711 @@
+{
+ "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Census_2020_Redistricting_Tracts/FeatureServer/0",
+ "name": "Tracts",
+ "geometryType": "esriGeometryPolygon",
+ "minScale": 763344,
+ "maxScale": 92241,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "GEOID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "NAME",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "County_Name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "State_Name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "P0010001",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010002",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010003",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010004",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010005",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010006",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010007",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010008",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010009",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010010",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010011",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010012",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010013",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010014",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010015",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010016",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010017",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010018",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010019",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010020",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010021",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010022",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010023",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010024",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010025",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010026",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010027",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010028",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010029",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010030",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010031",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010032",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010033",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010034",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010035",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010036",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010037",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010038",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010039",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010040",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010041",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010042",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010043",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010044",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010045",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010046",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010047",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010048",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010049",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010050",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010051",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010052",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010053",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010054",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010055",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010056",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010057",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010058",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010059",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010060",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010061",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010062",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010063",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010064",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010065",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010066",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010067",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010068",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010069",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010070",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0010071",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020002",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020003",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020004",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020005",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020006",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020007",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020008",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020009",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020010",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020011",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020012",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020013",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020014",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020015",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020016",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020017",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020018",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020019",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020020",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020021",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020022",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020023",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020024",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020025",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020026",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020027",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020028",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020029",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020030",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020031",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020032",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020033",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020034",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020035",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020036",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020037",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020038",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020039",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020040",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020041",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020042",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020043",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020044",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020045",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020046",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020047",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020048",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020049",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020050",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020051",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020052",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020053",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020054",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020055",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020056",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020057",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020058",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020059",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020060",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020061",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020062",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020063",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020064",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020065",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020066",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020067",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020068",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020069",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020070",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020071",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020072",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0020073",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030001",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030002",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030003",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030004",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030005",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030006",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030007",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030008",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030009",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030010",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030011",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030012",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030013",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030014",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030015",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030016",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030017",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030018",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030019",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030020",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030021",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030022",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030023",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030024",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030025",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030026",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030027",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030028",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030029",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030030",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030031",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030032",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030033",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030034",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030035",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030036",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030037",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030038",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030039",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030040",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030041",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030042",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030043",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030044",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030045",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030046",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030047",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030048",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030049",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030050",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030051",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030052",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030053",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030054",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030055",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030056",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030057",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030058",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030059",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030060",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030061",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030062",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030063",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030064",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030065",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030066",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030067",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030068",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030069",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030070",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0030071",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040002",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040003",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040004",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040005",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040006",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040007",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040008",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040009",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040010",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040011",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040012",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040013",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040014",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040015",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040016",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040017",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040018",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040019",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040020",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040021",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040022",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040023",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040024",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040025",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040026",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040027",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040028",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040029",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040030",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040031",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040032",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040033",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040034",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040035",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040036",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040037",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040038",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040039",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040040",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040041",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040042",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040043",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040044",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040045",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040046",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040047",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040048",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040049",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040050",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040051",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040052",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040053",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040054",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040055",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040056",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040057",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040058",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040059",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040060",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040061",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040062",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040063",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040064",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040065",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040066",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040067",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040068",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040069",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040070",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040071",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040072",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0040073",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "H0010001",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "H0010002",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "H0010003",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0050001",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0050002",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0050003",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0050004",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0050005",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0050006",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0050007",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0050008",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0050009",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "P0050010",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "PCT_P0030001",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "PCT_P0020002",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "PCT_P0020005",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "PCT_P0020006",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "PCT_P0020007",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "PCT_P0020008",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "PCT_P0020009",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "PCT_P0020010",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "PCT_P0020011",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "PCT_H0010002",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "PCT_H0010003",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "SUMLEV",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "REGION",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "DIVISION",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "STATE",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "STATENS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "COUNTY",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "COUNTYCC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "COUNTYNS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "COUSUB",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "COUSUBCC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "COUSUBNS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SUBMCD",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SUBMCDCC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SUBMCDNS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ESTATE",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ESTATECC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ESTATENS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "CONCIT",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "CONCITCC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "CONCITNS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "PLACE",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "PLACECC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "PLACENS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "TRACT",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AIANHH",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AIHHTLI",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AIANHHFP",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AIANHHCC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AIANHHNS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AITS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AITSFP",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AITSCC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AITSNS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "TTRACT",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ANRC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ANRCCC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ANRCNS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "CBSA",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "MEMI",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "CSA",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "METDIV",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "NECTA",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "NMEMI",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "CNECTA",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "NECTADIV",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "CBSAPCI",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "NECTAPCI",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "UA",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "UATYPE",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "UR",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "CD116",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SLDU18",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SLDL18",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "VTD",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "VTDI",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ZCTA",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SDELM",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SDSEC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SDUNI",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "PUMA",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AREALAND",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AREAWATR",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "AWATER",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "ALAND",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "INTPTLON",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "INTPTLAT",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "BASENAME",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FUNCSTAT",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "GCUNI",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POP100",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "HU100",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "PARTFLAG",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "UGA",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Shape__Area",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Shape__Length",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "visualVariables": [
+    {
+     "type": "sizeInfo",
+     "field": "P0010001",
+     "valueExpression": null,
+     "valueUnit": "unknown",
+     "minSize": {
+      "type": "sizeInfo",
+      "expression": "view.scale",
+      "valueExpression": "$view.scale",
+      "stops": [
+       {
+        "value": 4513,
+        "size": 12
+       },
+       {
+        "value": 92241,
+        "size": 12
+       },
+       {
+        "value": 577791,
+        "size": 3.75
+       },
+       {
+        "value": 763344,
+        "size": 3
+       }
+      ]
+     },
+     "maxSize": {
+      "type": "sizeInfo",
+      "expression": "view.scale",
+      "valueExpression": "$view.scale",
+      "stops": [
+       {
+        "value": 4513,
+        "size": 60
+       },
+       {
+        "value": 92241,
+        "size": 60
+       },
+       {
+        "value": 577791,
+        "size": 37.5
+       },
+       {
+        "value": 763344,
+        "size": 37.5
+       }
+      ]
+     },
+     "minDataValue": 3900,
+     "maxDataValue": 14000
+    },
+    {
+     "type": "transparencyInfo",
+     "field": "P0010001",
+     "stops": [
+      {
+       "value": 0,
+       "transparency": 100
+      },
+      {
+       "value": 1,
+       "transparency": 0
+      }
+     ],
+     "legendOptions": {
+      "showLegend": false
+     }
+    },
+    {
+     "type": "sizeInfo",
+     "target": "outline",
+     "expression": "view.scale",
+     "valueExpression": "$view.scale",
+     "stops": [
+      {
+       "size": 1.5,
+       "value": 43864
+      },
+      {
+       "size": 0.75,
+       "value": 137075
+      },
+      {
+       "size": 0.375,
+       "value": 548299
+      },
+      {
+       "size": 0,
+       "value": 1096597
+      }
+     ]
+    }
+   ],
+   "type": "classBreaks",
+   "field": "P0010001",
+   "backgroundFillSymbol": {
+    "color": [
+     255,
+     255,
+     255,
+     54
+    ],
+    "outline": {
+     "color": [
+      41,
+      136,
+      126,
+      191
+     ],
+     "width": 0.75,
+     "type": "esriSLS",
+     "style": "esriSLSSolid"
+    },
+    "type": "esriSFS",
+    "style": "esriSFSSolid"
+   },
+   "minValue": -9007199254740991,
+   "classBreakInfos": [
+    {
+     "symbol": {
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriPMS",
+      "url": "59300835-f460-4a12-875d-c1d577326399",
+      "imageData": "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",
+      "contentType": "image/png",
+      "width": 9,
+      "height": 9
+     },
+     "classMaxValue": 9007199254740991
+    }
+   ]
+  },
+  "transparency": 0
+ }
+}

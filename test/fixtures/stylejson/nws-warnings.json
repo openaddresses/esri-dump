@@ -1,0 +1,373 @@
+{
+ "url": "https://mapservices.weather.noaa.gov/eventdriven/rest/services/WWA/watch_warn_adv/MapServer/0",
+ "name": "CurrentWarnings",
+ "geometryType": "esriGeometryPolygon",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "prod_type",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "msg_type",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "phenom",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "url",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "expiration",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "onset",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ends",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "issuance",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "sig",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "wfo",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "event",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "idp_filedate",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "idp_ingestdate",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "cap_id",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "shape",
+   "type": "esriFieldTypeGeometry"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "uniqueValue",
+   "field1": "phenom",
+   "field2": "sig",
+   "uniqueValueGroups": [
+    {
+     "heading": "",
+     "classes": [
+      {
+       "label": "Flash Flood Warning",
+       "description": "Flash Flood Warning",
+       "symbol": {
+        "type": "esriSFS",
+        "style": "esriSFSSolid",
+        "color": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "outline": {
+         "type": "esriSLS",
+         "style": "esriSLSSolid",
+         "color": [
+          57,
+          121,
+          57,
+          255
+         ],
+         "width": 2
+        }
+       },
+       "values": [
+        [
+         "FF",
+         "W"
+        ]
+       ]
+      },
+      {
+       "label": "Severe Thunderstorm Warning",
+       "description": "Severe Thunderstorm Warning",
+       "symbol": {
+        "type": "esriSFS",
+        "style": "esriSFSSolid",
+        "color": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "outline": {
+         "type": "esriSLS",
+         "style": "esriSLSSolid",
+         "color": [
+          255,
+          255,
+          0,
+          255
+         ],
+         "width": 2
+        }
+       },
+       "values": [
+        [
+         "SV",
+         "W"
+        ]
+       ]
+      },
+      {
+       "label": "Snow Squall Warning",
+       "description": "Snow Squall Warning",
+       "symbol": {
+        "type": "esriSFS",
+        "style": "esriSFSSolid",
+        "color": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "outline": {
+         "type": "esriSLS",
+         "style": "esriSLSSolid",
+         "color": [
+          199,
+          21,
+          133,
+          255
+         ],
+         "width": 2
+        }
+       },
+       "values": [
+        [
+         "SQ",
+         "W"
+        ]
+       ]
+      },
+      {
+       "label": "Special Marine Warning",
+       "description": "Special Marine Warning",
+       "symbol": {
+        "type": "esriSFS",
+        "style": "esriSFSSolid",
+        "color": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "outline": {
+         "type": "esriSLS",
+         "style": "esriSLSSolid",
+         "color": [
+          230,
+          152,
+          0,
+          255
+         ],
+         "width": 2
+        }
+       },
+       "values": [
+        [
+         "MA",
+         "W"
+        ]
+       ]
+      },
+      {
+       "label": "Tornado Warning",
+       "description": "Tornado Warning",
+       "symbol": {
+        "type": "esriSFS",
+        "style": "esriSFSSolid",
+        "color": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "outline": {
+         "type": "esriSLS",
+         "style": "esriSLSSolid",
+         "color": [
+          255,
+          0,
+          0,
+          255
+         ],
+         "width": 2
+        }
+       },
+       "values": [
+        [
+         "TO",
+         "W"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "uniqueValueInfos": [
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        57,
+        121,
+        57,
+        255
+       ],
+       "width": 2
+      }
+     },
+     "value": "FF,W",
+     "label": "Flash Flood Warning"
+    },
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        255,
+        255,
+        0,
+        255
+       ],
+       "width": 2
+      }
+     },
+     "value": "SV,W",
+     "label": "Severe Thunderstorm Warning"
+    },
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        199,
+        21,
+        133,
+        255
+       ],
+       "width": 2
+      }
+     },
+     "value": "SQ,W",
+     "label": "Snow Squall Warning"
+    },
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        230,
+        152,
+        0,
+        255
+       ],
+       "width": 2
+      }
+     },
+     "value": "MA,W",
+     "label": "Special Marine Warning"
+    },
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        255,
+        0,
+        0,
+        255
+       ],
+       "width": 2
+      }
+     },
+     "value": "TO,W",
+     "label": "Tornado Warning"
+    }
+   ],
+   "fieldDelimiter": ","
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": null
+ }
+}

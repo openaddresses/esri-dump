@@ -1,0 +1,79 @@
+{
+ "url": "https://sampleserver6.arcgisonline.com/arcgis/rest/services/USA/MapServer/2",
+ "name": "States",
+ "geometryType": "esriGeometryPolygon",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "ss6.gdb.States.area",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "state_name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "sub_region",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "state_abbr",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "pop2000",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "pop00_sqmi",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "shape",
+   "type": "esriFieldTypeGeometry"
+  },
+  {
+   "name": "st_area(shape)",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "st_length(shape)",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSFS",
+    "style": "esriSFSSolid",
+    "color": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "outline": {
+     "type": "esriSLS",
+     "style": "esriSLSSolid",
+     "color": [
+      0,
+      0,
+      0,
+      255
+     ],
+     "width": 1
+    }
+   },
+   "label": "",
+   "description": ""
+  },
+  "transparency": 0,
+  "labelingInfo": null
+ }
+}

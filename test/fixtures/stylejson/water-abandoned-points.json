@@ -1,0 +1,68 @@
+{
+ "url": "https://sampleserver6.arcgisonline.com/arcgis/rest/services/Water_Network/FeatureServer/2",
+ "name": "Water Abandoned Points",
+ "geometryType": "esriGeometryPoint",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "facilityid",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "pointtype",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "installdate",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "abandate",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "material",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "diameter",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "lastupdate",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "lasteditor",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "enabled",
+   "type": "esriFieldTypeSmallInteger"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriPMS",
+    "url": "9403421fd4418cd6ade590e0d26707ef",
+    "imageData": "iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABxklEQVQ4jcXUT0hUQRwH8M+0qyWkqJUQ9IeioEvnyl0PXqIIMiHqFggdOhTZMWgJMrpUUNAtwmsE0kny4CFy1zoEHSIQocsKRV028iCFOR22pz3dpxZBX3gwv5k3H968GSbvHyf//8AYgxDi34OV2IXL6MM+k3IqsYpR3FcI79cPVuJpDGPzspG9uIQLKvGqQri7NljHniBkfj1NuKMSWxTCzWzwRdyGRwm2Jc/QLo530Bwof6U0w/Tc4owbynFMMbxuDOYMog1ac5QPcqBlafjMVo62c+jtIhoE13Aqa8n9SePi9jSWpD3P0E7OTi92HTMZW3SHuTQYYzBpf1L2tK7EkhTbUuVG7MZUGnwup9mGpPy+yolrMNaUNJbA3jCvEj9gB4zW6OtsDD6rpcrom5mVYD1jOA/Dn+nvrO/w75mao1RNdb3SG740BqN7ggHk5iMnpxjo4sSvYzMxy4OPzP5IzUod7jRYDO+U4y1BCeYjDz/Vn4yMKISRbBAKrqtoFQxmMvXVPLXJueXdK8H6jXLFyzhqQQlFlnYfbwS3dXvc6PbJvm2OhHGMm4gd8vZYkJNTdThk/4BVwSQ9oYbamu+tG/zD/ATJcHlq02LOUQAAAABJRU5ErkJggg==",
+    "contentType": "image/png",
+    "width": 15,
+    "height": 15,
+    "angle": 0,
+    "xoffset": 0,
+    "yoffset": 0
+   }
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": null
+ }
+}

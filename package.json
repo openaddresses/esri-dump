@@ -24,6 +24,7 @@
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
+        "@maplibre/maplibre-gl-style-spec": "^27.0.0",
         "@types/geojson": "^7946.0.10",
         "eslint": "^10.0.0",
         "geojsonhint": "^2.0.0",

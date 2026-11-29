@@ -1,0 +1,217 @@
+{
+ "url": "https://sampleserver6.arcgisonline.com/arcgis/rest/services/Military/FeatureServer/6",
+ "name": "Hostile Units",
+ "geometryType": "esriGeometryPoint",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "echelon",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "reinforced",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "combateffectiveness",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "higherformation",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "iff_sif",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "direction",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "speed",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "countrycode",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "staffcomment",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "additionalinformation",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "credibility",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "reliability",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "datetimevalid",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "datetimeexpired",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "uniquedesignation",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "x",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "y",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "z",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "symbolname",
+   "type": "esriFieldTypeString"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "uniqueValue",
+   "field1": "symbolname",
+   "defaultSymbol": {
+    "type": "esriPMS",
+    "url": "d5fde1ca7d58ae87675a5fd645f74ecb",
+    "imageData": "iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAEf0lEQVRYhc2YT0gbWRzHv0EtTXWQlo6Y6aFhwV2YLPWQ0FDIIQd7KDa5SA7rsW0SacCDIumhh+gp3qpQtClF2oOFBj0kUim95FBDEzKxl5mDuVRLJmFfaQnjKJ2msIdMshPNn4mr3X4vYd57ee8zv/f7/d7vTTd+IXX/3wBa/VcYGoBF/eXVNuFnw7D9/eemzeZLLrv9Sh/DUEaOK0j5vFTO5T6/kyTlwUmgOoa5ePF82OG4en9q6gbldJq1XRQAJBIfXcHgWyfPE78sKy/PEsbjcFy9/+yZm6Lp3oYDnE4zUikvNTb26sX6ulAGED0LGJZl6Ufh8EhTEK2Wl0e7k8m9x8XiPg+dW6YbxmjsGQkErjMsS+saT9O9mJiw0aFQYuAsYG4d8ZG28ngsWFxMB798OUicKkxXl8HUrK9QkAAAJhNV107TF2Aw4JreNVrBsEZjz4jR2HOrq8tgcrv/+E27RRwnYmNjB/H4DjhOrLX7fFY8eeJSYXrh8VgG1taED4rynSuVFA4VhyadwHhYln4UCFxnqlujBYlEOPj98dozw1AQRanWx3EFZDI+AMDS0mj33JxzmOfJMCEHdyYnX4eKxf0AGkTZMZhqHgmHR6hmzhqJcAAAq5WBz2eFz2cFx4mYnU3ULMVxIqxWpmYhp7MSgRYLTXu9sefJ5CcWwGwrGLZdHqm8eWVbqiBVsFhsHAZDCADg92/UrFO3AEtja+uu0W5/Op1O56PQRFodTH//uempqRst84jL9TsYZhyiKNVAqqo6sh7Nz9+k3O7VsCQp7kYwtNl8ydUufE0mCrdvUw37tH5ktTYNPgCVTD00dNmRzYo0VIfWwljs9it9LWdoIbd7FfH4jgrCIBRytv2PzWY6n82KFgCJozA0w1DG0wCJx/86lnMaaXCwr0f7rIXhOa4gQT199SoS4U4EAgDb28VDAH83gkE+L5U7AQHqnbYTEAAol3/UraeFEXK5z+8SiY9tnVirapgzDNURSDQqIJMpxNEstCVJeRAMvnWmUl7ds8Zi47oBqiJExspK9ish8oq2/WjSE3ie+MfGXr1YXh7t1lO3aJ1XFKfbWkcQCBYW3h8mErshqFHUDAayrLxcXxfKyeTe44kJG+3xWEDTF6AHrJkIkcHzBIQcYGbmzc7ubukh9JxNqqLF4j4fCiUGFhfTQYMB1zwey8DS0uix8SYTVTuDGunevZi0uZnbk+VvqVJJ2VMhGhZbrUoIAYBQLYzW1oQPc3PO4aMWqpYLjUSIjM3N3J4oSn+2WEcXTJ0U5TvH82S4evrqEc8TyPK3lN7xumFKJYUj5OCObhIAhBxA3ZrThQEQnZx8HbJYaFpPUS4IBDMzb3ZwRlcVUizuB7ze2POtrbstzzBCZCwsvD9Uo0b3zbLTS1w0mfzE2u1Pp+fnbx69UVYGRAWsrGS/qnlEt1VOAgMAs+l0Pup2r4aHhi47bDbT+cHBvp7t7eJhufyjnMkU4mpmTXQ68Ukv/oIkKe5sVqTVegT49/T96V8hqiI4gQWa6Zf6WPQPPFXnZh6bDH8AAAAASUVORK5CYII=",
+    "contentType": "image/png",
+    "width": 26,
+    "height": 26,
+    "angle": 0,
+    "xoffset": 0,
+    "yoffset": 0
+   },
+   "defaultLabel": "Unknown",
+   "uniqueValueInfos": [
+    {
+     "symbol": {
+      "type": "esriPMS",
+      "url": "ee3ea010b5eeafa8c66e0b36dd0e7836",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAAB8AAAAmCAYAAAA820BcAAAACXBIWXMAAA7EAAAOxAGVKw4bAAADWElEQVRYhe3XT2gTaRjH8e+hLE7Bps6AFjIuFXayl6VlUYmCSlv34qDYg5UtqxcpLguCQi/uaenuXalWrCB70GBgN0hFnN6UXQ9NJEtJliD2xX9LD8r4vvaUEbote+gkJjGZpNOKK/hc3iQz7/v5zfu8CaSND1htn/D/M57wx5NA0X/dB4wAM8ClinvPAl8B54G/1gP/zh9PVeBf+J+31eDfAPuB1Hrh76U+4WFqsz9+9r7xP/zxX3+09Pb2o5s2bEAWi9sX3rwxAOlfy/nrvlovvK/itWVGIpdTQ0O9cdPEEeLzM9PTU0KpQT/AaItrrnrbS/D+uGkCYFsWwJ6aAOuOvwOXKmyAVvGG8FoCtII3hcMGaIZbZiRyNTU0tK8ZXBvghzt3pv5ZWAgMEIRbZiRyObpx476C6yKUQhaLKM8LxHVNo7uzk5iu7wECAzTCy1stlOJCJsPS8jK/DAxgaFpDWCjF74UCsy9eMHnwIDRpQT28qseOEFw8cADpeYyn05zetau0tVXlCIEzN8f3O3ZgaBrX83kmbDswQC1eBQspkZ5Hqd+WrjOeyeAIwc/9/eiahpCSRD6P9DzG+vuxDAOA8XQaIWXgIWxrBJe20dL1tzcYBhO2TSKfZziVoq+7m79fvsSOxRjr6al6irhprsw3jIYBKnG1vatrZyk5gJCSyvflhaNR7j9/ztXZWb7u6qrbBqO9HSEl+NcsXWf31q1fCqX0eri89ejR8ImpqeSvg4MduqZhWxbjmUzV4o4QJHI57FiMK4cOlXeh9iyk5+c5HY+XH2Iym3Wv5XKjgKi37QBOZQDLMFbS+wvU6+2xnh7i0Sg/3btXPgsAqlikNH8ym3XPzcyMAtcrsXqnvSrA8d5evk2l8BYXGdi2jTF/8cqyDIMbR46QyOc5nEzS3dmJHYsFwo3wcoBjN28me7ds6VhcWmJxeXnl6yREgykrpWsaT16/5u7Tp2Tm592JBw/qwkE4gDMtxPBjpZIzIyMdesCPS20JKRm5fdv989mzhnAzHMCZk7LqELYCT2azTeFWcKg5A0EBmvU4DN5SgNXCq8EDA4SBV4vXDRAWDoNXBfhx796O3wqFUHBYvBxgTqkLD113LAy8FhzAeei6zhrmf7z/1dZc/wEWJPa4UtvvUgAAAABJRU5ErkJggg==",
+      "contentType": "image/png",
+      "width": 23,
+      "height": 28,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0
+     },
+     "value": "Mechanized Infantry BTG",
+     "label": "Mechanized Infantry BTG",
+     "description": "Brigade Tactical Group"
+    },
+    {
+     "symbol": {
+      "type": "esriPMS",
+      "url": "cbe11bfb966a89af1ea691b5ddba38be",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAAB8AAAAmCAYAAAA820BcAAAACXBIWXMAAA7EAAAOxAGVKw4bAAACVElEQVRYhe3XP2gTURzA8e/Q5Qr24G4p9Ork1UWSQeUM2CkuvUG6dCgaEWehhTroVFwci5GAmRy0UCgZ0sFkzCKmB1kaKKUeLtJBCO9BltwmDjHh0iT3L22k0N924Y7P9917CWSG/zgz1/hVwV8Dd4BnwB/gJvAO+ArsXTb+CMgCz//hGvAE+D0N/MLmGk8yt1RFedz2PGea+BFww1DVwqtMJrtTrzd+tdvfgZ/TwIuGqqZLa2tZyzAwdf3eZrX6zZVy/7Jx01DVjz0YwDZNgIeb1WrZlXIVEJeBD8G9SRoQFR8LTxIQBQ+FkwaE4ZHhJAFBeB/WFIXdZhPR6SA9LxDXFIVcOs37lZXQgHF4HwbIOw6mpvEgwuqF57FeKlGw7dCAUfjAq96u1cilUkR97QC6opB3HAq2DQFbcB4fgF0hEJ4XCwawDIP84SGuEIFnwI8PHS5XSkxNiwX7A1wpMXV9bIAfl3fn5++but7/wBUC/3Wc0WdncYWALoypaWQWF2+7UmqjcHFwerr+olze+7S6OqcpCrZpknecXnmsOTw7Y8Oy+osoNhqtz0dHW4Dbu+f8nlf8Aaaud+tjjvQ8ZKdD7/lio9Haqde3gC/++0ad9oGAXDrNy0qFDcuKtAWuEOw2m9hLS4HwOHwoAGC7VkOE/MBA92tmGQbWwkIgHIQPBTxNpULh3oStOAo+FKApyoXBUfBYAXHgqHikgLhwHDwwIAkcFx8ZkBROgg8EvFlents/Pk4EJ8X7AT+k/HDSar1NAk+CA1ROWq3KBM9f3f9qE89fUK6ZhOhULjgAAAAASUVORK5CYII=",
+      "contentType": "image/png",
+      "width": 23,
+      "height": 28,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0
+     },
+     "value": "Armored Combat Battalion",
+     "label": "Armored Combat Battalion"
+    },
+    {
+     "symbol": {
+      "type": "esriPMS",
+      "url": "47e08a34d1d75c86a3d375d0f3849c47",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAAB8AAAAmCAYAAAA820BcAAAACXBIWXMAAA7EAAAOxAGVKw4bAAACaUlEQVRYhe3Xv2sTYRzH8fcQpJehxTuQQq9OXl0kGYqcgoVCXXpTlgpFs4g4FSp00an4D6iRip0cNCBIhrikY3BKAnFIoJR6a7f4PDjddXBwyCVcft2vpKjQ7/Lcj+fu9Xl+XCAp/mKlLvF/GS967VPA8Y7XgSdADXjn6/scuAW8Br7PAn/otTs+/IZ3PTWE3wc2gNKs8AupSzxJXfPaKxeNf/Pa315rqOn0g6tzcwjHWf11fq4BwrvX8t77c1b4uu/Y0BcW3pe2trKmrlOx7evPjo7KtpQ5L8BexHfGnvYevGHqOgCWYQDcGwowc3wE7lXSAFHxifA0AaLgoXDSAGF4ZDhJgCC8D6uKQrHdRjgO0nUDcVVRyGezvNncDA0wCe/DAIVGA0NVuRNh9MJ12S6VOLCs0ADj8IGp3q9WyWcyRJ12AE1RKDQaHFgWBCzBMD4A20IgXDcWDGDqOoV6HVuIwD3gx0c2ly0lhqrGgv0BbCkxNG1iAD8uVxcXbxua1r9gC4H/PE5p6TS2ENCFMVSVu8vLN20p1XG4+Hp6uv24XP78IZebVxUFyzAoNBq95LGqfnbGrmn2B3HYbHY+tlp7gN3rM7zmFX8AQ9O66WOWdF2k49B7/rDZ7Lyq1faAT/5+43b7QIB8NstOpcKuaUZaAlsIiu021spKIDwJHwkAsF+tIkJ+YKD7mZm6jrm0FAgH4SMBHmUyoXCvwkYcBR8JoCrKzOAoeKwAceCoeKQAceE4eGCAJHBcfGyApHASfCDAi7W1+S/Hx4ngpHg/wA8p3550Oi+TwNPgAJWTTqcyxfP/73+1qesPw2Scf3kvqYEAAAAASUVORK5CYII=",
+      "contentType": "image/png",
+      "width": 23,
+      "height": 28,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0
+     },
+     "value": "Armored Combat BTG",
+     "label": "Armored Combat BTG",
+     "description": "Brigade Tactical Group"
+    },
+    {
+     "symbol": {
+      "type": "esriPMS",
+      "url": "8b44bce3096201abdc73c96af22abf9c",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAAB8AAAAmCAYAAAA820BcAAAACXBIWXMAAA7EAAAOxAGVKw4bAAACsUlEQVRYhe3XsWsTYRzG8e9QpJehxTuQll6dvLrYBClyEQwU6tJMXSoW20XELoUIXRSH4j+gRip2ctCCILHUJR2DUxuJQgNtqTe4NFN8jy7NdXBwyCVccpfL5ZKiQn/Le8n7vvd53vfeC6SPv1h95/i/jK/b7UOgYl9PAg+AbeC1Y+xj4BrwAvjWC/ye3S458Cv2931N+G1gCsj0Cj+TOsfD1CW7vXDW+Be7/W23mhyJ3LnY34+oVCaOT08VQNh9u/Z9f/UKn3Rca+rg4JvM7GxMV1WyhnH50dbWpmGaM3aA5YD37Hjba/CUrqoAJDUN4FZTgJ7jLrhWYQMExVvC3QQIgreFwwZohweGwwTww+uwLEmsF4uISgXTsnxxWZJYiMV4OT3dNkArvA4DpPN5NFkmHmD1wrKYy2RYTSbbBvDCG7Z6JZdjIRol6LYDKJJEOp9nNZkEn0fQjDfAhhAIy/KEDSHIl0okNQ1Zkhr6dFUlvbODIYTvGXDirsNlmCaaLLtg07KY39jga6nE9eFhvi8uusboqlqdrygtAzhxc2Jo6IamKA2rc3521s/jYwDKJyeYluVavRKJYAgBVRhNlrk5OnrVME3ZCxefDw/n7m9ufng7MzMgSxJJTSOdz9eS10uWJJ4mEnza3+fu+LgLBtg5OiKl6/VFrBUK5Xe7u8uAURvT/MyzzgCaolTTe1QqHicVj3v2mZaFWalQm79WKJSfb28vA++d47xOe0OAhViMpWyWlK63fATOMoRgvVgkOTbmC7fCXQEAVnI5RJsfGKi+Zrqqoo+M+MJ+uCvAfDTaFq5VuxUHwV0BvA5WWDgI3lGATuCgeKAAncKd4L4BwsCd4p4BwsJh8IYATxKJgY97e6HgsHg9wA/TfHVQLj8LA3eDA2QPyuVsF/P/3/9qXdcfnGu6QCZzt2QAAAAASUVORK5CYII=",
+      "contentType": "image/png",
+      "width": 23,
+      "height": 28,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0
+     },
+     "value": "Field Artillery Tactical Group",
+     "label": "Field Artillery Tactical Group"
+    }
+   ],
+   "fieldDelimiter": ","
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": [
+   {
+    "labelExpression": "[UniqueDesignation] CONCAT  NEWLINE  CONCAT [Speed]",
+    "labelPlacement": "esriServerPointLabelPlacementBelowRight",
+    "deconflictionStrategy": "none",
+    "allowOverlapOfFeatureInterior": "avoid",
+    "removeDuplicates": "none",
+    "stackLabel": false,
+    "useCodedValues": false,
+    "maxScale": 0,
+    "minScale": 0,
+    "name": "Unique Designation, Speed",
+    "priority": 111,
+    "symbol": {
+     "type": "esriTS",
+     "color": [
+      255,
+      0,
+      0,
+      255
+     ],
+     "backgroundColor": null,
+     "borderLineColor": null,
+     "borderLineSize": null,
+     "verticalAlignment": "bottom",
+     "horizontalAlignment": "left",
+     "rightToLeft": false,
+     "angle": 0,
+     "xoffset": -3,
+     "yoffset": 2,
+     "kerning": true,
+     "haloColor": null,
+     "haloSize": null,
+     "font": {
+      "family": "Arial",
+      "size": 8,
+      "style": "normal",
+      "weight": "normal",
+      "decoration": "none"
+     }
+    }
+   }
+  ]
+ }
+}

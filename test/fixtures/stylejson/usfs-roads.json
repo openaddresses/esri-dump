@@ -1,0 +1,411 @@
+{
+ "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0",
+ "name": "National Forest System Roads",
+ "geometryType": "esriGeometryPolyline",
+ "minScale": 400000,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "rte_cn",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "bmp",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "emp",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "id",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "symbol_code",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "seg_length",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "jurisdiction",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "system",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "route_status",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "oper_maint_level",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "objective_maint_level",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "functional_class",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "surface_type",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "lanes",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "primary_maintainer",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "county",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "congressional_district",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "admin_org",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "service_life",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "level_of_service",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "pfsr_classification",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "managing_org",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "loc_error",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "gis_miles",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "security_id",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "shape",
+   "type": "esriFieldTypeGeometry"
+  },
+  {
+   "name": "openforuseto",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ivm_symbol",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "symbol_name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "globalid",
+   "type": "esriFieldTypeGlobalID"
+  },
+  {
+   "name": "st_length(shape)",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "uniqueValue",
+   "field1": "symbol_code",
+   "uniqueValueGroups": [
+    {
+     "heading": "",
+     "classes": [
+      {
+       "label": "Paved Road",
+       "description": "Paved Road",
+       "symbol": {
+        "type": "esriSLS",
+        "style": "esriSLSSolid",
+        "color": [
+         52,
+         52,
+         52,
+         255
+        ],
+        "width": 3
+       },
+       "values": [
+        [
+         "517"
+        ]
+       ]
+      },
+      {
+       "label": "Gravel Road, Suitable for Passenger Car",
+       "description": "Gravel Road, Suitable for Passenger Car",
+       "symbol": {
+        "type": "esriSLS",
+        "style": "esriSLSSolid",
+        "color": [
+         52,
+         52,
+         52,
+         255
+        ],
+        "width": 3
+       },
+       "values": [
+        [
+         "518"
+        ]
+       ]
+      },
+      {
+       "label": "Dirt Road, Suitable for Passenger Car",
+       "description": "Dirt Road, Suitable for Passenger Car",
+       "symbol": {
+        "type": "esriSLS",
+        "style": "esriSLSSolid",
+        "color": [
+         52,
+         52,
+         52,
+         255
+        ],
+        "width": 3
+       },
+       "values": [
+        [
+         "515"
+        ]
+       ]
+      },
+      {
+       "label": "Road, Not Maintained for Passenger Car",
+       "description": "Road, Not Maintained for Passenger Car",
+       "symbol": {
+        "type": "esriSLS",
+        "style": "esriSLSDash",
+        "color": [
+         52,
+         52,
+         52,
+         255
+        ],
+        "width": 3
+       },
+       "values": [
+        [
+         "106"
+        ],
+        [
+         "<Null>"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "uniqueValueInfos": [
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       52,
+       52,
+       52,
+       255
+      ],
+      "width": 3
+     },
+     "value": "517",
+     "label": "Paved Road"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       52,
+       52,
+       52,
+       255
+      ],
+      "width": 3
+     },
+     "value": "518",
+     "label": "Gravel Road, Suitable for Passenger Car"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       52,
+       52,
+       52,
+       255
+      ],
+      "width": 3
+     },
+     "value": "515",
+     "label": "Dirt Road, Suitable for Passenger Car"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSDash",
+      "color": [
+       52,
+       52,
+       52,
+       255
+      ],
+      "width": 3
+     },
+     "value": "106",
+     "label": "Road, Not Maintained for Passenger Car"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSDash",
+      "color": [
+       52,
+       52,
+       52,
+       255
+      ],
+      "width": 3
+     },
+     "value": "<Null>",
+     "label": "Road, Not Maintained for Passenger Car"
+    }
+   ],
+   "fieldDelimiter": ","
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": [
+   {
+    "labelExpression": "[ID]",
+    "labelPlacement": "esriServerLinePlacementAboveAlong",
+    "textLayout": "straight",
+    "deconflictionStrategy": "dynamic",
+    "allowOverrun": false,
+    "repeatLabel": false,
+    "removeDuplicates": "all",
+    "removeDuplicatesDistance": 216,
+    "lineConnection": "none",
+    "multiPart": "labelPerFeature",
+    "stackLabel": false,
+    "useCodedValues": true,
+    "maxScale": 50000,
+    "minScale": 144449,
+    "name": "ID_ONLY",
+    "priority": 1,
+    "symbol": {
+     "type": "esriTS",
+     "color": [
+      130,
+      130,
+      130,
+      255
+     ],
+     "backgroundColor": null,
+     "borderLineColor": null,
+     "borderLineSize": null,
+     "verticalAlignment": "bottom",
+     "horizontalAlignment": "left",
+     "rightToLeft": false,
+     "angle": 0,
+     "xoffset": 0,
+     "yoffset": 0,
+     "kerning": true,
+     "haloColor": null,
+     "haloSize": null,
+     "font": {
+      "family": "Arial",
+      "size": 8,
+      "style": "normal",
+      "weight": "normal",
+      "decoration": "none"
+     }
+    }
+   },
+   {
+    "labelExpression": "[IVM_SYMBOL]",
+    "labelPlacement": "esriServerLinePlacementAboveAlong",
+    "textLayout": "followFeature",
+    "deconflictionStrategy": "dynamic",
+    "allowOverrun": false,
+    "repeatLabel": false,
+    "removeDuplicates": "all",
+    "removeDuplicatesDistance": 216,
+    "lineConnection": "none",
+    "multiPart": "labelPerFeature",
+    "stackLabel": false,
+    "useCodedValues": true,
+    "maxScale": 0,
+    "minScale": 49999,
+    "name": "ID&NAME",
+    "priority": 3,
+    "symbol": {
+     "type": "esriTS",
+     "color": [
+      78,
+      78,
+      78,
+      255
+     ],
+     "backgroundColor": null,
+     "borderLineColor": null,
+     "borderLineSize": null,
+     "verticalAlignment": "bottom",
+     "horizontalAlignment": "left",
+     "rightToLeft": false,
+     "angle": 0,
+     "xoffset": 0,
+     "yoffset": 0,
+     "kerning": true,
+     "haloColor": null,
+     "haloSize": null,
+     "font": {
+      "family": "Arial",
+      "size": 8,
+      "style": "normal",
+      "weight": "normal",
+      "decoration": "none"
+     }
+    }
+   }
+  ]
+ }
+}

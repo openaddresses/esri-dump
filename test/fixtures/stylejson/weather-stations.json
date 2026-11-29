@@ -1,0 +1,190 @@
+{
+ "url": "https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/weather_stations_010417/FeatureServer/0",
+ "name": "weather_stations_010417",
+ "geometryType": "esriGeometryPoint",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "ICAO",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "OBS_DATETIME",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "STATION_NAME",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "COUNTRY",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ELEVATION",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "TEMP",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "DEW_POINT",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "R_HUMIDITY",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "WIND_DIRECT",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "WIND_SPEED",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "WIND_GUST",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "WIND_CHILL",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "VISIBILITY",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "PRESSURE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "SKY_CONDTN",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "WEATHER",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "REMARKS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "HEAT_INDEX",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "LATITUDE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "LONGITUDE",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "visualVariables": [
+    {
+     "type": "colorInfo",
+     "field": "TEMP",
+     "valueExpression": null,
+     "stops": [
+      {
+       "value": 2,
+       "color": [
+        5,
+        113,
+        176,
+        255
+       ],
+       "label": "< 2"
+      },
+      {
+       "value": 17,
+       "color": [
+        146,
+        197,
+        222,
+        255
+       ],
+       "label": null
+      },
+      {
+       "value": 32,
+       "color": [
+        247,
+        247,
+        247,
+        255
+       ],
+       "label": "32"
+      },
+      {
+       "value": 57,
+       "color": [
+        244,
+        165,
+        130,
+        255
+       ],
+       "label": null
+      },
+      {
+       "value": 82,
+       "color": [
+        202,
+        0,
+        32,
+        255
+       ],
+       "label": "> 82"
+      }
+     ]
+    }
+   ],
+   "type": "classBreaks",
+   "field": "TEMP",
+   "minValue": -9007199254740991,
+   "classBreakInfos": [
+    {
+     "symbol": {
+      "color": [
+       170,
+       170,
+       170,
+       255
+      ],
+      "size": 6,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": [
+        153,
+        153,
+        153,
+        255
+       ],
+       "width": 0.375,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "classMaxValue": 9007199254740991
+    }
+   ]
+  },
+  "transparency": 20
+ }
+}

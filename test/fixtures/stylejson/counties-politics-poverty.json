@@ -1,0 +1,269 @@
+{
+ "url": "https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/counties_politics_poverty/FeatureServer/0",
+ "name": "counties_politics_poverty",
+ "geometryType": "esriGeometryPolygon",
+ "minScale": 0,
+ "maxScale": 36111,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "FIPS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "COUNTY",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "STATE",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POPULATION",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "SQMI",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "ENRICH_FID",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "ID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "sourceCountry",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "HasData",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "MP06031a_B",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "MP06030a_B",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "MP06029a_B",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "MP06028a_B",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "MP06026a_B",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "MP06027a_B",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "MP06025a_B",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "MP06024a_B",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "TOTPOP_CY",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "TOTHH_CY",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "ACSIPOV0",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "ACSIPOV050",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "POP_POVERTY",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "CONSERVATIVE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "LIBERAL",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "ENRICH_FID_1",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "ID_1",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "sourceCountry_1",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "HasData_1",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "POP18UP_CY",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "visualVariables": [
+    {
+     "type": "colorInfo",
+     "field": "MP06024a_B",
+     "normalizationField": "MP06025a_B",
+     "stops": [
+      {
+       "value": 0.8,
+       "color": [
+        202,
+        0,
+        32,
+        255
+       ],
+       "label": "< 0.8"
+      },
+      {
+       "value": 0.9,
+       "color": [
+        244,
+        165,
+        130,
+        255
+       ],
+       "label": null
+      },
+      {
+       "value": 1,
+       "color": [
+        247,
+        247,
+        247,
+        255
+       ],
+       "label": "1"
+      },
+      {
+       "value": 1.1,
+       "color": [
+        146,
+        197,
+        222,
+        255
+       ],
+       "label": null
+      },
+      {
+       "value": 1.2,
+       "color": [
+        5,
+        113,
+        176,
+        255
+       ],
+       "label": "> 1.2"
+      }
+     ]
+    },
+    {
+     "type": "transparencyInfo",
+     "field": "POP_POVERTY",
+     "normalizationField": "TOTPOP_CY",
+     "stops": [
+      {
+       "value": 0.1,
+       "transparency": 80
+      },
+      {
+       "value": 0.218,
+       "transparency": 9.999999999999998
+      }
+     ]
+    },
+    {
+     "type": "sizeInfo",
+     "field": "POP_POVERTY",
+     "valueExpression": null,
+     "valueUnit": "unknown",
+     "minSize": 3,
+     "maxSize": 56.25,
+     "minDataValue": 0,
+     "maxDataValue": 1742210
+    }
+   ],
+   "type": "classBreaks",
+   "field": "MP06024a_B",
+   "backgroundFillSymbol": {
+    "color": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "outline": {
+     "color": [
+      214,
+      214,
+      214,
+      255
+     ],
+     "width": 0.375,
+     "type": "esriSLS",
+     "style": "esriSLSSolid"
+    },
+    "type": "esriSFS",
+    "style": "esriSFSSolid"
+   },
+   "minValue": -9007199254740991,
+   "classBreakInfos": [
+    {
+     "symbol": {
+      "color": [
+       227,
+       139,
+       79,
+       255
+      ],
+      "size": 9,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": null,
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSNull"
+      }
+     },
+     "classMaxValue": 9007199254740991
+    }
+   ],
+   "normalizationType": "esriNormalizeByField",
+   "normalizationField": "MP06025a_B"
+  },
+  "transparency": 0
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "url": "https://sampleserver6.arcgisonline.com/arcgis/rest/services/NYTimes_Covid19Cases_USCounties/MapServer/0",
+ "name": "Dialy cumulative cases (per 100,000) by county",
+ "geometryType": "esriGeometryPolygon",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "state_name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "state_fips",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "cnty_fips",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "fips",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "comment",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "totpop_cy",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "shape",
+   "type": "esriFieldTypeGeometry"
+  },
+  {
+   "name": "date_in_your_device_time_zone",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "recorded_date_est_str",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "cases",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "deaths",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "new_cases",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "new_deaths",
+   "type": "esriFieldTypeInteger"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "classBreaks",
+   "valueExpression": "($feature.cases / $feature.TOTPOP_CY) * 100000",
+   "valueExpressionTitle": "Custom",
+   "classificationMethod": "esriClassifyManual",
+   "minValue": 0,
+   "classBreakInfos": [
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       247,
+       227,
+       195,
+       255
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        229,
+        153,
+        140,
+        127
+       ],
+       "width": 0.1
+      }
+     },
+     "classMaxValue": 50,
+     "label": "≤ 50"
+    },
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       227,
+       152,
+       141,
+       255
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        216,
+        104,
+        104,
+        127
+       ],
+       "width": 0.1
+      }
+     },
+     "classMaxValue": 200,
+     "label": "≤ 200"
+    },
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       214,
+       105,
+       105,
+       255
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        175,
+        70,
+        93,
+        127
+       ],
+       "width": 0.1
+      }
+     },
+     "classMaxValue": 500,
+     "label": "≤ 500"
+    },
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       173,
+       69,
+       94,
+       255
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        135,
+        35,
+        81,
+        127
+       ],
+       "width": 0.1
+      }
+     },
+     "classMaxValue": 1000,
+     "label": "≤ 1,000"
+    },
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       133,
+       34,
+       80,
+       255
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        135,
+        35,
+        81,
+        204
+       ],
+       "width": 0.1
+      }
+     },
+     "classMaxValue": 50000,
+     "label": "> 1,000"
+    }
+   ],
+   "legendOptions": {
+    "order": "ascendingValues"
+   }
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": null
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "url": "https://sampleserver6.arcgisonline.com/arcgis/rest/services/USA/MapServer/0",
+ "name": "Cities",
+ "geometryType": "esriGeometryPoint",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "areaname",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "class",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "st",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "capital",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "pop2000",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "shape",
+   "type": "esriFieldTypeGeometry"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSMS",
+    "style": "esriSMSCircle",
+    "color": [
+     255,
+     255,
+     115,
+     255
+    ],
+    "size": 4,
+    "angle": 0,
+    "xoffset": 0,
+    "yoffset": 0,
+    "outline": {
+     "color": [
+      0,
+      0,
+      0,
+      255
+     ],
+     "width": 1
+    }
+   },
+   "label": "",
+   "description": ""
+  },
+  "transparency": 0,
+  "labelingInfo": null
+ }
+}

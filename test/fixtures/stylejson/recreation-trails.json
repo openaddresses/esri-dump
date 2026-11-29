@@ -1,0 +1,147 @@
+{
+ "url": "https://sampleserver6.arcgisonline.com/arcgis/rest/services/LocalGovernment/Recreation/FeatureServer/1",
+ "name": "Trails",
+ "geometryType": "esriGeometryPolyline",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "trailtype",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "condition",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "notes",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "recordedon",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "difficulty",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "segregation",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Shape__Length",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "globalid",
+   "type": "esriFieldTypeGlobalID"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "uniqueValue",
+   "field1": "trailtype",
+   "uniqueValueInfos": [
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       169,
+       230,
+       255
+      ],
+      "width": 3
+     },
+     "value": "1",
+     "label": "Biking"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       255,
+       170,
+       0,
+       255
+      ],
+      "width": 3
+     },
+     "value": "5",
+     "label": "Cross-country skiing"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       115,
+       76,
+       0,
+       255
+      ],
+      "width": 3
+     },
+     "value": "2",
+     "label": "Equestrian"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       250,
+       52,
+       17,
+       255
+      ],
+      "width": 3
+     },
+     "value": "4",
+     "label": "Motorized"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       156,
+       156,
+       156,
+       255
+      ],
+      "width": 2
+     },
+     "value": "3",
+     "label": "Stairway"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       56,
+       168,
+       0,
+       255
+      ],
+      "width": 2
+     },
+     "value": "0",
+     "label": "Walking"
+    }
+   ],
+   "fieldDelimiter": ","
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": null
+ }
+}

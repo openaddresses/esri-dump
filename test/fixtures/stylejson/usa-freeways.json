@@ -1,0 +1,166 @@
+{
+ "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Freeway_System/FeatureServer/1",
+ "name": "USA Freeway System (over 1:500k)",
+ "geometryType": "esriGeometryPolyline",
+ "minScale": 0,
+ "maxScale": 500001,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "ROUTE_NUM",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "CLASS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "NUMBER",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SUFFIX",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "DIST_MILES",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "DIST_KM",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSLS",
+    "style": "esriSLSSolid",
+    "color": [
+     255,
+     85,
+     0,
+     255
+    ],
+    "width": 1.4
+   },
+   "label": "",
+   "description": ""
+  },
+  "transparency": 0,
+  "labelingInfo": [
+   {
+    "labelPlacement": "esriServerLinePlacementCenterAlong",
+    "where": "\"CLASS\" = 'I'",
+    "labelExpression": "[NUMBER]",
+    "useCodedValues": true,
+    "symbol": {
+     "type": "esriTS",
+     "color": [
+      253,
+      253,
+      253,
+      255
+     ],
+     "backgroundColor": null,
+     "borderLineColor": null,
+     "borderLineSize": null,
+     "verticalAlignment": "bottom",
+     "horizontalAlignment": "left",
+     "rightToLeft": false,
+     "angle": 0,
+     "xoffset": 0,
+     "yoffset": -1,
+     "kerning": true,
+     "haloColor": null,
+     "haloSize": null,
+     "font": {
+      "family": "Arial",
+      "size": 7,
+      "style": "normal",
+      "weight": "bold",
+      "decoration": "none"
+     }
+    },
+    "minScale": 0,
+    "maxScale": 0
+   },
+   {
+    "labelPlacement": "esriServerLinePlacementCenterAlong",
+    "where": "\"CLASS\" = 'U'",
+    "labelExpression": "[NUMBER]",
+    "useCodedValues": true,
+    "symbol": {
+     "type": "esriTS",
+     "color": [
+      0,
+      0,
+      0,
+      255
+     ],
+     "backgroundColor": null,
+     "borderLineColor": null,
+     "borderLineSize": null,
+     "verticalAlignment": "bottom",
+     "horizontalAlignment": "left",
+     "rightToLeft": false,
+     "angle": 0,
+     "xoffset": 0,
+     "yoffset": 0,
+     "kerning": false,
+     "haloColor": null,
+     "haloSize": null,
+     "font": {
+      "family": "Arial",
+      "size": 7,
+      "style": "normal",
+      "weight": "bold",
+      "decoration": "none"
+     }
+    },
+    "minScale": 10000000,
+    "maxScale": 0
+   },
+   {
+    "labelPlacement": "esriServerLinePlacementCenterAlong",
+    "where": "\"CLASS\" <> 'I' AND \"CLASS\" <> 'U' AND \"CLASS\" <> 'O'",
+    "labelExpression": "[NUMBER]",
+    "useCodedValues": true,
+    "symbol": {
+     "type": "esriTS",
+     "color": [
+      0,
+      0,
+      0,
+      255
+     ],
+     "backgroundColor": null,
+     "borderLineColor": null,
+     "borderLineSize": null,
+     "verticalAlignment": "bottom",
+     "horizontalAlignment": "left",
+     "rightToLeft": false,
+     "angle": 0,
+     "xoffset": 0,
+     "yoffset": 0,
+     "kerning": false,
+     "haloColor": null,
+     "haloSize": null,
+     "font": {
+      "family": "Arial",
+      "size": 7,
+      "style": "normal",
+      "weight": "bold",
+      "decoration": "none"
+     }
+    },
+    "minScale": 5000000,
+    "maxScale": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,297 @@
+{
+ "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Median_Income_by_Race_and_Age_Selp_Emp_Boundaries/FeatureServer/2",
+ "name": "Tract",
+ "geometryType": "esriGeometryPolygon",
+ "minScale": 2000000,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "GEOID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ALAND",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "AWATER",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "NAME",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "State",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "County",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "B19049_001E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19049_001M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19049_002E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19049_002M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19049_003E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19049_003M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19049_004E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19049_004M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19049_005E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19049_005M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013B_001E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013B_001M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013C_001E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013C_001M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013D_001E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013D_001M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013E_001E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013E_001M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013F_001E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013F_001M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013G_001E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013G_001M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013H_001E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013H_001M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013I_001E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19013I_001M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19053_001E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B19053_001M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19053_002E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B19053_002M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19053_003E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B19053_003M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19053_calc_pctSelfempE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B19053_calc_pctSelfempM",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Shape__Area",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Shape__Length",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Update_Field",
+   "type": "esriFieldTypeString"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "classBreaks",
+   "visualVariables": [
+    {
+     "type": "colorInfo",
+     "field": "B19049_001E",
+     "stops": [
+      {
+       "color": [
+        67,
+        78,
+        150,
+        255
+       ],
+       "label": "< $37,800",
+       "value": 37800
+      },
+      {
+       "color": [
+        138,
+        143,
+        191,
+        255
+       ],
+       "value": 58200
+      },
+      {
+       "color": [
+        218,
+        225,
+        218,
+        255
+       ],
+       "label": "$78,500 - national median",
+       "value": 78500
+      },
+      {
+       "color": [
+        133,
+        191,
+        155,
+        255
+       ],
+       "value": 98900
+      },
+      {
+       "color": [
+        58,
+        128,
+        89,
+        255
+       ],
+       "label": "> $119,300",
+       "value": 119300
+      }
+     ]
+    }
+   ],
+   "classBreakInfos": [
+    {
+     "classMaxValue": 9007199254740991,
+     "symbol": {
+      "type": "esriSFS",
+      "color": [
+       170,
+       170,
+       170,
+       255
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "color": [
+        194,
+        194,
+        194,
+        41
+       ],
+       "width": 0.75,
+       "style": "esriSLSSolid"
+      },
+      "style": "esriSFSSolid"
+     }
+    }
+   ],
+   "defaultLabel": "No Value",
+   "defaultSymbol": {
+    "type": "esriSFS",
+    "color": [
+     214,
+     201,
+     201,
+     255
+    ],
+    "outline": {
+     "type": "esriSLS",
+     "color": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "width": 0.75,
+     "style": "esriSLSSolid"
+    },
+    "style": "esriSFSSolid"
+   },
+   "field": "B19049_001E",
+   "minValue": -9007199254740991
+  },
+  "transparency": 0
+ }
+}

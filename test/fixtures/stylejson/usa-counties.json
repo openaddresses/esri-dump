@@ -1,0 +1,138 @@
+{
+ "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Counties_Generalized_Boundaries/FeatureServer/0",
+ "name": "USA Counties - Generalized",
+ "geometryType": "esriGeometryPolygon",
+ "minScale": 40000000,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "NAME",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "STATE_NAME",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "STATE_FIPS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FIPS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SQMI",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "POPULATION",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "POP_SQMI",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "STATE_ABBR",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "COUNTY_FIPS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Shape__Area",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Shape__Length",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSFS",
+    "style": "esriSFSSolid",
+    "color": [
+     207,
+     188,
+     153,
+     255
+    ],
+    "outline": {
+     "type": "esriSLS",
+     "style": "esriSLSSolid",
+     "color": [
+      92,
+      61,
+      0,
+      255
+     ],
+     "width": 1
+    }
+   }
+  },
+  "scaleSymbols": true,
+  "transparency": 50,
+  "labelingInfo": [
+   {
+    "labelExpression": "[Name]",
+    "labelPlacement": "esriServerPolygonPlacementAlwaysHorizontal",
+    "multiPart": "labelPerPart",
+    "allowOverrun": false,
+    "deconflictionStrategy": "dynamic",
+    "repeatLabel": false,
+    "stackLabel": true,
+    "stackRowLength": 24,
+    "stackAlignment": "dynamic",
+    "removeDuplicates": "all",
+    "removeDuplicatesDistance": 0,
+    "useCodedValues": true,
+    "maxScale": 3000001,
+    "minScale": 4000000,
+    "name": "Default",
+    "priority": 2,
+    "symbol": {
+     "type": "esriTS",
+     "color": [
+      137,
+      90,
+      68,
+      255
+     ],
+     "backgroundColor": null,
+     "borderLineColor": null,
+     "borderLineSize": null,
+     "verticalAlignment": "bottom",
+     "horizontalAlignment": "left",
+     "rightToLeft": false,
+     "angle": 0,
+     "xoffset": 0,
+     "yoffset": 0,
+     "kerning": true,
+     "haloColor": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "haloSize": 1,
+     "font": {
+      "family": "Arial",
+      "size": 7,
+      "style": "italic",
+      "weight": "bold",
+      "decoration": "none"
+     }
+    }
+   }
+  ]
+ }
+}

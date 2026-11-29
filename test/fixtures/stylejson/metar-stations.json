@@ -1,0 +1,228 @@
+{
+ "url": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_METAR_current_wind_speed_direction_v1/FeatureServer/0",
+ "name": "Stations",
+ "geometryType": "esriGeometryPoint",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "ICAO",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "OBS_DATETIME",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "STATION_NAME",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "COUNTRY",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ELEVATION",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "TEMP",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "DEW_POINT",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "R_HUMIDITY",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "WIND_DIRECT",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "WIND_SPEED",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "WIND_GUST",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "WIND_CHILL",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "VISIBILITY",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "PRESSURE",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "SKY_CONDTN",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "WEATHER",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "REMARKS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "HEAT_INDEX",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "LATITUDE",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "LONGITUDE",
+   "type": "esriFieldTypeSingle"
+  },
+  {
+   "name": "FLT_CATEGORY",
+   "type": "esriFieldTypeString"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "visualVariables": [
+    {
+     "valueExpression": "$feature[\"WIND_DIRECT\"] + 90",
+     "valueExpressionTitle": "Adjusted Wind Direction",
+     "rotationType": "geographic",
+     "type": "rotationInfo"
+    }
+   ],
+   "type": "classBreaks",
+   "field": "WIND_SPEED",
+   "minValue": 0,
+   "classBreakInfos": [
+    {
+     "symbol": {
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriPMS",
+      "url": "62cc2f69-f2ac-4684-90e0-5151599ab5fb",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAAAXNSR0IB2cksfwAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAIhJREFUCJktzKENwkAcRvEXekkViM/AuQqSDnCs0UDYAHOKJVijUxAYoUldkxoEKAJJ5d+QE+cwff73HICkkFJqcs4euACTkxTM7B5P3tf1iuvtve/6vHEppQbwx8OWsiwoFm7d9Y/oZs7n+6OqljxfBhDc/IzxPDI3SGodMEnamVkAgqTWzIY/aKIvaVXGb1oAAAAASUVORK5CYII=",
+      "contentType": "image/png",
+      "width": 4,
+      "height": 4
+     },
+     "classMaxValue": 0,
+     "label": "0 km/h (Calm / No Reading)",
+     "description": ""
+    },
+    {
+     "symbol": {
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriPMS",
+      "url": "64f4eef4-9005-4d34-b0d3-9f37fccf3589",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAABYAAAALCAYAAAB7/H1+AAAAAXNSR0IB2cksfwAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAXRJREFUKJG1ks1Kw0AUhQ/OtEZIzTbpvlXMzikERF2JurDP4EKIr9Hn6EO4sBV15UIRCwaxOlCpgj8lARUhEtpJmSluakmlVhd6lvfAd++591L8k+g407ZtpmlaBUBFCFHmnHt/AtZTqdLyMrX8QLqNpuYyxkAp9aSU3k+NBmDHcYpxHLtJUxKy4QcSW5sZdNpAy+/i9lYx74oyQHMZY8F3aehnZEi5u74yObL7+7uCYRDkc2nkc8D6qsLzSxoPLWVdXcfJNNu1Wq08AOu6niVEYm1lavzi+pogBKYJmCaBU0gjDBVOThWOz9TwxFEUebqmBXv7XWsUaHGBwDDIUC2KgKdWF42mwkVdot1GQCkNhsCcc9+27cLRCZI7tgC4szlg2sig1wNeXhXuHxXq9Rg3dxh7yMHxOOc+gFLSXFpghbkZOn9w2MH5pUQYAkqpKiHEE0JUfvUVo/QWiuJOVTsHUKGUVoWIvP4AP2osuA/J/gb0VR9ubbYGVzlt1wAAAABJRU5ErkJggg==",
+      "contentType": "image/png",
+      "width": 16,
+      "height": 8
+     },
+     "classMaxValue": 11.999999,
+     "label": "< 12 km/h (Light Breeze)",
+     "description": ""
+    },
+    {
+     "symbol": {
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriPMS",
+      "url": "d6a4a46c-a5f5-483a-b068-47ecc09a4575",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAABoAAAAMCAYAAAB8xa1IAAAAAXNSR0IB2cksfwAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAZZJREFUOI2tk89KW0EUh7/pJBVsVepCpG7c2E0X0l4VsreF0it04TN4uDvfoD7FDVfyFEboC3RVelFbFyoqRo0x4B801CaSO9OFIXJl2lyhP5jFzBnOd86Z+eXIoCAIXhaLxZMsd/+mXBaIMWZFRABirfVyGIbxfwcZY/zCK7zB57C+h1e/ShY60NUOuJwFnAKJyJLjjv9tFxY/wexby8U1VOqwdaj8HxX8dpJ8FpGYHt12QSJSHurHz2t3RfG25WMBhgfv1psJy3wbqmeK3ar1Ng6Ud3p5322SJMulUqns6shf+GAZedFrCPfK52B81DI+CrOe5bIBB3XFdgV/80gDOEFc3yie5q0zqX6iGOh3xwCsheYtNFvQaEKrnY53QVrrqehL8h2UM9G7Scv76fTZ71s4PFXsHMPaHjRaAHTfywkKwzAOgmDsIcAYs/KsD6/wWmGxXFzBfg02K7BVVRhDjbsR1f71A1Ojc5lSRFZnJqz39adiY19x/itddRRl81RPH0VRtISI19lm9s2jQR3Y3GMTP9QfYdKtAyu6ooUAAAAASUVORK5CYII=",
+      "contentType": "image/png",
+      "width": 19,
+      "height": 9
+     },
+     "classMaxValue": 38.999999,
+     "label": "< 39 km/h (Moderate Breeze)",
+     "description": ""
+    },
+    {
+     "symbol": {
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriPMS",
+      "url": "5fbd8491-6b87-4084-895f-322acc0eeba6",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAABwAAAAOCAYAAAA8E3wEAAAAAXNSR0IB2cksfwAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAbNJREFUOI29lLFu01AUQE9cOyEKJHUDpiBLDEwgdUBmKCxMbOkXwGz+wqnuZ+QzCH8AC1ItWOjUolC3DqgqoaW1Y8eJGUgqh6SRCyp3fPfqnXfeffep/OdQ8xaKiJWmabfZbPpXDhQR66YWb/UGGiLiAi7QchzHvRIgsDlIFV6YHzlJrlv7gW7thMu2iAC0gFZe+ymgiGwAd+bU+ceJyvuj+zxf3cIse6wDx7GOH9btTrBid/qVXPbnQBHZqKrJ63ulnwtPOEw1lgoDAGrFHrVijwc1GIxKfIsMywt0a/cP+yw8a2ivaiHPjA8LgReFpkSYZQ+z7PEkY//p9LYNFOYB6Y9UjqJbCzfWiz9QxobzYpgqHPYN/HCFTqjzNS5N5bPAzb2o3Njz1y7crKYlvDTfzayHwwp+aPAlqLMT3iAenQu94XdPZ4GO47gi8hi4O4fVAOynyx4FRqQpfI/rHIQGnwOd/ejapK4LtFnwaqeudNzcmdclIvbDygkKKW8PH7Hbr3KaLE3S7tiknWcu885ha/us2tg+q2YtunkhlwY6jtMWkVeA+ze/y6WBY2jrX0CT+AWKy8JPBn45KQAAAABJRU5ErkJggg==",
+      "contentType": "image/png",
+      "width": 21,
+      "height": 10
+     },
+     "classMaxValue": 61.999999,
+     "label": "< 62 km/h (Strong Breeze)",
+     "description": ""
+    },
+    {
+     "symbol": {
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriPMS",
+      "url": "1ffcf1d4-04ec-43fc-809d-282ec843b9e1",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAPCAYAAACFgM0XAAAAAXNSR0IB2cksfwAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAgpJREFUOI3FlM9u00AQxr9dR3HkErV12ySrpC0qarhQAviKlAtH20LiHdzXKO/AKdx5gN0eekCtxBHwofSABKrggGKaQ5ASO43VxsMhUdVCyD8i+G67++3Mb0Y7m8J/Vmoas1LKIaK667r+PweQUlqpuPuyl9bzSikA8BljfpIktb8BmhiAMeYkmpZff3eARDcQ5jat0CxYpGc8KWXAOVezwPwGIKW0hhmJSPW0lBfcr4qtgxfIfn4NAhDnK4hEWYSrRe980fSm7c4NACmlYozZoy5cZAy0tqtY+rgPBiBzdozM2TFWAPR0E53SA4SF21ZkCutigu5cAUgpPU6JvXX0alR+AADvtofua3ET2dNDZE/76zi3g0jcFe21kne+uOwppUBEu67r1oZ2AASkm5/GAkwqvXECvXECcwDTuFdFezl3w3MdwAdnaO48HRs486MO49vbkR7iBjrFCiJxB+FqEbFxC0QUMMaCoQCu6/pSyt3v5Ud7fwrKGBMAsPG+OfT8cqGIaL2CML+B0Cwg0TRg8CBp3BsYQNQA1H41Af3pIKK9hVbTNr6+6VcJoCseoiPKaK2VEGeXkBAFV0mJ1FRTMEqccy/Vjez8hyOE208Q5jYRrghcpnUQ0fz+gRF6DnDvy+NnAGMgov1Jq5wLgG3bdaWUS0R1zljgOE591qQzAQCA4zhqHkmv6yeSw+4kKnFfGQAAAABJRU5ErkJggg==",
+      "contentType": "image/png",
+      "width": 24,
+      "height": 11
+     },
+     "classMaxValue": 88.999999,
+     "label": "< 89 km/h (Gale Force)",
+     "description": ""
+    },
+    {
+     "symbol": {
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriPMS",
+      "url": "b7bfb774-f52b-4d4d-8ad9-b8138a010efa",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAACMAAAAPCAYAAABut3YUAAAAAXNSR0IB2cksfwAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAepJREFUSInF1U9LG0EYx/HvJJp1d3sIC0GSqAFFJDdhFv8cPAkeJKkXEUU8eIkvwWtvvgdPgeBZZD35DgIzeBM8lUKatEixrViSCJlebIhK092tpc9tmWd2P8+P2d0RIpbWOielbEbdF6ZGojQrpaQxJlBKIYQIjDHHvu/r/4IB3nVvb7PdmxucqalK0rYrWmsADei/xUXFBJbnle6vr3m/v4+1s4MrJc7MjLQyGSkSiYpSqhU3tScYpZQE5LANxphzb2mpdL+5SbtapV2t8gVILC7irq3hFovZuKn1MY+QQAiRDTNFen2dTycn/etevc5dvc4dICwrVmqDyZRNr5f9cHQUxoJpt3+/1umESs0Y4w+iXpyZh9PTUJgo9Ty1sb09vHIZO59/0jeIaQKktrZCPcB0OjycnYUGjW5s4C4v48zNYedyiGSy9bynj/F9/1hrLQuHh5UwN/9+dcXnYRjPw9nexp2fx5meZjSdbvF4mIHgT2cGKeUBcDAMoZQKgNK3i4sXa8mVFd6sruIUi9iTkyRSqUivedQvcCCEKH29vKRdqwEwtruLs7CAOzuLlcmAEOcMmf7VMEKI7I9Gg26jwXithlMokHScX9O34gBiY4C3zsTERzufjz39q2GklE2tdd73/X/y1/4JB0va5+PmsWwAAAAASUVORK5CYII=",
+      "contentType": "image/png",
+      "width": 26,
+      "height": 11
+     },
+     "classMaxValue": 117.999999,
+     "label": "< 118 km/h (Storm Force)",
+     "description": ""
+    },
+    {
+     "symbol": {
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriPMS",
+      "url": "97aec140-2b63-44b4-be25-c8ca0a66620e",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAACYAAAAQCAYAAAB6Hg0eAAAAAXNSR0IB2cksfwAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAd5JREFUSInNlDFLI1EUhb87mUEbBe1cNFYSMKDCxEYJNrEIjIWCIGgd7YKgrfgXrCQW/gd3gtgLVpm/YJmQziKCxeRdi5fsbjabdZK4sgdeMfPe8D7OPXNc/lO5o3ykqiWgpKqRiNyISPTJXMODqarP21uFZhOZn/dJpUqqClBV1Zt2ux15nlf/crA4jhvu5CS8vkKhAPv7sL4OmUwg09OB67qoajSum0ODeZ5XV9Ucy8s1zs4gCH5ulssWNpv1JZ0ey80+MFUNAT8RZaEA+Tw8Ptrnqyu7ADY24OgIcrmR3OwBM8ZUaLUCnp8TcQF2jF2wX/X0ZFdX5TJsb1s3Fxb63HQcJxwIJiLfaDZhdTU5WFJ94CYgA8G+TF03T09ha8vG4Tf1gKlqJDMzAff3yS+5u4NKJdnZfB4OD8H3IZOBqSmwo+zLWg+Y4ziXxhikWEwS/gBj4Pr676eOj6FYhJUVSKchlfoR/jiOG4P+0r5ROo5z+RGRMWZHRAJqNQjD3s3FRTg5gc1NyGZhdhY6rohImLTXRmt++M7LC1xc2Je7u7C3B2trsLQEExONTu1UBeqjlOxo4W+14OEBzs/h9hbm5kBk7LYfC0wsQJWDA7/jSmOYEf0zsA7czmdC/EnvNPbVVUBrzK4AAAAASUVORK5CYII=",
+      "contentType": "image/png",
+      "width": 27.999999999999996,
+      "height": 12
+     },
+     "classMaxValue": 999.999999,
+     "label": ">= 118 km/h (Hurricane Force)",
+     "description": ""
+    }
+   ],
+   "classificationMethod": "esriClassifyManual"
+  },
+  "transparency": 0
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "url": "https://sampleserver6.arcgisonline.com/arcgis/rest/services/USA/MapServer/1",
+ "name": "Highways",
+ "geometryType": "esriGeometryPolyline",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "length",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "type",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "admn_class",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "toll_rd",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "rte_num1",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "rte_num2",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "route",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "shape",
+   "type": "esriFieldTypeGeometry"
+  },
+  {
+   "name": "st_length(shape)",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSLS",
+    "style": "esriSLSSolid",
+    "color": [
+     255,
+     0,
+     0,
+     255
+    ],
+    "width": 0.4
+   },
+   "label": "",
+   "description": ""
+  },
+  "transparency": 0,
+  "labelingInfo": null
+ }
+}

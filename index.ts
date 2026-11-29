@@ -8,7 +8,7 @@ import rewind from './lib/rewind.js';
 import Schema from './lib/schema.js';
 import TileJSON from './lib/tilejson.js';
 import StyleJSON from './lib/stylejson.js';
-import type { MapLibreStyle } from './lib/stylejson.js';
+import type { MapLibreStyle, StyleJSONOptions } from './lib/stylejson.js';
 import type { JSONSchema6 } from 'json-schema';
 
 const SUPPORTED = ['FeatureServer', 'MapServer', 'ImageServer'];
@@ -94,12 +94,16 @@ export default class EsriDump extends EventEmitter {
         return Schema(metadata);
     }
 
-    async stylejson(): Promise<MapLibreStyle> {
+    async stylejson(opts: StyleJSONOptions = {}): Promise<MapLibreStyle> {
         const metadata = await this.#fetchMeta({
             requireGeometry: false,
             requireExtent: false
         });
-        return StyleJSON(metadata);
+
+        return StyleJSON(metadata, {
+            url: this.url.origin + this.url.pathname,
+            ...opts
+        });
     }
 
     async discover() {

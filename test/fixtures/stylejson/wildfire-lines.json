@@ -1,0 +1,252 @@
+{
+ "url": "https://sampleserver6.arcgisonline.com/arcgis/rest/services/Wildfire/FeatureServer/1",
+ "name": "Wildfire Response Lines",
+ "geometryType": "esriGeometryPolyline",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "objectid",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "symbolid",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "timestamp",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "description",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "created_user",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "created_date",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "last_edited_user",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "last_edited_date",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "Shape__Length",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "uniqueValue",
+   "field1": "symbolid",
+   "uniqueValueInfos": [
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       255
+      ],
+      "width": 2
+     },
+     "value": "1",
+     "label": "Active Burnout"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       169,
+       0,
+       230,
+       255
+      ],
+      "width": 2
+     },
+     "value": "0",
+     "label": "Aerial Hazard"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       255
+      ],
+      "width": 15
+     },
+     "value": "3",
+     "label": "Completed Burnout"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       255
+      ],
+      "width": 18
+     },
+     "value": "4",
+     "label": "Completed Dozer Line"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       56,
+       168,
+       0,
+       255
+      ],
+      "width": 12
+     },
+     "value": "6",
+     "label": "Escape Route"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       255
+      ],
+      "width": 18
+     },
+     "value": "7",
+     "label": "Fire Break Planned or Incomplete"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       255
+      ],
+      "width": 28
+     },
+     "value": "9",
+     "label": "Foam Drop"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       255
+      ],
+      "width": 5
+     },
+     "value": "13",
+     "label": "Management Action Point (MAP)"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       255
+      ],
+      "width": 8
+     },
+     "value": "15",
+     "label": "Planned Secondary Line"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       255
+      ],
+      "width": 15
+     },
+     "value": "16",
+     "label": "Proposed Burnout"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       0,
+       0,
+       255
+      ],
+      "width": 18
+     },
+     "value": "18",
+     "label": "Retardant Drop"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       255,
+       0,
+       0,
+       255
+      ],
+      "width": 4
+     },
+     "value": "19",
+     "label": "Uncontrolled Fire Edge"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       225,
+       225,
+       225,
+       255
+      ],
+      "width": 0.1
+     },
+     "value": "21",
+     "label": "Division Break"
+    }
+   ],
+   "fieldDelimiter": ","
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": null
+ }
+}

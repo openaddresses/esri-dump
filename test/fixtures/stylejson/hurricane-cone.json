@@ -1,0 +1,162 @@
+{
+ "url": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Active_Hurricanes_v1/FeatureServer/4",
+ "name": "Forecast Error Cone and Danger Area",
+ "geometryType": "esriGeometryPolygon",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "STORMNAME",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "STORMTYPE",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ADVDATE",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "ADVISNUM",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "STORMNUM",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "FCSTPRD",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "BASIN",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "UID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "MAX_SS",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "MAX_GUST",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "MAX_WIND",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "MAX_LABEL",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Shape__Area",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Shape__Length",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "type": "uniqueValue",
+   "field1": "FCSTPRD",
+   "field2": null,
+   "field3": null,
+   "defaultSymbol": null,
+   "defaultLabel": null,
+   "uniqueValueInfos": [
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       225,
+       225,
+       225,
+       255
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        255,
+        255,
+        255,
+        255
+       ],
+       "width": 4
+      }
+     },
+     "value": "72",
+     "label": "3 Day Cone",
+     "description": ""
+    },
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSBackwardDiagonal",
+      "color": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSSolid",
+       "color": [
+        255,
+        255,
+        255,
+        255
+       ],
+       "width": 4
+      }
+     },
+     "value": "120",
+     "label": "5 Day Cone",
+     "description": ""
+    },
+    {
+     "symbol": {
+      "type": "esriSFS",
+      "style": "esriSFSSolid",
+      "color": [
+       151,
+       199,
+       165,
+       128
+      ],
+      "outline": {
+       "type": "esriSLS",
+       "style": "esriSLSLongDash",
+       "color": [
+        255,
+        0,
+        0,
+        255
+       ],
+       "width": 0.998
+      }
+     },
+     "value": "34",
+     "label": "34 Knot Wind Danger Area",
+     "description": ""
+    }
+   ],
+   "fieldDelimiter": ","
+  },
+  "transparency": 50,
+  "labelingInfo": null
+ }
+}

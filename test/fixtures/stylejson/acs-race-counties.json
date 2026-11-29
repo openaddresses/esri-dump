@@ -1,0 +1,506 @@
+{
+ "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Population_by_Race_and_Hispanic_Origin_Boundaries/FeatureServer/1",
+ "name": "County",
+ "geometryType": "esriGeometryPolygon",
+ "minScale": 30000000,
+ "maxScale": 2000001,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "COUNTYNS",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "GEOID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ALAND",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "AWATER",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "NAME",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "State",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "B03002_001E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_001M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_003E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_003M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_004E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_004M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_005E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_005M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_006E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_006M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_007E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_007M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_008E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_008M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_009E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_009M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_012E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_012M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctNHWhiteE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctNHWhiteM",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctBlackE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctBlackM",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctAIANE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctAIANM",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctAsianE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctAsianM",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctNHOPIE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctNHOPIM",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctOtherE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctOtherM",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pct2OrMoreE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pct2OrMoreM",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctHispLatE",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_calc_pctHispLatM",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Shape__Area",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Shape__Length",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_002E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_002M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_010E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_010M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_011E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_011M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_013E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_013M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_014E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_014M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_015E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_015M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_016E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_016M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_017E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_017M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_018E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_018M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_019E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_019M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_020E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_020M",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "B03002_021E",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "B03002_021M",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "visualVariables": [
+    {
+     "type": "transparencyInfo",
+     "valueExpression": "$feature[\"B03002_005E\"];\n$feature[\"B03002_006E\"];\n$feature[\"B03002_004E\"];\n$feature[\"B03002_012E\"];\n$feature[\"B03002_007E\"];\n$feature[\"B03002_003E\"];\n$feature[\"B03002_008E\"];\n$feature[\"B03002_009E\"];\nvar fieldNames = [ \"B03002_005E\", \"B03002_006E\", \"B03002_004E\", \"B03002_012E\", \"B03002_007E\", \"B03002_003E\", \"B03002_008E\", \"B03002_009E\" ];\nvar numFields = 8;\nvar maxValueField = null;\nvar maxValue = -Infinity;\nvar value, i, totalValue = null;\nfor(i = 0; i < numFields; i++) {\nvalue = $feature[fieldNames[i]];\nif(value > 0) {\nif(value > maxValue) {\nmaxValue = value;\nmaxValueField = fieldNames[i];\n}\nelse if (value == maxValue) {\nmaxValueField = null;\n}\n}\nif(value != null && value >= 0) {\nif (totalValue == null) { totalValue = 0; }\ntotalValue = totalValue + value;\n}\n}\nvar strength = null;\nif (maxValueField != null && totalValue > 0) {\nstrength = (maxValue / totalValue) * 100;\n}\nreturn strength;",
+     "stops": [
+      {
+       "value": 13,
+       "transparency": 85
+      },
+      {
+       "value": 100,
+       "transparency": 0
+      }
+     ],
+     "legendOptions": {
+      "title": "Strength of predominance"
+     }
+    }
+   ],
+   "type": "uniqueValue",
+   "valueExpression": "$feature[\"B03002_005E\"];\n$feature[\"B03002_006E\"];\n$feature[\"B03002_004E\"];\n$feature[\"B03002_012E\"];\n$feature[\"B03002_007E\"];\n$feature[\"B03002_003E\"];\n$feature[\"B03002_008E\"];\n$feature[\"B03002_009E\"];\nvar fieldNames = [ \"B03002_005E\", \"B03002_006E\", \"B03002_004E\", \"B03002_012E\", \"B03002_007E\", \"B03002_003E\", \"B03002_008E\", \"B03002_009E\" ];\nvar numFields = 8;\nvar maxValueField = null;\nvar maxValue = -Infinity;\nvar value, i, totalValue = null;\nfor(i = 0; i < numFields; i++) {\nvalue = $feature[fieldNames[i]];\nif(value > 0) {\nif(value > maxValue) {\nmaxValue = value;\nmaxValueField = fieldNames[i];\n}\nelse if (value == maxValue) {\nmaxValueField = null;\n}\n}\n}\nreturn maxValueField;",
+   "valueExpressionTitle": "Predominant category",
+   "uniqueValueInfos": [
+    {
+     "value": "B03002_003E",
+     "symbol": {
+      "color": [
+       185,
+       160,
+       135,
+       255
+      ],
+      "outline": {
+       "color": [
+        153,
+        153,
+        153,
+        64
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      },
+      "type": "esriSFS",
+      "style": "esriSFSSolid"
+     },
+     "label": "White alone, not Hispanic or Latino"
+    },
+    {
+     "value": "B03002_012E",
+     "symbol": {
+      "color": [
+       120,
+       174,
+       160,
+       255
+      ],
+      "outline": {
+       "color": [
+        153,
+        153,
+        153,
+        64
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      },
+      "type": "esriSFS",
+      "style": "esriSFSSolid"
+     },
+     "label": "Hispanic or Latino"
+    },
+    {
+     "value": "B03002_004E",
+     "symbol": {
+      "color": [
+       217,
+       191,
+       13,
+       255
+      ],
+      "outline": {
+       "color": [
+        153,
+        153,
+        153,
+        64
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      },
+      "type": "esriSFS",
+      "style": "esriSFSSolid"
+     },
+     "label": "Black or African American alone, not Hispanic or Latino"
+    },
+    {
+     "value": "B03002_006E",
+     "symbol": {
+      "color": [
+       171,
+       87,
+       157,
+       255
+      ],
+      "outline": {
+       "color": [
+        153,
+        153,
+        153,
+        64
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      },
+      "type": "esriSFS",
+      "style": "esriSFSSolid"
+     },
+     "label": "Asian alone, not Hispanic or Latino"
+    },
+    {
+     "value": "B03002_005E",
+     "symbol": {
+      "color": [
+       30,
+       133,
+       83,
+       255
+      ],
+      "outline": {
+       "color": [
+        153,
+        153,
+        153,
+        64
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      },
+      "type": "esriSFS",
+      "style": "esriSFSSolid"
+     },
+     "label": "American Indian and Alaska Native alone, not Hispanic or Latino"
+    },
+    {
+     "value": "B03002_009E",
+     "symbol": {
+      "color": [
+       196,
+       66,
+       69,
+       255
+      ],
+      "outline": {
+       "color": [
+        153,
+        153,
+        153,
+        64
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      },
+      "type": "esriSFS",
+      "style": "esriSFSSolid"
+     },
+     "label": "Two or more races, not Hispanic or Latino"
+    },
+    {
+     "value": "B03002_007E",
+     "symbol": {
+      "color": [
+       106,
+       40,
+       199,
+       255
+      ],
+      "outline": {
+       "color": [
+        153,
+        153,
+        153,
+        64
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      },
+      "type": "esriSFS",
+      "style": "esriSFSSolid"
+     },
+     "label": "Native Hawaiian and other Pacific Islander alone, not Hispanic or Latino"
+    },
+    {
+     "value": "B03002_008E",
+     "symbol": {
+      "color": [
+       0,
+       182,
+       241,
+       255
+      ],
+      "outline": {
+       "color": [
+        153,
+        153,
+        153,
+        64
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      },
+      "type": "esriSFS",
+      "style": "esriSFSSolid"
+     },
+     "label": "Some other race alone, not Hispanic or Latino"
+    }
+   ]
+  },
+  "transparency": 0
+ }
+}

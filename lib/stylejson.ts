@@ -1,16 +1,26 @@
+import {
+    Unsupported,
+    arcadeField,
+    parseArcadeLabel,
+    parseSimpleLabel,
+    parseTemplateLabel,
+    parseWhere,
+} from './stylejson-expression.js';
+import type { Expr } from './stylejson-expression.js';
+import { hatchSprite, isHatch, markerSprite, spriteHash } from './stylejson-sprite.js';
+import type { MarkerShape, SpriteImage, SpriteStroke } from './stylejson-sprite.js';
+
+export type { SpriteImage } from './stylejson-sprite.js';
+
 // ESRI Color: [R, G, B, A] where A is 0-255
 export type EsriColor = [number, number, number, number];
-
-// --- Outline ---
 
 export interface EsriOutline {
     type?: 'esriSLS';
     style?: EsriSimpleLineStyle;
-    color?: EsriColor;
+    color?: EsriColor | null;
     width?: number;
 }
-
-// --- Symbol Style Enums ---
 
 export type EsriSimpleMarkerStyle =
     | 'esriSMSCircle'
@@ -44,31 +54,29 @@ export type EsriSimpleFillStyle =
     | 'esriSFSNull'
     | 'esriSFSVertical';
 
-// --- Symbols ---
-
 export interface EsriSimpleMarkerSymbol {
     type: 'esriSMS';
-    style: EsriSimpleMarkerStyle;
-    color: EsriColor;
-    size: number;
+    style?: EsriSimpleMarkerStyle;
+    color?: EsriColor | null;
+    size?: number;
     angle?: number;
     xoffset?: number;
     yoffset?: number;
-    outline?: EsriOutline;
+    outline?: EsriOutline | null;
 }
 
 export interface EsriSimpleLineSymbol {
     type: 'esriSLS';
-    style: EsriSimpleLineStyle;
-    color: EsriColor;
-    width: number;
+    style?: EsriSimpleLineStyle;
+    color?: EsriColor | null;
+    width?: number;
 }
 
 export interface EsriSimpleFillSymbol {
     type: 'esriSFS';
-    style: EsriSimpleFillStyle;
-    color: EsriColor;
-    outline?: EsriOutline;
+    style?: EsriSimpleFillStyle;
+    color?: EsriColor | null;
+    outline?: EsriOutline | null;
 }
 
 export interface EsriPictureMarkerSymbol {
@@ -76,8 +84,8 @@ export interface EsriPictureMarkerSymbol {
     url?: string;
     imageData?: string;
     contentType?: string;
-    width: number;
-    height: number;
+    width?: number;
+    height?: number;
     angle?: number;
     xoffset?: number;
     yoffset?: number;
@@ -88,21 +96,21 @@ export interface EsriPictureFillSymbol {
     url?: string;
     imageData?: string;
     contentType?: string;
-    width: number;
-    height: number;
+    width?: number;
+    height?: number;
     xoffset?: number;
     yoffset?: number;
     xscale?: number;
     yscale?: number;
-    outline?: EsriOutline;
+    outline?: EsriOutline | null;
 }
 
 export interface EsriTextSymbol {
     type: 'esriTS';
-    color: EsriColor;
-    backgroundColor?: EsriColor;
-    borderLineColor?: EsriColor;
-    borderLineSize?: number;
+    color?: EsriColor | null;
+    backgroundColor?: EsriColor | null;
+    borderLineColor?: EsriColor | null;
+    borderLineSize?: number | null;
     verticalAlignment?: 'baseline' | 'top' | 'middle' | 'bottom';
     horizontalAlignment?: 'left' | 'right' | 'center' | 'justify';
     rightToLeft?: boolean;
@@ -110,8 +118,8 @@ export interface EsriTextSymbol {
     xoffset?: number;
     yoffset?: number;
     kerning?: boolean;
-    haloColor?: EsriColor;
-    haloSize?: number;
+    haloColor?: EsriColor | null;
+    haloSize?: number | null;
     font?: EsriFont;
 }
 
@@ -131,80 +139,124 @@ export type EsriSymbol =
     | EsriPictureFillSymbol
     | EsriTextSymbol;
 
-// --- Renderers ---
+export interface EsriVisualVariableStop {
+    value: number;
+    color?: EsriColor;
+    size?: number;
+    transparency?: number;
+}
 
-export interface EsriSimpleRenderer {
+export interface EsriVisualVariable {
+    type: 'colorInfo' | 'sizeInfo' | 'transparencyInfo' | 'rotationInfo';
+    field?: string | null;
+    valueExpression?: string | null;
+    normalizationField?: string | null;
+    stops?: EsriVisualVariableStop[] | null;
+    target?: string | null;
+    expression?: string | null;
+    valueUnit?: string | null;
+    minSize?: unknown;
+    maxSize?: unknown;
+    minDataValue?: number | null;
+    maxDataValue?: number | null;
+    rotationType?: 'geographic' | 'arithmetic';
+}
+
+interface EsriRendererBase {
+    visualVariables?: EsriVisualVariable[] | null;
+    rotationType?: 'geographic' | 'arithmetic';
+    rotationExpression?: string | null;
+    backgroundFillSymbol?: EsriSymbol | null;
+    valueExpression?: string | null;
+}
+
+export interface EsriSimpleRenderer extends EsriRendererBase {
     type: 'simple';
-    symbol: EsriSymbol;
+    symbol?: EsriSymbol | null;
     label?: string;
     description?: string;
 }
 
 export interface EsriUniqueValueInfo {
-    symbol: EsriSymbol;
+    symbol?: EsriSymbol | null;
     value: string;
     label?: string;
     description?: string;
 }
 
-export interface EsriUniqueValueRenderer {
+export interface EsriUniqueValueGroup {
+    heading?: string;
+    classes?: Array<{
+        symbol?: EsriSymbol | null;
+        label?: string;
+        values?: string[][];
+    }>;
+}
+
+export interface EsriUniqueValueRenderer extends EsriRendererBase {
     type: 'uniqueValue';
-    field1: string;
-    field2?: string;
-    field3?: string;
+    field1?: string | null;
+    field2?: string | null;
+    field3?: string | null;
     fieldDelimiter?: string;
-    defaultSymbol?: EsriSymbol;
+    defaultSymbol?: EsriSymbol | null;
     defaultLabel?: string;
-    uniqueValueInfos: EsriUniqueValueInfo[];
+    uniqueValueInfos?: EsriUniqueValueInfo[] | null;
+    uniqueValueGroups?: EsriUniqueValueGroup[] | null;
 }
 
 export interface EsriClassBreakInfo {
     classMinValue?: number;
     classMaxValue: number;
-    symbol: EsriSymbol;
+    symbol?: EsriSymbol | null;
     label?: string;
     description?: string;
 }
 
-export interface EsriClassBreaksRenderer {
+export interface EsriClassBreaksRenderer extends EsriRendererBase {
     type: 'classBreaks';
-    field: string;
+    field?: string | null;
     classificationMethod?: string;
     normalizationType?: string;
-    normalizationField?: string;
-    normalizationTotal?: number;
+    normalizationField?: string | null;
+    normalizationTotal?: number | null;
     minValue?: number;
-    defaultSymbol?: EsriSymbol;
+    defaultSymbol?: EsriSymbol | null;
     defaultLabel?: string;
-    classBreakInfos: EsriClassBreakInfo[];
+    classBreakInfos?: EsriClassBreakInfo[] | null;
+}
+
+export interface EsriHeatmapRenderer {
+    type: 'heatmap';
+    field?: string | null;
+    radius?: number;
+    blurRadius?: number;
+    colorStops?: Array<{ ratio: number; color: EsriColor }> | null;
 }
 
 export type EsriRenderer =
     | EsriSimpleRenderer
     | EsriUniqueValueRenderer
-    | EsriClassBreaksRenderer;
-
-// --- Labeling ---
+    | EsriClassBreaksRenderer
+    | EsriHeatmapRenderer;
 
 export interface EsriLabelingInfo {
     labelPlacement?: string;
-    labelExpression?: string;
+    labelExpression?: string | null;
+    labelExpressionInfo?: { expression?: string; value?: string } | null;
+    deconflictionStrategy?: string;
     useCodedValues?: boolean;
-    symbol?: EsriTextSymbol;
+    symbol?: EsriTextSymbol | null;
     minScale?: number;
     maxScale?: number;
-    where?: string;
+    where?: string | null;
 }
 
-// --- Drawing Info (top-level) ---
-
 export interface EsriDrawingInfo {
-    renderer?: EsriRenderer;
+    renderer?: EsriRenderer | null;
     transparency?: number;
     labelingInfo?: EsriLabelingInfo[] | null;
 }
-
-// --- MapLibre Output ---
 
 export interface MapLibreStyle {
     version: 8;
@@ -216,765 +268,854 @@ export interface MapLibreStyle {
     glyphs?: string;
 }
 
-interface LayerBase {
+export interface MapLibreLayer {
     id: string;
+    type: 'circle' | 'line' | 'fill' | 'symbol' | 'heatmap';
     source: string;
     'source-layer'?: string;
     filter?: unknown;
     minzoom?: number;
     maxzoom?: number;
-}
-
-export interface MapLibreCircleLayer extends LayerBase {
-    type: 'circle';
     paint?: Record<string, unknown>;
     layout?: Record<string, unknown>;
 }
 
-export interface MapLibreLineLayer extends LayerBase {
-    type: 'line';
-    paint?: Record<string, unknown>;
-    layout?: Record<string, unknown>;
+export interface StyleJSONOptions {
+    /** Source name used by the generated layers (default: `esri`) */
+    source?: string;
+    /** Vector tile layer name the generated layers read from (default: `out`) */
+    sourceLayer?: string;
+    /** Tile URL templates to set on the source */
+    tiles?: string[];
+    /** Layer URL, used to locate picture symbols the server did not inline */
+    url?: string;
+    /** Map an ESRI font to a `text-font` fontstack, for styles that set a glyphs URL */
+    fontstack?: (font: EsriFont) => string[];
 }
 
-export interface MapLibreFillLayer extends LayerBase {
-    type: 'fill';
-    paint?: Record<string, unknown>;
-    layout?: Record<string, unknown>;
+const TRANSPARENT = 'rgba(0,0,0,0)';
+
+// Scale denominator of web mercator zoom 0 with 256px tiles at 96 DPI
+const SCALE_ZOOM_0 = 591657527.591555;
+
+function round(n: number, places = 3): number {
+    const factor = 10 ** places;
+    return Math.round(n * factor) / factor;
 }
 
-export interface MapLibreSymbolLayer extends LayerBase {
-    type: 'symbol';
-    paint?: Record<string, unknown>;
-    layout?: Record<string, unknown>;
+function ptToPx(pt: number): number {
+    return round(pt * 4 / 3, 2);
 }
 
-export type MapLibreLayer =
-    | MapLibreCircleLayer
-    | MapLibreLineLayer
-    | MapLibreFillLayer
-    | MapLibreSymbolLayer;
-
-export interface SpriteImage {
-    id: string;
-    imageData: string;
-    contentType: string;
-    width: number;
-    height: number;
+function visible(color?: EsriColor | null): color is EsriColor {
+    return Array.isArray(color) && color.length >= 3 && color[3] !== 0;
 }
 
-// =====================================================================
-// Constants
-// =====================================================================
-
-const SOURCE_ID = 'esri';
-const SOURCE_LAYER = 'out';
-
-// =====================================================================
-// Color & Size Helpers
-// =====================================================================
-
-function rgba(color?: EsriColor): string {
-    if (!color) return 'rgba(0,0,0,1)';
+function rgba(color?: EsriColor | null): string {
+    if (!Array.isArray(color) || color.length < 3) return TRANSPARENT;
     const [r, g, b, a = 255] = color;
     return `rgba(${r},${g},${b},${round(a / 255)})`;
 }
 
-function layerOpacity(transparency?: number): number {
-    if (typeof transparency !== 'number' || transparency <= 0) return 1;
-    return round(1 - transparency / 100);
+function same(a: unknown, b: unknown): boolean {
+    return JSON.stringify(a) === JSON.stringify(b);
 }
 
-function round(n: number): number {
-    return Math.round(n * 1000) / 1000;
+/**
+ * MapLibre zoom levels are one less than the equivalent 256px tile zoom
+ */
+function scaleToZoom(scale: number): number {
+    const zoom = Math.log2(SCALE_ZOOM_0 / scale) - 1;
+    return Math.min(24, Math.max(0, round(zoom, 2)));
 }
 
-/** ESRI sizes are in points; MapLibre uses pixels (1 pt ≈ 1.333 px at 96 dpi) */
-function ptToPx(pt: number): number {
-    return Math.round(pt * 4 / 3 * 100) / 100;
+interface ZoomRange {
+    minzoom?: number;
+    maxzoom?: number;
 }
 
-// =====================================================================
-// Line Dash Patterns
-// =====================================================================
+function zoomRange(minScale: unknown, maxScale: unknown, within: ZoomRange = {}): ZoomRange {
+    const range: ZoomRange = { ...within };
 
+    if (typeof minScale === 'number' && minScale > 0) {
+        const zoom = scaleToZoom(minScale);
+        if (zoom > (range.minzoom ?? 0)) range.minzoom = zoom;
+    }
+
+    if (typeof maxScale === 'number' && maxScale > 0) {
+        const zoom = scaleToZoom(maxScale);
+        if (zoom < (range.maxzoom ?? 24)) range.maxzoom = zoom;
+    }
+
+    return range;
+}
+
+class Context {
+    source: string;
+    sourceLayer: string;
+    opts: StyleJSONOptions;
+    geometry?: string;
+    opacity: number;
+    zoom: ZoomRange;
+    sprites: SpriteImage[] = [];
+    warnings: string[] = [];
+    fields = new Map<string, string>();
+
+    constructor(metadata: any, opts: StyleJSONOptions) {
+        this.opts = opts;
+        this.source = opts.source || 'esri';
+        this.sourceLayer = opts.sourceLayer || 'out';
+        this.geometry = metadata?.geometryType;
+        this.zoom = zoomRange(metadata?.minScale, metadata?.maxScale);
+
+        const transparency = metadata?.drawingInfo?.transparency;
+        this.opacity = typeof transparency === 'number' && transparency > 0
+            ? round(1 - Math.min(transparency, 100) / 100)
+            : 1;
+
+        if (Array.isArray(metadata?.fields)) {
+            for (const field of metadata.fields) {
+                if (typeof field?.name === 'string') this.fields.set(field.name.toLowerCase(), field.name);
+            }
+        }
+    }
+
+    field = (name: string): string => {
+        return this.fields.get(name.toLowerCase())
+            ?? this.fields.get(name.split('.').pop()!.toLowerCase())
+            ?? name;
+    };
+
+    warn(message: string): void {
+        if (!this.warnings.includes(message)) this.warnings.push(message);
+    }
+
+    sprite(image: SpriteImage): string {
+        if (!this.sprites.some((sprite) => sprite.id === image.id)) this.sprites.push(image);
+        return image.id;
+    }
+
+    base(id: string, filter: Expr = true): Omit<MapLibreLayer, 'type'> {
+        return {
+            id,
+            source: this.source,
+            'source-layer': this.sourceLayer,
+            ...(filter === true ? {} : { filter }),
+            ...this.zoom,
+        };
+    }
+}
+
+// Dash patterns in multiples of the line width
 const DASH_PATTERNS: Record<string, number[] | undefined> = {
-    esriSLSSolid: undefined,
     esriSLSDash: [4, 3],
     esriSLSDot: [1, 3],
     esriSLSDashDot: [4, 3, 1, 3],
-    esriSLSDashDotDot: [4, 3, 1, 3, 1, 3],
+    esriSLSDashDotDot: [8, 3, 1, 3, 1, 3],
     esriSLSLongDash: [8, 3],
     esriSLSLongDashDot: [8, 3, 1, 3],
     esriSLSShortDash: [4, 1],
     esriSLSShortDot: [1, 1],
     esriSLSShortDashDot: [4, 1, 1, 1],
     esriSLSShortDashDotDot: [4, 1, 1, 1, 1, 1],
-    esriSLSNull: undefined,
+};
+
+const MARKER_SHAPES: Record<string, MarkerShape> = {
+    esriSMSCircle: 'circle',
+    esriSMSSquare: 'square',
+    esriSMSDiamond: 'diamond',
+    esriSMSTriangle: 'triangle',
+    esriSMSCross: 'cross',
+    esriSMSX: 'x',
 };
 
 // =====================================================================
-// Sprite ID
+// Symbols ➜ drawable parts
 // =====================================================================
 
-function spriteId(symbol: EsriPictureMarkerSymbol | EsriPictureFillSymbol): string {
-    if (symbol.url) return `esri-${symbol.url}`;
-    let hash = 0;
-    const s = symbol.imageData || '';
-    for (let i = 0; i < s.length; i++) {
-        hash = ((hash << 5) - hash) + s.charCodeAt(i);
-        hash |= 0;
-    }
-    return `esri-${Math.abs(hash).toString(36)}`;
+interface CirclePart {
+    kind: 'circle';
+    group: string;
+    color: string;
+    radius: number;
+    strokeColor: string;
+    strokeWidth: number;
+    translate: [number, number];
 }
 
-function collectSprite(
-    symbol: EsriPictureMarkerSymbol | EsriPictureFillSymbol,
-    sprites: SpriteImage[]
-): void {
-    if (!symbol.imageData) return;
-    const id = spriteId(symbol);
-    if (sprites.some((s) => s.id === id)) return;
-    sprites.push({
-        id,
-        imageData: symbol.imageData,
+interface IconPart {
+    kind: 'icon';
+    group: string;
+    image: string;
+    width: number;
+    rotate: number;
+    offset: [number, number];
+}
+
+interface LinePart {
+    kind: 'line';
+    group: string;
+    outline: boolean;
+    color: string;
+    width: number;
+    dash?: number[];
+}
+
+interface FillPart {
+    kind: 'fill';
+    group: string;
+    color: string;
+}
+
+interface PatternPart {
+    kind: 'pattern';
+    group: string;
+    image: string;
+}
+
+type Part = CirclePart | IconPart | LinePart | FillPart | PatternPart;
+
+const GROUP_ORDER = ['fill', 'pattern', 'outline', 'line', 'circle', 'icon'];
+
+function groupKind(group: string): string {
+    return group.split('|')[0];
+}
+
+function linePart(line: EsriOutline | EsriSimpleLineSymbol | null | undefined, outline: boolean): LinePart | undefined {
+    if (!line || line.style === 'esriSLSNull' || !visible(line.color)) return undefined;
+
+    const width = ptToPx(line.width ?? 1);
+    if (width <= 0) return undefined;
+
+    const dash = DASH_PATTERNS[line.style || 'esriSLSSolid'];
+
+    return {
+        kind: 'line',
+        group: `${outline ? 'outline' : 'line'}|${dash ? dash.join(',') : ''}`,
+        outline,
+        color: rgba(line.color),
+        width,
+        dash,
+    };
+}
+
+function offset(symbol: { xoffset?: number; yoffset?: number }): [number, number] {
+    // ESRI offsets are positive up, MapLibre offsets are positive down
+    return [ptToPx(symbol.xoffset || 0), -ptToPx(symbol.yoffset || 0) || 0];
+}
+
+function rotation(symbol: { angle?: number }): number {
+    // ESRI angles are counter-clockwise, MapLibre rotation is clockwise
+    return -(symbol.angle || 0) || 0;
+}
+
+function pictureSprite(ctx: Context, symbol: EsriPictureMarkerSymbol | EsriPictureFillSymbol): SpriteImage | undefined {
+    const scale = symbol.type === 'esriPFS'
+        ? [symbol.xscale || 1, symbol.yscale || 1]
+        : [1, 1];
+
+    const image: SpriteImage = {
+        id: '',
         contentType: symbol.contentType || 'image/png',
-        width: symbol.width,
-        height: symbol.height,
-    });
-}
+        width: ptToPx((symbol.width ?? 12) * scale[0]),
+        height: ptToPx((symbol.height ?? 12) * scale[1]),
+    };
 
-// =====================================================================
-// Expression Builders
-// =====================================================================
-
-/**
- * Build a MapLibre `match` expression.  If every entry produces the same
- * result as the fallback the static value is returned instead.
- */
-function matchExpr(
-    fieldExpr: unknown[],
-    entries: Array<{ value: string | number; result: unknown }>,
-    fallback: unknown,
-): unknown {
-    if (entries.length === 0) return fallback;
-    const allSame = entries.every((e) =>
-        JSON.stringify(e.result) === JSON.stringify(fallback)
-    );
-    if (allSame) return fallback;
-    const expr: unknown[] = ['match', fieldExpr];
-    for (const e of entries) expr.push(e.value, e.result);
-    expr.push(fallback);
-    return expr;
-}
-
-/**
- * Build a MapLibre `step` expression.
- */
-function stepExpr(
-    fieldExpr: unknown[],
-    breaks: Array<{ stop: number; result: unknown }>,
-    fallback: unknown,
-): unknown {
-    if (breaks.length === 0) return fallback;
-    const expr: unknown[] = ['step', fieldExpr, fallback];
-    for (const b of breaks) expr.push(b.stop, b.result);
-    return expr;
-}
-
-/**
- * Return the field expression for a unique-value renderer, handling the
- * multi-field + delimiter case.
- */
-function uvFieldExpr(renderer: EsriUniqueValueRenderer): unknown[] {
-    const fields = [renderer.field1, renderer.field2, renderer.field3]
-        .filter(Boolean) as string[];
-    if (fields.length === 1) return ['get', fields[0]];
-    const delim = renderer.fieldDelimiter || ',';
-    const parts: unknown[] = ['concat'];
-    for (let i = 0; i < fields.length; i++) {
-        if (i > 0) parts.push(delim);
-        parts.push(['get', fields[i]]);
+    if (symbol.imageData) {
+        image.imageData = symbol.imageData;
+    } else if (symbol.url && /^https?:\/\//.test(symbol.url)) {
+        image.url = symbol.url;
+    } else if (symbol.url && ctx.opts.url) {
+        image.url = `${ctx.opts.url.replace(/\/+$/, '')}/images/${symbol.url}`;
+    } else {
+        ctx.warn('Picture symbol has no imageData and no layer url was provided to resolve it');
+        return undefined;
     }
-    return parts;
+
+    const name = symbol.url && /^[\w.-]+$/.test(symbol.url)
+        ? symbol.url
+        : spriteHash(symbol.imageData || symbol.url);
+
+    image.id = `esri-${name}-${spriteHash(image.width, image.height)}`;
+
+    return image;
 }
 
-/**
- * Try to parse a string value as a number for use in match expressions.
- * ESRI serialises all unique-value values as strings, but the underlying
- * field may be numeric.
- */
-function parseValue(v: string): string | number {
-    const n = Number(v);
-    if (!isNaN(n) && String(n) === v) return n;
-    return v;
-}
+function markerParts(ctx: Context, symbol: EsriSimpleMarkerSymbol): Part[] {
+    const size = ptToPx(symbol.size ?? 12);
+    const outline = linePart(symbol.outline, true);
 
-// =====================================================================
-// Symbol ➜ MapLibre Layer Type
-// =====================================================================
-
-type MLLayerType = 'circle' | 'line' | 'fill' | 'symbol';
-
-function symbolToMLType(symbol: EsriSymbol): MLLayerType {
-    switch (symbol.type) {
-        case 'esriSMS': return 'circle';
-        case 'esriSLS': return 'line';
-        case 'esriSFS': return 'fill';
-        case 'esriPMS': return 'symbol';
-        case 'esriPFS': return 'fill';
-        case 'esriTS':  return 'symbol';
+    let shape = MARKER_SHAPES[symbol.style || 'esriSMSCircle'];
+    if (!shape) {
+        ctx.warn(`Marker style ${symbol.style} is drawn as a circle`);
+        shape = 'circle';
     }
-}
 
-// =====================================================================
-// Per-symbol property extractors  (return plain values for expressions)
-// =====================================================================
-
-interface CircleProps {
-    color: string; radius: number;
-    strokeColor: string; strokeWidth: number;
-}
-
-function circleProps(s: EsriSimpleMarkerSymbol): CircleProps {
-    return {
-        color: rgba(s.color),
-        radius: ptToPx(s.size / 2),
-        strokeColor: s.outline ? rgba(s.outline.color) : 'rgba(0,0,0,0)',
-        strokeWidth: s.outline && s.outline.style !== 'esriSLSNull'
-            ? (s.outline.width ?? 1)
-            : 0,
-    };
-}
-
-interface LineProps {
-    color: string; width: number; dash?: number[];
-    opacity: number;
-}
-
-function lineProps(s: EsriSimpleLineSymbol): LineProps {
-    return {
-        color: rgba(s.color),
-        width: ptToPx(s.width),
-        dash: DASH_PATTERNS[s.style],
-        opacity: s.style === 'esriSLSNull' ? 0 : 1,
-    };
-}
-
-interface FillProps {
-    color: string; opacity: number;
-    outlineColor?: string; outlineWidth?: number; outlineDash?: number[];
-}
-
-function fillProps(s: EsriSimpleFillSymbol): FillProps {
-    const fp: FillProps = {
-        color: rgba(s.color),
-        opacity: s.style === 'esriSFSNull' ? 0 : 1,
-    };
-    if (s.outline && s.outline.style !== 'esriSLSNull') {
-        fp.outlineColor = rgba(s.outline.color);
-        fp.outlineWidth = s.outline.width ?? 1;
-        fp.outlineDash = DASH_PATTERNS[s.outline.style || 'esriSLSSolid'];
+    // MapLibre circle layers draw a circle on every vertex of a polygon
+    if (shape === 'circle' && ctx.geometry !== 'esriGeometryPolygon') {
+        return [{
+            kind: 'circle',
+            group: 'circle',
+            color: rgba(symbol.color),
+            radius: round((symbol.size ?? 12) * 2 / 3, 2),
+            strokeColor: outline ? outline.color : TRANSPARENT,
+            strokeWidth: outline ? outline.width : 0,
+            translate: offset(symbol),
+        }];
     }
-    return fp;
+
+    const stroke: SpriteStroke | undefined = outline
+        ? { color: symbol.outline!.color, width: outline.width }
+        : undefined;
+
+    const image = markerSprite(shape, size, symbol.color, stroke);
+
+    return [{
+        kind: 'icon',
+        group: 'icon',
+        image: ctx.sprite(image),
+        width: image.width,
+        rotate: rotation(symbol),
+        offset: offset(symbol),
+    }];
 }
 
-// =====================================================================
-// Simple Renderer ➜ layers
-// =====================================================================
-
-function simpleRendererLayers(
-    renderer: EsriSimpleRenderer,
-    transparency: number | undefined,
-    sprites: SpriteImage[],
-): MapLibreLayer[] {
-    return symbolLayers('esri-layer', renderer.symbol, transparency, sprites);
-}
-
-function symbolLayers(
-    id: string,
-    symbol: EsriSymbol,
-    transparency: number | undefined,
-    sprites: SpriteImage[],
-    filter?: unknown,
-): MapLibreLayer[] {
-    const base: LayerBase = {
-        id,
-        source: SOURCE_ID,
-        'source-layer': SOURCE_LAYER,
-        ...(filter ? { filter } : {}),
-    };
+function symbolParts(ctx: Context, symbol: EsriSymbol | null | undefined): Part[] {
+    if (!symbol || typeof symbol !== 'object') return [];
 
     switch (symbol.type) {
-        case 'esriSMS': {
-            const p = circleProps(symbol);
-            return [{
-                ...base, type: 'circle' as const,
-                paint: {
-                    'circle-color': p.color,
-                    'circle-radius': p.radius,
-                    'circle-opacity': layerOpacity(transparency),
-                    'circle-stroke-color': p.strokeColor,
-                    'circle-stroke-width': p.strokeWidth,
-                    'circle-stroke-opacity': layerOpacity(transparency),
-                },
-            }];
-        }
+        case 'esriSMS':
+            return markerParts(ctx, symbol);
         case 'esriSLS': {
-            const p = lineProps(symbol);
-            const paint: Record<string, unknown> = {
-                'line-color': p.color,
-                'line-width': p.width,
-                'line-opacity': p.opacity * layerOpacity(transparency),
-            };
-            if (p.dash) paint['line-dasharray'] = p.dash;
-            return [{ ...base, type: 'line' as const, paint }];
+            const line = linePart(symbol, false);
+            return line ? [line] : [];
         }
         case 'esriSFS': {
-            const p = fillProps(symbol);
-            const layers: MapLibreLayer[] = [{
-                ...base, type: 'fill' as const,
-                paint: {
-                    'fill-color': p.color,
-                    'fill-opacity': p.opacity * layerOpacity(transparency),
-                },
-            }];
-            if (p.outlineColor) {
-                const olPaint: Record<string, unknown> = {
-                    'line-color': p.outlineColor,
-                    'line-width': p.outlineWidth ?? 1,
-                    'line-opacity': layerOpacity(transparency),
-                };
-                if (p.outlineDash) olPaint['line-dasharray'] = p.outlineDash;
-                layers.push({
-                    ...base, id: `${id}-outline`, type: 'line' as const,
-                    paint: olPaint,
-                });
+            const parts: Part[] = [];
+
+            if (isHatch(symbol.style)) {
+                if (visible(symbol.color)) {
+                    parts.push({
+                        kind: 'pattern',
+                        group: 'pattern',
+                        image: ctx.sprite(hatchSprite(symbol.style, symbol.color)),
+                    });
+                }
+            } else if (symbol.style !== 'esriSFSNull' && visible(symbol.color)) {
+                parts.push({ kind: 'fill', group: 'fill', color: rgba(symbol.color) });
             }
-            return layers;
+
+            const outline = linePart(symbol.outline, true);
+            if (outline) parts.push(outline);
+            return parts;
         }
         case 'esriPMS': {
-            collectSprite(symbol, sprites);
-            const layout: Record<string, unknown> = {
-                'icon-image': spriteId(symbol),
-                'icon-allow-overlap': true,
-            };
-            if (symbol.angle) layout['icon-rotate'] = symbol.angle;
-            if (symbol.xoffset || symbol.yoffset) {
-                layout['icon-offset'] = [symbol.xoffset || 0, symbol.yoffset || 0];
-            }
-            const paint: Record<string, unknown> = {};
-            const op = layerOpacity(transparency);
-            if (op < 1) paint['icon-opacity'] = op;
-            return [{ ...base, type: 'symbol' as const, layout, paint }];
+            const image = pictureSprite(ctx, symbol);
+            if (!image) return [];
+
+            return [{
+                kind: 'icon',
+                group: 'icon',
+                image: ctx.sprite(image),
+                width: image.width,
+                rotate: rotation(symbol),
+                offset: offset(symbol),
+            }];
         }
         case 'esriPFS': {
-            collectSprite(symbol, sprites);
-            const layers: MapLibreLayer[] = [{
-                ...base, type: 'fill' as const,
-                paint: {
-                    'fill-pattern': spriteId(symbol),
-                    'fill-opacity': layerOpacity(transparency),
-                },
-            }];
-            if (symbol.outline && symbol.outline.style !== 'esriSLSNull') {
-                const olPaint: Record<string, unknown> = {
-                    'line-color': rgba(symbol.outline.color),
-                    'line-width': symbol.outline.width ?? 1,
-                    'line-opacity': layerOpacity(transparency),
-                };
-                const dash = DASH_PATTERNS[symbol.outline.style || 'esriSLSSolid'];
-                if (dash) olPaint['line-dasharray'] = dash;
-                layers.push({
-                    ...base, id: `${id}-outline`, type: 'line' as const,
-                    paint: olPaint,
-                });
-            }
-            return layers;
+            const parts: Part[] = [];
+            const image = pictureSprite(ctx, symbol);
+            if (image) parts.push({ kind: 'pattern', group: 'pattern', image: ctx.sprite(image) });
+
+            const outline = linePart(symbol.outline, true);
+            if (outline) parts.push(outline);
+            return parts;
         }
-        case 'esriTS': {
-            const layout: Record<string, unknown> = {};
-            const paint: Record<string, unknown> = {
-                'text-color': rgba(symbol.color),
-            };
-            if (symbol.font) {
-                const family = symbol.font.family || 'Arial Unicode MS';
-                const bold = symbol.font.weight === 'bold' || symbol.font.weight === 'bolder';
-                layout['text-font'] = [bold ? `${family} Bold` : `${family} Regular`];
-                if (typeof symbol.font.size === 'number') {
-                    layout['text-size'] = ptToPx(symbol.font.size);
+        default:
+            ctx.warn(`Unsupported symbol type ${String((symbol as { type?: unknown }).type)}`);
+            return [];
+    }
+}
+
+// =====================================================================
+// Renderers ➜ classifiers
+// =====================================================================
+
+/**
+ * Selects between one output per renderer class, with `fallback` used for
+ * features that match no class
+ */
+interface Classifier {
+    symbols: Array<EsriSymbol | null | undefined>;
+    fallback?: EsriSymbol | null;
+    pick(outputs: Expr[], fallback: Expr): Expr;
+}
+
+function simpleClassifier(symbol: EsriSymbol | null | undefined): Classifier {
+    return {
+        symbols: [symbol],
+        pick: (outputs) => outputs[0],
+    };
+}
+
+interface NumericValue {
+    value: Expr;
+    guard: Expr;
+}
+
+function isNumber(expr: Expr): Expr {
+    return ['==', ['typeof', expr], 'number'];
+}
+
+function numericValue(
+    ctx: Context,
+    field: string,
+    normalizationField?: string | null,
+    normalizationType?: string,
+    normalizationTotal?: number | null,
+): NumericValue {
+    const get: Expr = ['get', ctx.field(field)];
+
+    if (normalizationField && (!normalizationType || normalizationType === 'esriNormalizeByField')) {
+        const by: Expr = ['get', ctx.field(normalizationField)];
+        return {
+            value: ['/', get, by],
+            guard: ['all', isNumber(get), isNumber(by), ['!=', by, 0]],
+        };
+    }
+
+    if (normalizationType === 'esriNormalizeByLog') {
+        return { value: ['log10', get], guard: ['all', isNumber(get), ['>', get, 0]] };
+    }
+
+    if (normalizationType === 'esriNormalizeByPercentOfTotal' && normalizationTotal) {
+        return { value: ['*', ['/', get, normalizationTotal], 100], guard: isNumber(get) };
+    }
+
+    return { value: get, guard: isNumber(get) };
+}
+
+function uniqueValueInfos(renderer: EsriUniqueValueRenderer, delimiter: string): EsriUniqueValueInfo[] {
+    if (Array.isArray(renderer.uniqueValueInfos) && renderer.uniqueValueInfos.length) {
+        return renderer.uniqueValueInfos;
+    }
+
+    const infos: EsriUniqueValueInfo[] = [];
+    for (const group of renderer.uniqueValueGroups || []) {
+        for (const cls of group.classes || []) {
+            for (const values of cls.values || []) {
+                infos.push({ symbol: cls.symbol, value: values.join(delimiter) });
+            }
+        }
+    }
+    return infos;
+}
+
+function uniqueValueClassifier(ctx: Context, renderer: EsriUniqueValueRenderer): Classifier {
+    const delimiter = renderer.fieldDelimiter || ',';
+    const infos = uniqueValueInfos(renderer, delimiter).filter((info) => info && info.value !== undefined);
+
+    let fields = [renderer.field1, renderer.field2, renderer.field3]
+        .filter((field): field is string => typeof field === 'string' && field.length > 0);
+
+    if (fields.length === 0) {
+        const field = arcadeField(renderer.valueExpression);
+
+        if (!field) {
+            ctx.warn('Unique value renderer is driven by an Arcade expression; all features use a single symbol');
+            return simpleClassifier(renderer.defaultSymbol ?? infos[0]?.symbol);
+        }
+
+        fields = [field];
+    }
+
+    // Values are compared as strings as ESRI serialises numeric values as strings
+    let key: Expr;
+    if (fields.length === 1) {
+        key = ['to-string', ['get', ctx.field(fields[0])]];
+    } else {
+        key = ['concat'];
+        fields.forEach((field, i) => {
+            if (i > 0) (key as Expr[]).push(delimiter);
+            (key as Expr[]).push(['get', ctx.field(field)]);
+        });
+    }
+
+    const seen = new Set<string>();
+    const classes: Array<{ label: string; info: EsriUniqueValueInfo }> = [];
+
+    for (const info of infos) {
+        const raw = String(info.value);
+        const label = (fields.length === 1 ? [raw] : raw.split(delimiter))
+            .map((value) => value === '<Null>' ? '' : value)
+            .join(delimiter);
+
+        if (seen.has(label)) continue;
+        seen.add(label);
+        classes.push({ label, info });
+    }
+
+    return {
+        symbols: classes.map((cls) => cls.info.symbol),
+        fallback: renderer.defaultSymbol,
+        pick(outputs, fallback) {
+            const branches = new Map<string, { output: Expr; labels: string[] }>();
+
+            classes.forEach((cls, i) => {
+                if (same(outputs[i], fallback)) return;
+                const id = JSON.stringify(outputs[i]);
+                if (!branches.has(id)) branches.set(id, { output: outputs[i], labels: [] });
+                branches.get(id)!.labels.push(cls.label);
+            });
+
+            if (branches.size === 0) return fallback;
+
+            const expr: Expr[] = ['match', key];
+            for (const branch of branches.values()) {
+                expr.push(branch.labels.length === 1 ? branch.labels[0] : branch.labels, branch.output);
+            }
+            expr.push(fallback);
+            return expr;
+        },
+    };
+}
+
+function classBreaksClassifier(ctx: Context, renderer: EsriClassBreaksRenderer): Classifier {
+    const infos = (renderer.classBreakInfos || [])
+        .filter((info) => info && typeof info.classMaxValue === 'number')
+        .sort((a, b) => a.classMaxValue - b.classMaxValue);
+
+    const field = renderer.field || arcadeField(renderer.valueExpression);
+
+    if (!field) {
+        ctx.warn('Class breaks renderer is driven by an Arcade expression; all features use a single symbol');
+        return simpleClassifier(renderer.defaultSymbol ?? infos[0]?.symbol);
+    }
+
+    const { value, guard } = numericValue(
+        ctx,
+        field,
+        renderer.normalizationField,
+        renderer.normalizationType,
+        renderer.normalizationTotal,
+    );
+
+    const lower = typeof renderer.minValue === 'number' ? renderer.minValue : infos[0]?.classMinValue;
+
+    return {
+        symbols: infos.map((info) => info.symbol),
+        fallback: renderer.defaultSymbol,
+        pick(outputs, fallback) {
+            // A class covers (previous max, max], the first class also includes its lower bound
+            let branches: Array<{ test: Expr; output: Expr }> = [];
+
+            if (typeof lower === 'number' && lower > Number.MIN_SAFE_INTEGER) {
+                branches.push({ test: ['<', value, lower], output: fallback });
+            }
+
+            // An unbounded final class takes every remaining value
+            let rest = fallback;
+
+            infos.forEach((info, i) => {
+                const min = info.classMinValue;
+                if (i > 0 && typeof min === 'number' && min > infos[i - 1].classMaxValue) {
+                    branches.push({ test: ['<', value, min], output: fallback });
                 }
+
+                if (i === infos.length - 1 && info.classMaxValue >= Number.MAX_SAFE_INTEGER) {
+                    rest = outputs[i];
+                } else {
+                    branches.push({ test: ['<=', value, info.classMaxValue], output: outputs[i] });
+                }
+            });
+
+            branches = branches.filter((branch, i) => {
+                const next = i + 1 < branches.length ? branches[i + 1].output : rest;
+                return !same(branch.output, next);
+            });
+
+            if (branches.length === 0 && same(rest, fallback)) return fallback;
+
+            const expr: Expr[] = ['case', ['!', guard], fallback];
+            for (const branch of branches) expr.push(branch.test, branch.output);
+            expr.push(rest);
+            return expr;
+        },
+    };
+}
+
+// =====================================================================
+// Visual variables
+// =====================================================================
+
+interface VisualVariables {
+    color?: (base: Expr) => Expr;
+    /** Size in pixels multiplied by `factor` */
+    size?: (base: Expr, factor: number) => Expr;
+    opacity?: (base: number) => Expr;
+    rotation?: (base: Expr) => Expr;
+}
+
+function interpolate(value: Expr, stops: Array<[number, Expr]>): Expr | undefined {
+    const sorted = stops
+        .filter(([stop]) => typeof stop === 'number' && Number.isFinite(stop))
+        .sort((a, b) => a[0] - b[0])
+        .filter(([stop], i, all) => i === 0 || stop !== all[i - 1][0]);
+
+    if (sorted.length === 0) return undefined;
+
+    return ['interpolate', ['linear'], value, ...sorted.flat()];
+}
+
+function rotationVariable(ctx: Context, field: string, type?: string): (base: Expr) => Expr {
+    const get: Expr = ['get', ctx.field(field)];
+    // geographic: clockwise from north, arithmetic: counter-clockwise from east
+    const rotate: Expr = type === 'arithmetic' ? ['-', 90, get] : get;
+
+    return (base) => ['case', isNumber(get), base === 0 ? rotate : ['+', base, rotate], base];
+}
+
+function visualVariables(ctx: Context, renderer: EsriRendererBase): VisualVariables {
+    const vars: VisualVariables = {};
+
+    for (const variable of renderer.visualVariables || []) {
+        if (!variable || typeof variable !== 'object') continue;
+
+        if (!variable.field) {
+            ctx.warn(`Visual variable ${variable.type} is driven by an expression and was ignored`);
+            continue;
+        }
+
+        const { value, guard } = numericValue(ctx, variable.field, variable.normalizationField);
+        const stops = Array.isArray(variable.stops) ? variable.stops : [];
+
+        if (variable.type === 'colorInfo') {
+            const expr = interpolate(value, stops.map((stop) => [stop.value, rgba(stop.color)]));
+            if (expr) vars.color = (base) => ['case', guard, expr, base];
+        } else if (variable.type === 'transparencyInfo') {
+            vars.opacity = (base) => {
+                const expr = interpolate(value, stops.map((stop) => [
+                    stop.value,
+                    round((1 - Math.min(Math.max(stop.transparency ?? 0, 0), 100) / 100) * base),
+                ]));
+                return expr ? ['case', guard, expr, base] : base;
+            };
+        } else if (variable.type === 'sizeInfo') {
+            if (variable.target === 'outline' || variable.expression || (variable.valueUnit && variable.valueUnit !== 'unknown')) {
+                ctx.warn('Visual variable sizeInfo for outlines, map scale or real-world units was ignored');
+                continue;
             }
-            if (symbol.angle) layout['text-rotate'] = symbol.angle;
-            if (symbol.haloColor) paint['text-halo-color'] = rgba(symbol.haloColor);
-            if (typeof symbol.haloSize === 'number') paint['text-halo-width'] = ptToPx(symbol.haloSize);
-            const op = layerOpacity(transparency);
-            if (op < 1) paint['text-opacity'] = op;
-            return [{ ...base, type: 'symbol' as const, layout, paint }];
+
+            let sizes: Array<[number, number]>;
+            if (stops.length) {
+                sizes = stops.map((stop) => [stop.value, stop.size ?? 0]);
+            } else if (
+                typeof variable.minSize === 'number' && typeof variable.maxSize === 'number'
+                && typeof variable.minDataValue === 'number' && typeof variable.maxDataValue === 'number'
+            ) {
+                sizes = [
+                    [variable.minDataValue, variable.minSize],
+                    [variable.maxDataValue, variable.maxSize],
+                ];
+            } else {
+                ctx.warn('Visual variable sizeInfo for outlines, map scale or real-world units was ignored');
+                continue;
+            }
+
+            vars.size = (base, factor) => {
+                const expr = interpolate(value, sizes.map(([stop, size]) => [stop, round(ptToPx(size) * factor, 4)]));
+                return expr ? ['case', guard, expr, base] : base;
+            };
+        } else if (variable.type === 'rotationInfo') {
+            vars.rotation = rotationVariable(ctx, variable.field, variable.rotationType);
         }
     }
+
+    const legacy = renderer.rotationExpression?.match(/^\s*\[([^\]]+)\]\s*$/);
+    if (!vars.rotation && legacy) {
+        vars.rotation = rotationVariable(ctx, legacy[1], renderer.rotationType);
+    }
+
+    return vars;
 }
 
 // =====================================================================
-// Unique-Value Renderer ➜ layers  (uses `match` expressions)
+// Classifier ➜ layers
 // =====================================================================
 
-function uniqueValueRendererLayers(
-    renderer: EsriUniqueValueRenderer,
-    transparency: number | undefined,
-    sprites: SpriteImage[],
-): MapLibreLayer[] {
-    const infos = renderer.uniqueValueInfos;
-    if (!infos || infos.length === 0) {
-        if (renderer.defaultSymbol) {
-            return symbolLayers('esri-layer', renderer.defaultSymbol, transparency, sprites);
-        }
-        return [];
-    }
+function renderLayers(ctx: Context, classifier: Classifier, prefix: string, vars: VisualVariables): MapLibreLayer[] {
+    const parts = classifier.symbols.map((symbol) => symbolParts(ctx, symbol));
+    const fallbackParts = symbolParts(ctx, classifier.fallback);
 
-    // Group by target MapLibre layer type
-    const groups = new Map<MLLayerType, EsriUniqueValueInfo[]>();
-    for (const info of infos) {
-        const t = symbolToMLType(info.symbol);
-        if (!groups.has(t)) groups.set(t, []);
-        groups.get(t)!.push(info);
-    }
+    const groups = [...new Set([...parts.flat(), ...fallbackParts].map((part) => part.group))]
+        .sort((a, b) => GROUP_ORDER.indexOf(groupKind(a)) - GROUP_ORDER.indexOf(groupKind(b)));
 
-    // All same type → single layer with match expressions
-    if (groups.size === 1) {
-        const mlType = [...groups.keys()][0];
-        return uvSameTypeLayers(mlType, renderer, transparency, sprites);
-    }
+    const primary = groups.filter((group) => groupKind(group) !== 'outline');
 
-    // Mixed types → separate layers per type with filters
-    return uvMixedTypeLayers(groups, renderer, transparency, sprites);
-}
-
-function uvSameTypeLayers(
-    mlType: MLLayerType,
-    renderer: EsriUniqueValueRenderer,
-    transparency: number | undefined,
-    sprites: SpriteImage[],
-): MapLibreLayer[] {
-    const field = uvFieldExpr(renderer);
-    const infos = renderer.uniqueValueInfos;
-
-    switch (mlType) {
-        case 'circle': return uvCircleLayers(field, infos, renderer.defaultSymbol, transparency);
-        case 'line':   return uvLineLayers(field, infos, renderer.defaultSymbol, transparency);
-        case 'fill':   return uvFillLayers(field, infos, renderer.defaultSymbol, transparency);
-        case 'symbol': return uvSymbolLayers(field, infos, renderer.defaultSymbol, transparency, sprites);
-    }
-}
-
-function uvCircleLayers(
-    field: unknown[], infos: EsriUniqueValueInfo[],
-    defaultSymbol: EsriSymbol | undefined, transparency: number | undefined,
-): MapLibreLayer[] {
-    const entries = infos.map((i) => ({ value: parseValue(i.value), props: circleProps(i.symbol as EsriSimpleMarkerSymbol) }));
-    const def = defaultSymbol?.type === 'esriSMS'
-        ? circleProps(defaultSymbol)
-        : { color: 'rgba(0,0,0,1)', radius: 5, strokeColor: 'rgba(0,0,0,0)', strokeWidth: 0 };
-
-    return [{
-        id: 'esri-layer', type: 'circle' as const, source: SOURCE_ID, 'source-layer': SOURCE_LAYER,
-        paint: {
-            'circle-color': matchExpr(field, entries.map((e) => ({ value: e.value, result: e.props.color })), def.color),
-            'circle-radius': matchExpr(field, entries.map((e) => ({ value: e.value, result: e.props.radius })), def.radius),
-            'circle-opacity': layerOpacity(transparency),
-            'circle-stroke-color': matchExpr(field, entries.map((e) => ({ value: e.value, result: e.props.strokeColor })), def.strokeColor),
-            'circle-stroke-width': matchExpr(field, entries.map((e) => ({ value: e.value, result: e.props.strokeWidth })), def.strokeWidth),
-            'circle-stroke-opacity': layerOpacity(transparency),
-        },
-    }];
-}
-
-function uvLineLayers(
-    field: unknown[], infos: EsriUniqueValueInfo[],
-    defaultSymbol: EsriSymbol | undefined, transparency: number | undefined,
-): MapLibreLayer[] {
-    const entries = infos.map((i) => ({ value: parseValue(i.value), props: lineProps(i.symbol as EsriSimpleLineSymbol) }));
-    const def = defaultSymbol?.type === 'esriSLS'
-        ? lineProps(defaultSymbol)
-        : { color: 'rgba(0,0,0,1)', width: 1, opacity: 1 };
-
-    const paint: Record<string, unknown> = {
-        'line-color': matchExpr(field, entries.map((e) => ({ value: e.value, result: e.props.color })), def.color),
-        'line-width': matchExpr(field, entries.map((e) => ({ value: e.value, result: e.props.width })), def.width),
-        'line-opacity': matchExpr(field, entries.map((e) => ({ value: e.value, result: e.props.opacity * layerOpacity(transparency) })), def.opacity * layerOpacity(transparency)),
+    const layerId = (group: string): string => {
+        const kind = groupKind(group);
+        if (kind !== 'outline' && primary.length === 1) return prefix;
+        const index = groups.filter((other) => groupKind(other) === kind).indexOf(group);
+        return `${prefix}-${kind}${index ? `-${index}` : ''}`;
     };
-    // dash-array doesn't support expressions; use the most common pattern
-    const dashes = entries.map((e) => e.props.dash).filter(Boolean);
-    if (dashes.length > 0) paint['line-dasharray'] = dashes[0];
 
-    return [{
-        id: 'esri-layer', type: 'line' as const, source: SOURCE_ID, 'source-layer': SOURCE_LAYER,
-        paint,
-    }];
-}
+    const opacity = (): Expr => vars.opacity ? vars.opacity(ctx.opacity) : ctx.opacity;
 
-function uvFillLayers(
-    field: unknown[], infos: EsriUniqueValueInfo[],
-    defaultSymbol: EsriSymbol | undefined, transparency: number | undefined,
-): MapLibreLayer[] {
-    const entries = infos.map((i) => ({ value: parseValue(i.value), props: fillProps(i.symbol as EsriSimpleFillSymbol) }));
-    const def = defaultSymbol?.type === 'esriSFS'
-        ? fillProps(defaultSymbol)
-        : { color: 'rgba(0,0,0,1)', opacity: 1 };
-
-    const layers: MapLibreLayer[] = [{
-        id: 'esri-layer', type: 'fill' as const, source: SOURCE_ID, 'source-layer': SOURCE_LAYER,
-        paint: {
-            'fill-color': matchExpr(field, entries.map((e) => ({ value: e.value, result: e.props.color })), def.color),
-            'fill-opacity': matchExpr(field, entries.map((e) => ({ value: e.value, result: e.props.opacity * layerOpacity(transparency) })), (def.opacity ?? 1) * layerOpacity(transparency)),
-        },
-    }];
-
-    // Outline layer if any symbol has one
-    const hasOutline = entries.some((e) => e.props.outlineColor);
-    if (hasOutline) {
-        const defOlColor = def.outlineColor || 'rgba(0,0,0,0)';
-        const defOlWidth = def.outlineWidth ?? 0;
-        layers.push({
-            id: 'esri-layer-outline', type: 'line' as const, source: SOURCE_ID, 'source-layer': SOURCE_LAYER,
-            paint: {
-                'line-color': matchExpr(field, entries.filter((e) => e.props.outlineColor).map((e) => ({ value: e.value, result: e.props.outlineColor! })), defOlColor),
-                'line-width': matchExpr(field, entries.filter((e) => e.props.outlineWidth != null).map((e) => ({ value: e.value, result: e.props.outlineWidth! })), defOlWidth),
-                'line-opacity': layerOpacity(transparency),
-            },
-        });
-    }
-    return layers;
-}
-
-function uvSymbolLayers(
-    field: unknown[], infos: EsriUniqueValueInfo[],
-    defaultSymbol: EsriSymbol | undefined, transparency: number | undefined,
-    sprites: SpriteImage[],
-): MapLibreLayer[] {
-    for (const info of infos) {
-        const s = info.symbol;
-        if (s.type === 'esriPMS' || s.type === 'esriPFS') collectSprite(s, sprites);
-    }
-    if (defaultSymbol && (defaultSymbol.type === 'esriPMS' || defaultSymbol.type === 'esriPFS')) {
-        collectSprite(defaultSymbol, sprites);
-    }
-
-    const pmsInfos = infos.filter((i) => i.symbol.type === 'esriPMS');
-    const defaultPms = defaultSymbol?.type === 'esriPMS' ? defaultSymbol : undefined;
-
-    const defaultImage = defaultPms ? spriteId(defaultPms) : '';
-    const entries = pmsInfos.map((i) => ({
-        value: parseValue(i.value),
-        result: spriteId(i.symbol as EsriPictureMarkerSymbol),
-    }));
-
-    const layout: Record<string, unknown> = {
-        'icon-image': matchExpr(field, entries, defaultImage),
-        'icon-allow-overlap': true,
-    };
-    const paint: Record<string, unknown> = {};
-    const op = layerOpacity(transparency);
-    if (op < 1) paint['icon-opacity'] = op;
-
-    return [{
-        id: 'esri-layer', type: 'symbol' as const, source: SOURCE_ID, 'source-layer': SOURCE_LAYER,
-        layout, paint,
-    }];
-}
-
-function uvMixedTypeLayers(
-    groups: Map<MLLayerType, EsriUniqueValueInfo[]>,
-    renderer: EsriUniqueValueRenderer,
-    transparency: number | undefined,
-    sprites: SpriteImage[],
-): MapLibreLayer[] {
-    const field = uvFieldExpr(renderer);
     const layers: MapLibreLayer[] = [];
-    let idx = 0;
 
-    for (const [, infos] of groups) {
-        for (const info of infos) {
-            const id = `esri-layer-${idx}`;
-            const filter = ['==', field, parseValue(info.value)];
-            layers.push(...symbolLayers(id, info.symbol, transparency, sprites, filter));
-            idx++;
+    for (const group of groups) {
+        const members = parts.map((list) => list.find((part) => part.group === group));
+        const fallback = fallbackParts.find((part) => part.group === group);
+        const first = members.find((member) => member !== undefined) ?? fallback!;
+
+        const filter = classifier.pick(members.map((member) => member !== undefined), fallback !== undefined);
+        if (filter === false) continue;
+
+        const prop = <P extends Part>(fn: (part: P) => Expr): Expr => classifier.pick(
+            members.map((member) => fn((member ?? first) as P)),
+            fn((fallback ?? first) as P),
+        );
+
+        const base = ctx.base(layerId(group), filter);
+
+        if (first.kind === 'fill') {
+            const color = prop<FillPart>((part) => part.color);
+            layers.push({
+                ...base,
+                type: 'fill',
+                paint: {
+                    'fill-color': vars.color ? vars.color(color) : color,
+                    'fill-opacity': opacity(),
+                },
+            });
+        } else if (first.kind === 'pattern') {
+            layers.push({
+                ...base,
+                type: 'fill',
+                paint: {
+                    'fill-pattern': prop<PatternPart>((part) => part.image),
+                    'fill-opacity': opacity(),
+                },
+            });
+        } else if (first.kind === 'line') {
+            const color = prop<LinePart>((part) => part.color);
+            const width = prop<LinePart>((part) => part.width);
+            const paint: Record<string, unknown> = {
+                'line-color': vars.color && !first.outline ? vars.color(color) : color,
+                'line-width': vars.size && !first.outline ? vars.size(width, 1) : width,
+                'line-opacity': opacity(),
+            };
+            if (first.dash) paint['line-dasharray'] = first.dash;
+            layers.push({ ...base, type: 'line', paint });
+        } else if (first.kind === 'circle') {
+            const color = prop<CirclePart>((part) => part.color);
+            const radius = prop<CirclePart>((part) => part.radius);
+            const translate = prop<CirclePart>((part) => ['literal', part.translate]);
+
+            const paint: Record<string, unknown> = {
+                'circle-color': vars.color ? vars.color(color) : color,
+                'circle-radius': vars.size ? vars.size(radius, 0.5) : radius,
+                'circle-opacity': opacity(),
+                'circle-stroke-color': prop<CirclePart>((part) => part.strokeColor),
+                'circle-stroke-width': prop<CirclePart>((part) => part.strokeWidth),
+                'circle-stroke-opacity': opacity(),
+            };
+
+            if (same(translate, ['literal', first.translate]) && (first.translate[0] || first.translate[1])) {
+                paint['circle-translate'] = first.translate;
+            }
+
+            layers.push({ ...base, type: 'circle', paint });
+        } else if (first.kind === 'icon') {
+            if (vars.color) ctx.warn('Visual variable colorInfo cannot be applied to image symbols');
+
+            const layout: Record<string, unknown> = {
+                'icon-image': prop<IconPart>((part) => part.image),
+                'icon-allow-overlap': true,
+            };
+
+            if (vars.size) {
+                const width = prop<IconPart>((part) => part.width);
+                layout['icon-size'] = typeof width === 'number'
+                    ? vars.size(1, 1 / width)
+                    : ['/', vars.size(width, 1), width];
+            }
+
+            const rotate = prop<IconPart>((part) => part.rotate);
+            if (vars.rotation) {
+                layout['icon-rotate'] = vars.rotation(rotate);
+                layout['icon-rotation-alignment'] = 'map';
+            } else if (rotate !== 0) {
+                layout['icon-rotate'] = rotate;
+            }
+
+            const iconOffset = prop<IconPart>((part) => ['literal', part.offset]);
+            if (!same(iconOffset, ['literal', [0, 0]])) layout['icon-offset'] = iconOffset;
+
+            const iconOpacity = opacity();
+            layers.push({
+                ...base,
+                type: 'symbol',
+                layout,
+                paint: iconOpacity === 1 ? {} : { 'icon-opacity': iconOpacity },
+            });
         }
-    }
-
-    // Default symbol for unmatched values
-    if (renderer.defaultSymbol) {
-        const matchedValues = renderer.uniqueValueInfos.map((i) => parseValue(i.value));
-        const filter = ['!', ['in', field, ['literal', matchedValues]]];
-        layers.push(...symbolLayers(`esri-layer-default`, renderer.defaultSymbol, transparency, sprites, filter));
     }
 
     return layers;
 }
 
-// =====================================================================
-// Class-Breaks Renderer ➜ layers  (uses `step` expressions)
-// =====================================================================
-
-function classBreaksRendererLayers(
-    renderer: EsriClassBreaksRenderer,
-    transparency: number | undefined,
-    sprites: SpriteImage[],
-): MapLibreLayer[] {
-    const breaks = renderer.classBreakInfos;
-    if (!breaks || breaks.length === 0) {
-        if (renderer.defaultSymbol) {
-            return symbolLayers('esri-layer', renderer.defaultSymbol, transparency, sprites);
-        }
-        return [];
-    }
-
-    // Check all same type
-    const types = new Set(breaks.map((b) => symbolToMLType(b.symbol)));
-    if (types.size !== 1) {
-        return cbMixedTypeLayers(renderer, transparency, sprites);
-    }
-
-    const mlType = [...types][0];
-    const field: unknown[] = ['get', renderer.field];
-
-    switch (mlType) {
-        case 'circle': return cbCircleLayers(field, breaks, renderer.defaultSymbol, transparency);
-        case 'line':   return cbLineLayers(field, breaks, renderer.defaultSymbol, transparency);
-        case 'fill':   return cbFillLayers(field, breaks, renderer.defaultSymbol, transparency);
-        case 'symbol': return cbSymbolLayers(field, breaks, renderer.defaultSymbol, transparency, sprites);
-    }
-}
-
-function cbCircleLayers(
-    field: unknown[], breaks: EsriClassBreakInfo[],
-    defaultSymbol: EsriSymbol | undefined, transparency: number | undefined,
-): MapLibreLayer[] {
-    const entries = breaks.map((b) => ({ stop: b.classMaxValue, props: circleProps(b.symbol as EsriSimpleMarkerSymbol) }));
-    const def = defaultSymbol?.type === 'esriSMS'
-        ? circleProps(defaultSymbol)
-        : entries[0].props;
-
-    return [{
-        id: 'esri-layer', type: 'circle' as const, source: SOURCE_ID, 'source-layer': SOURCE_LAYER,
-        paint: {
-            'circle-color': stepExpr(field, entries.map((e) => ({ stop: e.stop, result: e.props.color })), def.color),
-            'circle-radius': stepExpr(field, entries.map((e) => ({ stop: e.stop, result: e.props.radius })), def.radius),
-            'circle-opacity': layerOpacity(transparency),
-            'circle-stroke-color': stepExpr(field, entries.map((e) => ({ stop: e.stop, result: e.props.strokeColor })), def.strokeColor),
-            'circle-stroke-width': stepExpr(field, entries.map((e) => ({ stop: e.stop, result: e.props.strokeWidth })), def.strokeWidth),
-            'circle-stroke-opacity': layerOpacity(transparency),
-        },
-    }];
-}
-
-function cbLineLayers(
-    field: unknown[], breaks: EsriClassBreakInfo[],
-    defaultSymbol: EsriSymbol | undefined, transparency: number | undefined,
-): MapLibreLayer[] {
-    const entries = breaks.map((b) => ({ stop: b.classMaxValue, props: lineProps(b.symbol as EsriSimpleLineSymbol) }));
-    const def = defaultSymbol?.type === 'esriSLS'
-        ? lineProps(defaultSymbol)
-        : entries[0].props;
-
+function heatmapLayers(ctx: Context, renderer: EsriHeatmapRenderer): MapLibreLayer[] {
     const paint: Record<string, unknown> = {
-        'line-color': stepExpr(field, entries.map((e) => ({ stop: e.stop, result: e.props.color })), def.color),
-        'line-width': stepExpr(field, entries.map((e) => ({ stop: e.stop, result: e.props.width })), def.width),
-        'line-opacity': stepExpr(field, entries.map((e) => ({ stop: e.stop, result: e.props.opacity * layerOpacity(transparency) })), def.opacity * layerOpacity(transparency)),
+        'heatmap-radius': ptToPx(renderer.radius ?? renderer.blurRadius ?? 10),
+        'heatmap-opacity': ctx.opacity,
     };
-    const dashes = entries.map((e) => e.props.dash).filter(Boolean);
-    if (dashes.length > 0) paint['line-dasharray'] = dashes[0];
 
-    return [{
-        id: 'esri-layer', type: 'line' as const, source: SOURCE_ID, 'source-layer': SOURCE_LAYER,
-        paint,
-    }];
-}
+    const color = interpolate(
+        ['heatmap-density'],
+        (renderer.colorStops || []).map((stop) => [stop.ratio, rgba(stop.color)]),
+    );
+    if (color) paint['heatmap-color'] = color;
 
-function cbFillLayers(
-    field: unknown[], breaks: EsriClassBreakInfo[],
-    defaultSymbol: EsriSymbol | undefined, transparency: number | undefined,
-): MapLibreLayer[] {
-    const entries = breaks.map((b) => ({ stop: b.classMaxValue, props: fillProps(b.symbol as EsriSimpleFillSymbol) }));
-    const def = defaultSymbol?.type === 'esriSFS'
-        ? fillProps(defaultSymbol)
-        : entries[0].props;
-
-    const layers: MapLibreLayer[] = [{
-        id: 'esri-layer', type: 'fill' as const, source: SOURCE_ID, 'source-layer': SOURCE_LAYER,
-        paint: {
-            'fill-color': stepExpr(field, entries.map((e) => ({ stop: e.stop, result: e.props.color })), def.color),
-            'fill-opacity': stepExpr(field, entries.map((e) => ({ stop: e.stop, result: e.props.opacity * layerOpacity(transparency) })), (def.opacity ?? 1) * layerOpacity(transparency)),
-        },
-    }];
-
-    const hasOutline = entries.some((e) => e.props.outlineColor);
-    if (hasOutline) {
-        const defOlColor = def.outlineColor || 'rgba(0,0,0,0)';
-        const defOlWidth = def.outlineWidth ?? 0;
-        layers.push({
-            id: 'esri-layer-outline', type: 'line' as const, source: SOURCE_ID, 'source-layer': SOURCE_LAYER,
-            paint: {
-                'line-color': stepExpr(field, entries.filter((e) => e.props.outlineColor).map((e) => ({ stop: e.stop, result: e.props.outlineColor! })), defOlColor),
-                'line-width': stepExpr(field, entries.filter((e) => e.props.outlineWidth != null).map((e) => ({ stop: e.stop, result: e.props.outlineWidth! })), defOlWidth),
-                'line-opacity': layerOpacity(transparency),
-            },
-        });
-    }
-    return layers;
-}
-
-function cbSymbolLayers(
-    field: unknown[], breaks: EsriClassBreakInfo[],
-    defaultSymbol: EsriSymbol | undefined, transparency: number | undefined,
-    sprites: SpriteImage[],
-): MapLibreLayer[] {
-    for (const b of breaks) {
-        const s = b.symbol;
-        if (s.type === 'esriPMS' || s.type === 'esriPFS') collectSprite(s, sprites);
-    }
-    if (defaultSymbol && (defaultSymbol.type === 'esriPMS' || defaultSymbol.type === 'esriPFS')) {
-        collectSprite(defaultSymbol, sprites);
+    if (renderer.field) {
+        paint['heatmap-weight'] = ['max', ['to-number', ['get', ctx.field(renderer.field)], 0], 0];
     }
 
-    const entries = breaks
-        .filter((b) => b.symbol.type === 'esriPMS')
-        .map((b) => ({ stop: b.classMaxValue, result: spriteId(b.symbol as EsriPictureMarkerSymbol) }));
-    const defaultImage = defaultSymbol?.type === 'esriPMS' ? spriteId(defaultSymbol) : '';
+    ctx.warn('Heatmap intensity is approximated; ESRI pixel intensity limits have no MapLibre equivalent');
 
-    const layout: Record<string, unknown> = {
-        'icon-image': stepExpr(field, entries, defaultImage),
-        'icon-allow-overlap': true,
-    };
-    const paint: Record<string, unknown> = {};
-    const op = layerOpacity(transparency);
-    if (op < 1) paint['icon-opacity'] = op;
-
-    return [{
-        id: 'esri-layer', type: 'symbol' as const, source: SOURCE_ID, 'source-layer': SOURCE_LAYER,
-        layout, paint,
-    }];
+    return [{ ...ctx.base('esri-layer'), type: 'heatmap', paint }];
 }
 
-function cbMixedTypeLayers(
-    renderer: EsriClassBreaksRenderer,
-    transparency: number | undefined,
-    sprites: SpriteImage[],
-): MapLibreLayer[] {
-    const field: unknown[] = ['get', renderer.field];
+function rendererLayers(ctx: Context, renderer: EsriRenderer): MapLibreLayer[] {
+    if (!renderer || typeof renderer !== 'object') return [];
+
+    let classifier: Classifier;
+
+    switch (renderer.type) {
+        case 'simple':
+            classifier = simpleClassifier(renderer.symbol);
+            break;
+        case 'uniqueValue':
+            classifier = uniqueValueClassifier(ctx, renderer);
+            break;
+        case 'classBreaks':
+            classifier = classBreaksClassifier(ctx, renderer);
+            break;
+        case 'heatmap':
+            return heatmapLayers(ctx, renderer);
+        default:
+            ctx.warn(`Unsupported renderer type ${String((renderer as { type?: unknown }).type)}`);
+            return [];
+    }
+
     const layers: MapLibreLayer[] = [];
-    const breaks = renderer.classBreakInfos;
 
-    for (let i = 0; i < breaks.length; i++) {
-        const b = breaks[i];
-        const lo = b.classMinValue ?? (i > 0 ? breaks[i - 1].classMaxValue : renderer.minValue ?? -Infinity);
-        const filter = ['all', ['>=', field, lo], ['<', field, b.classMaxValue]];
-        layers.push(...symbolLayers(`esri-layer-${i}`, b.symbol, transparency, sprites, filter));
+    if (renderer.backgroundFillSymbol) {
+        layers.push(...renderLayers(ctx, simpleClassifier(renderer.backgroundFillSymbol), 'esri-background', {}));
     }
 
-    if (renderer.defaultSymbol) {
-        layers.push(...symbolLayers('esri-layer-default', renderer.defaultSymbol, transparency, sprites));
-    }
+    layers.push(...renderLayers(ctx, classifier, 'esri-layer', visualVariables(ctx, renderer)));
+
     return layers;
 }
 
@@ -982,153 +1123,155 @@ function cbMixedTypeLayers(
 // Labeling ➜ symbol layers
 // =====================================================================
 
-function labelingLayers(
-    labelingInfo: EsriLabelingInfo[],
-    transparency: number | undefined,
-): MapLibreLayer[] {
-    const layers: MapLibreLayer[] = [];
+const EM = 0.5;
 
-    for (let i = 0; i < labelingInfo.length; i++) {
-        const info = labelingInfo[i];
-        if (!info.symbol) continue;
-
-        const id = `esri-label-${i}`;
-        const layout: Record<string, unknown> = {};
-        const paint: Record<string, unknown> = {
-            'text-color': rgba(info.symbol.color),
-        };
-
-        // Label expression → text-field
-        if (info.labelExpression) {
-            const match = info.labelExpression.match(/^\[(\w+)\]$/);
-            if (match) {
-                layout['text-field'] = ['get', match[1]];
-            } else {
-                // Multi-field: "[FIELD1] DELIM [FIELD2]" → ["concat", ...]
-                const parts: unknown[] = ['concat'];
-                const re = /\[(\w+)\]|([^[\]]+)/g;
-                let m: RegExpExecArray | null;
-                while ((m = re.exec(info.labelExpression)) !== null) {
-                    if (m[1]) parts.push(['get', m[1]]);
-                    else if (m[2]) parts.push(m[2]);
-                }
-                layout['text-field'] = parts.length > 2 ? parts : info.labelExpression;
-            }
-        }
-
-        // Font
-        if (info.symbol.font) {
-            const family = info.symbol.font.family || 'Arial Unicode MS';
-            const bold = info.symbol.font.weight === 'bold' || info.symbol.font.weight === 'bolder';
-            layout['text-font'] = [bold ? `${family} Bold` : `${family} Regular`];
-            if (typeof info.symbol.font.size === 'number') {
-                layout['text-size'] = ptToPx(info.symbol.font.size);
-            }
-        }
-
-        // Placement
-        if (info.labelPlacement) {
-            const anchor = placementToAnchor(info.labelPlacement);
-            if (anchor) layout['text-anchor'] = anchor;
-            if (info.labelPlacement.includes('Line')) {
-                layout['symbol-placement'] = 'line';
-            }
-        }
-
-        layout['text-allow-overlap'] = false;
-
-        // Halo
-        if (info.symbol.haloColor) paint['text-halo-color'] = rgba(info.symbol.haloColor);
-        if (typeof info.symbol.haloSize === 'number') paint['text-halo-width'] = ptToPx(info.symbol.haloSize);
-
-        const op = layerOpacity(transparency);
-        if (op < 1) paint['text-opacity'] = op;
-
-        const layer: MapLibreSymbolLayer = {
-            id,
-            type: 'symbol',
-            source: SOURCE_ID,
-            'source-layer': SOURCE_LAYER,
-            layout,
-            paint,
-        };
-
-        if (info.where) layer.filter = ['==', 1, 1]; // placeholder — ESRI SQL WHERE isn't directly convertible
-        if (info.minScale) layer.maxzoom = scaleToZoom(info.minScale);
-        if (info.maxScale) layer.minzoom = scaleToZoom(info.maxScale);
-
-        layers.push(layer);
-    }
-
-    return layers;
-}
-
-const PLACEMENT_MAP: Record<string, string> = {
-    esriServerPointLabelPlacementAboveCenter: 'bottom',
-    esriServerPointLabelPlacementAboveLeft: 'bottom-right',
-    esriServerPointLabelPlacementAboveRight: 'bottom-left',
-    esriServerPointLabelPlacementBelowCenter: 'top',
-    esriServerPointLabelPlacementBelowLeft: 'top-right',
-    esriServerPointLabelPlacementBelowRight: 'top-left',
-    esriServerPointLabelPlacementCenterCenter: 'center',
-    esriServerPointLabelPlacementCenterLeft: 'right',
-    esriServerPointLabelPlacementCenterRight: 'left',
+const POINT_PLACEMENT: Record<string, { anchor: string; offset: [number, number] }> = {
+    esriServerPointLabelPlacementAboveCenter: { anchor: 'bottom', offset: [0, -EM] },
+    esriServerPointLabelPlacementAboveLeft: { anchor: 'bottom-right', offset: [-EM, -EM] },
+    esriServerPointLabelPlacementAboveRight: { anchor: 'bottom-left', offset: [EM, -EM] },
+    esriServerPointLabelPlacementBelowCenter: { anchor: 'top', offset: [0, EM] },
+    esriServerPointLabelPlacementBelowLeft: { anchor: 'top-right', offset: [-EM, EM] },
+    esriServerPointLabelPlacementBelowRight: { anchor: 'top-left', offset: [EM, EM] },
+    esriServerPointLabelPlacementCenterCenter: { anchor: 'center', offset: [0, 0] },
+    esriServerPointLabelPlacementCenterLeft: { anchor: 'right', offset: [-EM, 0] },
+    esriServerPointLabelPlacementCenterRight: { anchor: 'left', offset: [EM, 0] },
 };
 
-function placementToAnchor(placement: string): string | undefined {
-    return PLACEMENT_MAP[placement];
+function defaultFontstack(font: EsriFont): string[] {
+    const bold = font.weight === 'bold' || font.weight === 'bolder';
+    const italic = font.style === 'italic' || font.style === 'oblique';
+    const variant = [bold ? 'Bold' : '', italic ? 'Italic' : ''].filter(Boolean).join(' ') || 'Regular';
+    // Without a glyphs URL MapLibre reads the weight and style from the first name
+    // and draws with the first locally installed family in the stack
+    const family = font.family || 'Arial';
+    return [`${family} ${variant}`, family];
 }
 
-/** Rough scale-denominator → zoom conversion */
-function scaleToZoom(scale: number): number {
-    if (scale <= 0) return 22;
-    return Math.round(Math.log2(559082264 / scale) * 100) / 100;
+function labelText(ctx: Context, info: EsriLabelingInfo): Expr {
+    const arcade = info.labelExpressionInfo?.expression;
+    if (typeof arcade === 'string' && arcade.trim()) return parseArcadeLabel(arcade, ctx.field);
+
+    const template = info.labelExpressionInfo?.value;
+    if (typeof template === 'string' && template.trim()) return parseTemplateLabel(template, ctx.field);
+
+    if (typeof info.labelExpression === 'string' && info.labelExpression.trim()) {
+        return parseSimpleLabel(info.labelExpression, ctx.field);
+    }
+
+    throw new Unsupported('No label expression');
+}
+
+function labelLayers(ctx: Context, labelingInfo: EsriLabelingInfo[]): MapLibreLayer[] {
+    const layers: MapLibreLayer[] = [];
+
+    labelingInfo.forEach((info, i) => {
+        if (!info || typeof info !== 'object') return;
+
+        const symbol: EsriTextSymbol = info.symbol ?? { type: 'esriTS' };
+        const id = `esri-label-${i}`;
+
+        let text: Expr;
+        let filter: Expr = true;
+
+        try {
+            text = labelText(ctx, info);
+            if (typeof info.where === 'string') filter = parseWhere(info.where, ctx.field);
+        } catch (err) {
+            if (!(err instanceof Unsupported)) throw err;
+            ctx.warn(`Label class ${i} was skipped: ${err.message}`);
+            return;
+        }
+
+        if (filter === false) return;
+
+        const font = symbol.font || {};
+
+        const layout: Record<string, unknown> = {
+            'text-field': text,
+            'text-font': (ctx.opts.fontstack || defaultFontstack)(font),
+            'text-size': ptToPx(typeof font.size === 'number' ? font.size : 10),
+        };
+
+        const placement = info.labelPlacement || '';
+        const point = POINT_PLACEMENT[placement];
+
+        if (point) {
+            layout['text-anchor'] = point.anchor;
+            if (point.offset[0] || point.offset[1]) layout['text-offset'] = point.offset;
+        } else if (placement.startsWith('esriServerLinePlacement')) {
+            layout['symbol-placement'] = 'line';
+            if (placement.includes('Above')) layout['text-anchor'] = 'bottom';
+            else if (placement.includes('Below')) layout['text-anchor'] = 'top';
+        }
+
+        if (symbol.angle) layout['text-rotate'] = -symbol.angle;
+
+        if (symbol.horizontalAlignment === 'left' || symbol.horizontalAlignment === 'right') {
+            layout['text-justify'] = symbol.horizontalAlignment;
+        }
+
+        if (info.deconflictionStrategy === 'none') {
+            layout['text-allow-overlap'] = true;
+            layout['text-ignore-placement'] = true;
+        }
+
+        const paint: Record<string, unknown> = {
+            'text-color': symbol.color ? rgba(symbol.color) : 'rgba(0,0,0,1)',
+        };
+
+        if (visible(symbol.haloColor) && typeof symbol.haloSize === 'number' && symbol.haloSize > 0) {
+            paint['text-halo-color'] = rgba(symbol.haloColor);
+            paint['text-halo-width'] = ptToPx(symbol.haloSize);
+        }
+
+        if (ctx.opacity < 1) paint['text-opacity'] = ctx.opacity;
+
+        layers.push({
+            ...ctx.base(id, filter),
+            ...zoomRange(info.minScale, info.maxScale, ctx.zoom),
+            type: 'symbol',
+            layout,
+            paint,
+        });
+    });
+
+    return layers;
 }
 
 // =====================================================================
 // Main Export
 // =====================================================================
 
-export default function StyleJSON(metadata: any): MapLibreStyle {
-    const drawingInfo: EsriDrawingInfo | undefined = metadata.drawingInfo;
-    const name: string | undefined =
-        metadata.name || metadata.mapName || metadata.documentInfo?.Title;
+export default function StyleJSON(metadata: any, opts: StyleJSONOptions = {}): MapLibreStyle {
+    const ctx = new Context(metadata, opts);
+    const drawingInfo: EsriDrawingInfo | undefined = metadata?.drawingInfo;
 
-    const sprites: SpriteImage[] = [];
-    let layers: MapLibreLayer[] = [];
+    const layers: MapLibreLayer[] = [];
 
     if (drawingInfo?.renderer) {
-        switch (drawingInfo.renderer.type) {
-            case 'simple':
-                layers = simpleRendererLayers(drawingInfo.renderer, drawingInfo.transparency, sprites);
-                break;
-            case 'uniqueValue':
-                layers = uniqueValueRendererLayers(drawingInfo.renderer, drawingInfo.transparency, sprites);
-                break;
-            case 'classBreaks':
-                layers = classBreaksRendererLayers(drawingInfo.renderer, drawingInfo.transparency, sprites);
-                break;
-        }
+        layers.push(...rendererLayers(ctx, drawingInfo.renderer));
     }
 
-    if (drawingInfo?.labelingInfo && drawingInfo.labelingInfo.length > 0) {
-        layers.push(...labelingLayers(drawingInfo.labelingInfo, drawingInfo.transparency));
+    if (Array.isArray(drawingInfo?.labelingInfo)) {
+        layers.push(...labelLayers(ctx, drawingInfo.labelingInfo));
     }
+
+    const source: Record<string, unknown> = { type: 'vector' };
+    if (opts.tiles) source.tiles = opts.tiles;
 
     const style: MapLibreStyle = {
         version: 8,
-        sources: {
-            [SOURCE_ID]: {
-                type: 'vector',
-            },
-        },
+        sources: { [ctx.source]: source },
         layers,
     };
 
+    const name = metadata?.name || metadata?.mapName || metadata?.documentInfo?.Title;
     if (name) style.name = String(name);
 
-    if (sprites.length > 0) {
-        style.metadata = { 'esri:sprites': sprites };
+    if (ctx.sprites.length || ctx.warnings.length) {
+        style.metadata = {};
+        if (ctx.sprites.length) style.metadata['esri:sprites'] = ctx.sprites;
+        if (ctx.warnings.length) style.metadata['esri:warnings'] = ctx.warnings;
     }
 
     return style;

@@ -1,0 +1,315 @@
+{
+ "url": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Live_Stream_Gauges_v1/FeatureServer/0",
+ "name": "StreamGaugesLive",
+ "geometryType": "esriGeometryPoint",
+ "minScale": 75000000,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "stationid",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "stationurl",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "stageurl",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "flowurl",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "graphurl",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "org",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "stage_ft",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "flow_cfs",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "status",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "lastupdate",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "governing_location",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "lastupdate_age",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "statusClass",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "status_full",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "status_24h",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "status_48h",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "status_72h",
+   "type": "esriFieldTypeString"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "visualVariables": [
+    {
+     "type": "sizeInfo",
+     "field": null,
+     "valueExpression": "var Status=$feature.status\nvar vs=$view.scale\nvar StatusSize = 3\nvar StatusDict = {\n    \"Major Flood\":10, \n    \"Moderate Flood\":8, \n    \"Minor Flood\":7, \n    \"Action Stage\":6,\n    \"Low Flow\":6}\n    \nif (HasKey(StatusDict, Status)) {\n    StatusSize = StatusDict[Status]\n}\n\nWhen(\nvs > 18000000, StatusSize,\nvs > 9000000, 2 + StatusSize,\nvs > 4000000, 3 + StatusSize,\nvs > 2000000, 4 + StatusSize,\nvs > 1000000, 6 + StatusSize,\nvs > 500000, 8 + StatusSize, \nvs > 200000, 10 + StatusSize,\nvs > 100000, 11 + StatusSize, 12 + StatusSize)",
+     "valueExpressionTitle": "Resize Symbol by Map Scale",
+     "valueUnit": "unknown",
+     "minSize": 1.5,
+     "maxSize": 16.5,
+     "minDataValue": 2,
+     "maxDataValue": 22,
+     "legendOptions": {
+      "showLegend": false
+     }
+    }
+   ],
+   "type": "uniqueValue",
+   "valueExpression": "var Status = $feature.status\nvar StatusDict = {\n    \"Major Flood\":\"Major Flood\",\n    \"Moderate Flood\":\"Moderate Flood\",\n    \"No Flooding\":\"No Flooding\",\n    \"Minor Flood\":\"Minor Flood\",\n    \"Action Stage\":\"Action Stage\",\n    \"Low Flow\":\"Low Flow\",\n    \"\":\"Unknown\"\n}\n\nif (HasKey(StatusDict, Status)) {\n    Return StatusDict[Status]\n}\nReturn \"Unknown\"",
+   "valueExpressionTitle": "Status",
+   "defaultSymbol": null,
+   "uniqueValueInfos": [
+    {
+     "value": "Major Flood",
+     "symbol": {
+      "color": [
+       181,
+       0,
+       0,
+       255
+      ],
+      "size": 7.5,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": [
+        181,
+        0,
+        0,
+        106
+       ],
+       "width": 4.5,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "label": "Major Flood"
+    },
+    {
+     "value": "Moderate Flood",
+     "symbol": {
+      "color": [
+       247,
+       53,
+       0,
+       255
+      ],
+      "size": 6,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": [
+        247,
+        53,
+        0,
+        126
+       ],
+       "width": 3.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "label": "Moderate Flood"
+    },
+    {
+     "value": "Minor Flood",
+     "symbol": {
+      "color": [
+       255,
+       139,
+       0,
+       255
+      ],
+      "size": 5.25,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": [
+        255,
+        139,
+        0,
+        116
+       ],
+       "width": 3.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "label": "Minor Flood"
+    },
+    {
+     "value": "Action Stage",
+     "symbol": {
+      "color": [
+       242,
+       202,
+       0,
+       255
+      ],
+      "size": 4.5,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": [
+        242,
+        202,
+        0,
+        126
+       ],
+       "width": 3.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "label": "Action Stage"
+    },
+    {
+     "value": "Low Flow",
+     "symbol": {
+      "color": [
+       193,
+       151,
+       111,
+       255
+      ],
+      "size": 4.5,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": [
+        193,
+        151,
+        111,
+        129
+       ],
+       "width": 3,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "label": "Low Flow"
+    },
+    {
+     "value": "Unknown",
+     "symbol": {
+      "color": [
+       114,
+       210,
+       232,
+       229
+      ],
+      "size": 2.25,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": [
+        102,
+        191,
+        216,
+        255
+       ],
+       "width": 1.6875,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "label": "Unknown"
+    },
+    {
+     "value": "No Flooding",
+     "symbol": {
+      "color": [
+       255,
+       255,
+       255,
+       234
+      ],
+      "size": 2.25,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSSquare",
+      "outline": {
+       "color": [
+        104,
+        104,
+        104,
+        255
+       ],
+       "width": 0.9375,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "label": "No Flooding"
+    }
+   ]
+  },
+  "transparency": 0
+ }
+}

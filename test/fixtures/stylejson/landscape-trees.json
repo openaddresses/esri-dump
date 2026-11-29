@@ -1,0 +1,282 @@
+{
+ "url": "https://services.arcgis.com/V6ZHFr6zdgNZuVG0/arcgis/rest/services/Landscape_Trees/FeatureServer/0",
+ "name": "Landscape_Trees",
+ "geometryType": "esriGeometryPoint",
+ "minScale": 10000,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "FID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "Tree_ID",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Collected",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "Crew",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Status",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Spp_Code",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Land_Use",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Ht_DBH_ft",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "DBH1",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "DBH2",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "DBH3",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "DBH4",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "DBH5",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "DBH6",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Height",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Live_Top",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Crown_Base",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Width_NS",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Width_EW",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Cn_Missing",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Cn_DieBack",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "CLE",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Tree_Site",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Tree_Age",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Notes",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Cmn_Name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Sci_Name",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "GroundArea",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Condition",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Leaf_Area",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "Leaf_Bmass",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "LAI",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "C_Storage",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "C_Seq",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "S_Value",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Street",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Native",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "CO_Rmvd",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "O3_Rmvd",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "NO2_Rmvd",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "PM10_Rmvd",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "SO2_Rmvd",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "PM2p5_Rmvd",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "CO_RVlu",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "O3_Rvlu",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "NO2_Rvlu",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "PM10_Rvlu",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "SO2_Rvlu",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "PM2p5_RVlu",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Isoprene_E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Monoterp_E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Vocs_E",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Dedication",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "Longitude",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Latitude",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "Crown_Height",
+   "type": "esriFieldTypeDouble"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "visualVariables": [
+    {
+     "type": "sizeInfo",
+     "field": "C_Storage",
+     "valueUnit": "unknown",
+     "minSize": 6,
+     "maxSize": 37.5,
+     "minDataValue": 0,
+     "maxDataValue": 13228
+    }
+   ],
+   "type": "classBreaks",
+   "field": "C_Storage",
+   "minValue": -9007199254740991,
+   "classBreakInfos": [
+    {
+     "symbol": {
+      "color": [
+       227,
+       139,
+       79,
+       204
+      ],
+      "size": 9,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": [
+        51,
+        51,
+        51,
+        255
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "classMaxValue": 9007199254740991
+    }
+   ]
+  },
+  "transparency": 0
+ }
+}

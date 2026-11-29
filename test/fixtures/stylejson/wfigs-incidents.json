@@ -1,0 +1,506 @@
+{
+ "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations_Current/FeatureServer/0",
+ "name": "Incidents",
+ "geometryType": "esriGeometryPoint",
+ "minScale": 0,
+ "maxScale": 0,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "SourceOID",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "ABCDMisc",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ADSPermissionState",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ContainmentDateTime",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "ControlDateTime",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "CreatedBySystem",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "IncidentSize",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "DiscoveryAcres",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "DispatchCenterID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "EstimatedCostToDate",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "FinalAcres",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "FinalFireReportApprovedByTitle",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FinalFireReportApprovedByUnit",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FinalFireReportApprovedDate",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "FireBehaviorGeneral",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FireBehaviorGeneral1",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FireBehaviorGeneral2",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FireBehaviorGeneral3",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FireCause",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FireCauseGeneral",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FireCauseSpecific",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FireCode",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FireDepartmentID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FireDiscoveryDateTime",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "FireMgmtComplexity",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FireOutDateTime",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "FireStrategyConfinePercent",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "FireStrategyFullSuppPercent",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "FireStrategyMonitorPercent",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "FireStrategyPointZonePercent",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "FSJobCode",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "FSOverrideCode",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "GACC",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ICS209ReportDateTime",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "ICS209ReportForTimePeriodFrom",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "ICS209ReportForTimePeriodTo",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "ICS209ReportStatus",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "IncidentManagementOrganization",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "IncidentName",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "IncidentShortDescription",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "IncidentTypeCategory",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "IncidentTypeKind",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "InitialLatitude",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "InitialLongitude",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "InitialResponseAcres",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "InitialResponseDateTime",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "IrwinID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "IsFireCauseInvestigated",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "IsFireCodeRequested",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "IsFSAssisted",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "IsMultiJurisdictional",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "IsReimbursable",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "IsTrespass",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "IsUnifiedCommand",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "LocalIncidentIdentifier",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "ModifiedBySystem",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "PercentContained",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "PercentPerimeterToBeContained",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "POOCity",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOCounty",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POODispatchCenterID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOFips",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOJurisdictionalAgency",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOJurisdictionalUnit",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOJurisdictionalUnitParentUnit",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOLandownerCategory",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOLandownerKind",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOLegalDescPrincipalMeridian",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOLegalDescQtr",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOLegalDescQtrQtr",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOLegalDescRange",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOLegalDescSection",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "POOLegalDescTownship",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOPredictiveServiceAreaID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOProtectingAgency",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOProtectingUnit",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "POOState",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "PredominantFuelGroup",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "PredominantFuelModel",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "PrimaryFuelModel",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SecondaryFuelModel",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "TotalIncidentPersonnel",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "UniqueFireIdentifier",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "WFDSSDecisionStatus",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "EstimatedFinalCost",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "OrganizationalAssessment",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "StrategicDecisionPublishDate",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "CreatedOnDateTime_dt",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "ModifiedOnDateTime_dt",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "ActiveFireCandidate",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "IsCpxChild",
+   "type": "esriFieldTypeSmallInteger"
+  },
+  {
+   "name": "CpxName",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "CpxID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "SourceGlobalID",
+   "type": "esriFieldTypeString"
+  },
+  {
+   "name": "GlobalID",
+   "type": "esriFieldTypeGlobalID"
+  },
+  {
+   "name": "IncidentComplexityLevel",
+   "type": "esriFieldTypeString"
+  }
+ ],
+ "drawingInfo": {
+  "renderer": {
+   "visualVariables": [
+    {
+     "type": "sizeInfo",
+     "field": "IncidentSize",
+     "valueExpression": null,
+     "valueUnit": "unknown",
+     "minSize": 6,
+     "maxSize": 18,
+     "minDataValue": 1,
+     "maxDataValue": 10000.1
+    }
+   ],
+   "type": "uniqueValue",
+   "field1": "IncidentTypeCategory",
+   "defaultSymbol": null,
+   "uniqueValueInfos": [
+    {
+     "value": "WF",
+     "symbol": {
+      "color": [
+       255,
+       0,
+       0,
+       255
+      ],
+      "size": 6,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": [
+        255,
+        255,
+        255,
+        64
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "label": "Wildfire"
+    },
+    {
+     "value": "RX",
+     "symbol": {
+      "color": [
+       255,
+       170,
+       0,
+       255
+      ],
+      "size": 6,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": [
+        255,
+        255,
+        255,
+        64
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "label": "Prescribed Fire"
+    },
+    {
+     "value": "CX",
+     "symbol": {
+      "color": [
+       169,
+       0,
+       230,
+       255
+      ],
+      "size": 6,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0,
+      "type": "esriSMS",
+      "style": "esriSMSCircle",
+      "outline": {
+       "color": [
+        255,
+        255,
+        255,
+        64
+       ],
+       "width": 0.75,
+       "type": "esriSLS",
+       "style": "esriSLSSolid"
+      }
+     },
+     "label": "Incident Complex"
+    }
+   ]
+  },
+  "transparency": 17
+ }
+}
