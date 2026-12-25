@@ -1,6 +1,6 @@
 import Geometry from './lib/geometry.js';
 import Discovery from './lib/discovery.js';
-import Fetch from './lib/fetch.js';
+import Fetch, { json } from './lib/fetch.js';
 import EventEmitter from 'node:events';
 import type { Feature } from 'geojson';
 import Err from '@openaddresses/batch-error';
@@ -10,6 +10,10 @@ import TileJSON from './lib/tilejson.js';
 import StyleJSON from './lib/stylejson.js';
 import type { MapLibreStyle, StyleJSONOptions } from './lib/stylejson.js';
 import type { JSONSchema6 } from 'json-schema';
+import type { DiscoveryLayer } from './lib/discovery.js';
+import type { EsriMetadata } from './lib/types.js';
+
+export type * from './lib/types.js';
 
 const SUPPORTED = ['FeatureServer', 'MapServer', 'ImageServer'];
 
@@ -30,12 +34,14 @@ export interface EsriDumpConfigInput {
     approach?: EsriDumpConfigApproach;
     headers?: { [k: string]: string; };
     params?: { [k: string]: string; };
+    fetch?: typeof fetch;
 }
 
 export interface EsriDumpConfig {
     approach: EsriDumpConfigApproach;
     headers: { [k: string]: string; };
     params: { [k: string]: string; };
+    fetch?: typeof fetch;
 }
 
 export default class EsriDump extends EventEmitter {
@@ -50,9 +56,10 @@ export default class EsriDump extends EventEmitter {
         this.url = new URL(url);
 
         this.config = {
-            approach: config.approach || EsriDumpConfigApproach.BBOX,
-            headers: config.headers || {},
-            params: config.params || {}
+            approach: config.approach ?? EsriDumpConfigApproach.BBOX,
+            headers: config.headers ?? {},
+            params: config.params ?? {},
+            fetch: config.fetch
         };
 
         // Validate URL is a "/rest/services/" endpoint
@@ -76,13 +83,13 @@ export default class EsriDump extends EventEmitter {
             requireExtent: true
         });
 
-        return TileJSON(metadata, {
+        return TileJSON(metadata ?? {}, {
             resourceType: this.resourceType
         });
     }
 
     async TileJSONFragment(): Promise<ReturnType<typeof TileJSON>> {
-        return await this.tilejson();
+        return this.tilejson();
     }
 
     async schema(): Promise<JSONSchema6> {
@@ -91,7 +98,7 @@ export default class EsriDump extends EventEmitter {
             requireExtent: false
         });
 
-        return Schema(metadata);
+        return Schema(metadata ?? {});
     }
 
     async stylejson(opts: StyleJSONOptions = {}): Promise<MapLibreStyle> {
@@ -106,12 +113,11 @@ export default class EsriDump extends EventEmitter {
         });
     }
 
-    async discover() {
+    async discover(): Promise<void> {
         try {
             const discover = new Discovery(this.url);
-            discover.fetch(this.config);
 
-            discover.on('layer', (layer: any) => {
+            discover.on('layer', (layer: DiscoveryLayer) => {
                 this.emit('layer', layer);
             }).on('schema', (schema: JSONSchema6) => {
                 this.emit('schema', schema);
@@ -120,45 +126,52 @@ export default class EsriDump extends EventEmitter {
             }).on('done', () => {
                 this.emit('done');
             });
-        } catch (err) {
-            this.emit('error', err);
-        }
-    }
 
-    async fetch(config?: {
-        map?: (g: Geometry, f: Feature) => Feature
-    }) {
-        if (!config) config = {};
-        const metadata = await this.#fetchMeta({
-            requireGeometry: true,
-            requireExtent: false
-        });
-
-        try {
-            const geom = new Geometry(this.url, metadata);
-            geom.fetch(this.config);
-
-            geom.on('feature', (feature: Feature) => {
-                feature = rewind(feature) as Feature;
-                if (config.map) feature = config.map(geom, feature);
-                this.emit('feature', feature);
-            }).on('error', (error: Err) => {
-                this.emit('error', error);
-            }).on('done', () => {
-                this.emit('done');
+            discover.fetch(this.config).catch((err: unknown) => {
+                this.emit('error', err);
             });
         } catch (err) {
             this.emit('error', err);
         }
     }
 
+    async fetch(config: {
+        map?: (g: Geometry, f: Feature) => Feature
+    } = {}): Promise<void> {
+        const transform = config.map;
+        const metadata = await this.#fetchMeta({
+            requireGeometry: true,
+            requireExtent: false
+        });
+
+        if (!metadata) return;
+
+        try {
+            const geom = new Geometry(this.url, metadata);
+
+            geom.on('feature', (feature: Feature) => {
+                feature = rewind(feature);
+                if (transform) feature = transform(geom, feature);
+                this.emit('feature', feature);
+            }).on('error', (error: Err) => {
+                this.emit('error', error);
+            }).on('done', () => {
+                this.emit('done');
+            });
+
+            void geom.fetch(this.config);
+        } catch (err) {
+            this.emit('error', err);
+        }
+    }
+
+    /**
+     * Resolves to null once an error has been emitted for unusable metadata
+     */
     async #fetchMeta(opts: {
-        requireGeometry?: boolean,
-        requireExtent?: boolean
-    } = {
-        requireGeometry: true,
-        requireExtent: false
-    }) {
+        requireGeometry: boolean,
+        requireExtent: boolean
+    }): Promise<EsriMetadata | null> {
         const url = new URL(this.url);
 
         if (process.env.DEBUG) console.error(String(url));
@@ -166,48 +179,55 @@ export default class EsriDump extends EventEmitter {
 
         if (!res.ok) this.emit('error', await res.text());
 
-        // TODO: Type Defs
-        const metadata: any = await res.json();
+        const metadata = await json<EsriMetadata>(res);
 
-        if (metadata.error) {
-            return this.emit('error', new Err(400, null, 'Server metadata error: ' + metadata.error.message));
-        } else if (opts?.requireGeometry && metadata.capabilities && metadata.capabilities.indexOf('Query') === -1 ) {
-            return this.emit('error', new Err(400, null, 'Layer doesn\'t support query operation.'));
-        } else if (metadata.folders || metadata.services) {
-            let errorMessage = 'Endpoint provided is not a Server resource.\n';
-            if (metadata.folders.length > 0) {
-                errorMessage += '\nChoose a Layer from a Service in one of these Folders: \n  '
-                    + metadata.folders.join('\n  ') + '\n';
-            }
-
-            if (metadata.services.length > 0 && Array.isArray(metadata.services)) {
-                errorMessage += '\nChoose a Layer from one of these Services: \n  '
-                    + metadata.services.map((d: any) => { return d.name; }).join('\n  ') + '\n';
-            }
-
-            return this.emit('error', new Err(400, null, errorMessage));
-        } else if (metadata.layers) {
-            let errorMessage = 'Endpoint provided is not a Server resource.\n';
-            if (metadata.layers.length > 0 && Array.isArray(metadata.layers)) {
-                errorMessage += '\nChoose one of these Layers: \n  '
-                    + metadata.layers.map((d: any) => { return d.name; }).join('\n  ') + '\n';
-            }
-            return this.emit('error', new Err(400, null, errorMessage));
-        } else if (!this.resourceType) {
-            return this.emit('error', new Err(400, null, 'Could not determine server type of ' + url));
+        const err = EsriDump.#metadataError(metadata, opts);
+        if (err) {
+            this.emit('error', err);
+            return null;
         }
 
-        this.geomType = metadata.geometryType;
+        this.geomType = metadata.geometryType ?? null;
 
-        if (opts?.requireGeometry && !this.geomType) {
-            return this.emit('error', new Err(400, null, 'no geometry'));
-        } else if (opts?.requireExtent && !metadata.extent && !metadata.initialExtent && !metadata.fullExtent) {
-            return this.emit('error', new Err(400, null, 'Layer doesn\'t list an extent.'));
-        } else if ('subLayers' in metadata && metadata.subLayers.length > 0) {
-            return this.emit('error', new Err(400, null, 'Specified layer has sublayers.'));
+        if (opts.requireGeometry && !this.geomType) {
+            this.emit('error', new Err(400, null, 'no geometry'));
+            return null;
+        } else if (opts.requireExtent && !metadata.extent && !metadata.initialExtent && !metadata.fullExtent) {
+            this.emit('error', new Err(400, null, 'Layer doesn\'t list an extent.'));
+            return null;
+        } else if (metadata.subLayers && metadata.subLayers.length > 0) {
+            this.emit('error', new Err(400, null, 'Specified layer has sublayers.'));
+            return null;
         }
 
         return metadata;
+    }
+
+    static #metadataError(metadata: EsriMetadata, opts: { requireGeometry: boolean }): Err | null {
+        if (metadata.error) {
+            return new Err(400, null, `Server metadata error: ${metadata.error.message}`);
+        } else if (opts.requireGeometry && metadata.capabilities && !metadata.capabilities.includes('Query')) {
+            return new Err(400, null, 'Layer doesn\'t support query operation.');
+        } else if (metadata.folders || metadata.services) {
+            let errorMessage = 'Endpoint provided is not a Server resource.\n';
+            if (Array.isArray(metadata.folders) && metadata.folders.length > 0) {
+                errorMessage += `\nChoose a Layer from a Service in one of these Folders: \n  ${metadata.folders.join('\n  ')}\n`;
+            }
+
+            if (Array.isArray(metadata.services) && metadata.services.length > 0) {
+                errorMessage += `\nChoose a Layer from one of these Services: \n  ${metadata.services.map((d) => d.name).join('\n  ')}\n`;
+            }
+
+            return new Err(400, null, errorMessage);
+        } else if (metadata.layers) {
+            let errorMessage = 'Endpoint provided is not a Server resource.\n';
+            if (Array.isArray(metadata.layers) && metadata.layers.length > 0) {
+                errorMessage += `\nChoose one of these Layers: \n  ${metadata.layers.map((d) => d.name).join('\n  ')}\n`;
+            }
+            return new Err(400, null, errorMessage);
+        }
+
+        return null;
     }
 }
 

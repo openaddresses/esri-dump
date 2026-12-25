@@ -10,6 +10,22 @@
 
 ## Version History
 
+### Pending Release
+
+### v6.9.0 - 2026-12-25
+
+- :arrow_up: Update to TypeScript 7 and compile to ES2023
+- :rocket: Replace ESLint with strict type-aware OXLint
+- :rocket: Type ESRI metadata, features and query responses as `EsriMetadata`, `EsriFeature` and `EsriQueryResponse` in place of `any`
+- :bug: `iter` approach emits `error` when the feature count cannot be determined
+- :bug: Emit a single `error` from `fetch()` when layer metadata is unusable
+- :bug: Features are no longer dropped when an attribute is missing from the layer's fields
+- :arrow_up: Update GitHub Actions to latest versions
+
+### v6.8.0 - 2026-12-25
+
+- :tada: Add a `fetch` config option so a caller can supply the function used for every request
+
 ### v6.7.0 - 2026-11-29
 
 - :rocket: Increase number of style options for ESRI Feature Server to MapLibre Style conversion

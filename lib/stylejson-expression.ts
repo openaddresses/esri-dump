@@ -29,7 +29,7 @@ class Cursor {
     }
 
     next(): Token {
-        const token = this.tokens[this.pos++];
+        const token = this.tokens.at(this.pos++);
         if (!token) throw new Unsupported('Unexpected end of expression');
         return token;
     }
@@ -142,9 +142,11 @@ function parseArgs(cursor: Cursor, dialect: Dialect, resolve: FieldResolver): Te
     const args: Term[] = [];
 
     if (!cursor.isOp(')')) {
-        do {
+        args.push(parseConcat(cursor, dialect, resolve));
+        while (cursor.isOp(',')) {
+            cursor.next();
             args.push(parseConcat(cursor, dialect, resolve));
-        } while (cursor.isOp(',') && cursor.next());
+        }
     }
 
     cursor.expectOp(')');
@@ -209,12 +211,16 @@ function parseTerm(cursor: Cursor, dialect: Dialect, resolve: FieldResolver): Te
     throw new Unsupported(`Unsupported use of ${token.value}()`);
 }
 
+function isArray(value: unknown): value is unknown[] {
+    return Array.isArray(value);
+}
+
 function concat(terms: Term[]): Expr {
     if (terms.length === 1) return terms[0].expr;
 
     const parts: Expr[] = ['concat'];
     for (const term of terms) {
-        if (Array.isArray(term.expr) && term.expr[0] === 'concat') parts.push(...term.expr.slice(1));
+        if (isArray(term.expr) && term.expr[0] === 'concat') parts.push(...term.expr.slice(1));
         else parts.push(term.expr);
     }
     return parts;
@@ -435,7 +441,7 @@ function compare(op: string, left: Operand, right: Operand): Expr {
     if (left.literal !== undefined) guards.push(typed(right, left.literal));
 
     const comparison: Expr = [op, left.expr, right.expr];
-    return guards.length ? ['all', ...guards, comparison] : comparison;
+    return guards.length > 0 ? ['all', ...guards, comparison] : comparison;
 }
 
 function like(operand: Operand, pattern: string): Expr {
@@ -478,10 +484,11 @@ function parsePredicate(cursor: Cursor, resolve: FieldResolver): Expr {
     if (cursor.isWord('IN')) {
         cursor.next();
         cursor.expectOp('(');
-        const values: Array<string | number> = [];
-        do {
+        const values: Array<string | number> = [parseLiteral(cursor)];
+        while (cursor.isOp(',')) {
+            cursor.next();
             values.push(parseLiteral(cursor));
-        } while (cursor.isOp(',') && cursor.next());
+        }
         cursor.expectOp(')');
         return wrap(['in', left.expr, ['literal', values]]);
     }

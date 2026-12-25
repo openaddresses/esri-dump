@@ -1,6 +1,8 @@
 import StyleJSON from '../lib/stylejson.js';
 import type { MapLibreLayer, MapLibreStyle, SpriteImage, StyleJSONOptions } from '../lib/stylejson.js';
+import type { EsriMetadata } from '../lib/types.js';
 import { expression, featureFilter, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec';
+import type { FeatureFilter, FilterSpecification, StyleSpecification } from '@maplibre/maplibre-gl-style-spec';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -12,16 +14,93 @@ const FIXTURES = new URL('./fixtures/stylejson/', import.meta.url);
 
 type Properties = Record<string, unknown>;
 
-function fixture(name: string): any {
-    return JSON.parse(readFileSync(new URL(`${name}.json`, FIXTURES), 'utf8'));
+interface FixtureSymbol {
+    type: string;
+    style: string;
+    color: number[];
+    width: number;
+    height: number;
+    size: number;
+    imageData: string;
+    outline: { style: string; color: number[]; width: number };
+}
+
+interface FixtureClass {
+    value: string;
+    classMaxValue: number;
+    symbol: FixtureSymbol;
+}
+
+interface FixtureVariable {
+    type: string;
+    field: string;
+    valueExpression?: string;
+    normalizationField: string;
+    rotationType: string;
+    minSize: number;
+    maxSize: number;
+    minDataValue: number;
+    maxDataValue: number;
+    stops: Array<{ value: number; color: number[]; size: number; transparency: number }>;
+}
+
+interface FixtureRenderer {
+    field1: string;
+    field2: string;
+    fieldDelimiter: string;
+    valueExpression: string;
+    minValue: number;
+    defaultLabel: string;
+    defaultSymbol: FixtureSymbol;
+    symbol: FixtureSymbol;
+    uniqueValueInfos: FixtureClass[];
+    uniqueValueGroups: unknown[];
+    classBreakInfos: FixtureClass[];
+    visualVariables: FixtureVariable[];
+}
+
+interface FixtureLabel {
+    labelExpression: string;
+    labelExpressionInfo: { expression: string };
+    labelPlacement: string;
+    deconflictionStrategy: string;
+    where: string;
+    minScale: number;
+    maxScale: number;
+}
+
+// The renderer and symbol kinds are flattened as each test knows which one its fixture holds
+interface Fixture {
+    url: string;
+    geometryType: string;
+    minScale: number;
+    maxScale: number;
+    fields: Array<{ name: string; type: string }>;
+    drawingInfo: {
+        transparency: number;
+        renderer: FixtureRenderer;
+        labelingInfo: FixtureLabel[];
+    };
+}
+
+function fixture(name: string): Fixture {
+    return JSON.parse(readFileSync(new URL(`${name}.json`, FIXTURES), 'utf8')) as Fixture;
+}
+
+function fillSymbol(color: number[]): unknown {
+    return { type: 'esriSFS', style: 'esriSFSSolid', color };
+}
+
+function lineSymbol(color: number[]): unknown {
+    return { type: 'esriSLS', style: 'esriSLSSolid', color, width: 1 };
 }
 
 function build(metadata: unknown, opts: StyleJSONOptions = {}): MapLibreStyle {
-    const style = StyleJSON(metadata, opts);
+    const style = StyleJSON(metadata as EsriMetadata, opts);
 
-    const complete = structuredClone(style) as any;
-    for (const source of Object.values<any>(complete.sources)) {
-        source.tiles ??= ['https://example.com/{z}/{x}/{y}.mvt'];
+    const complete = structuredClone(style) as unknown as StyleSpecification;
+    for (const source of Object.values(complete.sources)) {
+        if (source.type === 'vector') source.tiles ??= ['https://example.com/{z}/{x}/{y}.mvt'];
     }
 
     assert.deepEqual(validateStyleMin(complete).map((err) => err.message), []);
@@ -58,8 +137,8 @@ function shown(style: MapLibreStyle, id: string, properties: Properties): boolea
     const filter = layer(style, id).filter;
     if (filter === undefined) return true;
 
-    return featureFilter(filter as any, `layers.${id}.filter`)
-        .filter({ zoom: 10 }, { type: 1, properties } as any);
+    return featureFilter(filter as FilterSpecification, `layers.${id}.filter`)
+        .filter({ zoom: 10 }, { type: 1, properties } as unknown as Parameters<FeatureFilter['filter']>[1]);
 }
 
 function evaluate(style: MapLibreStyle, id: string, property: string, properties: Properties = {}): unknown {
@@ -68,17 +147,33 @@ function evaluate(style: MapLibreStyle, id: string, property: string, properties
     const value = found[group]?.[property];
     assert.notEqual(value, undefined, `${id} has no ${property}`);
 
-    const spec = (latest as any)[`${group}_${found.type}`][property];
+    const specs = latest[`${group}_${found.type}`] as Record<string, Parameters<typeof expression.createPropertyExpression>[2]>;
+    const spec = specs[property];
     const compiled = expression.createPropertyExpression(value, `layers.${id}.${group}.${property}`, spec);
     if (compiled.result !== 'success') throw new Error(JSON.stringify(compiled.value));
 
-    const result = compiled.value.evaluate({ zoom: 10 }, { type: 1, properties } as any);
+    const result: unknown = compiled.value.evaluate({ zoom: 10 }, { type: 1, properties });
     if (result === null || typeof result !== 'object' || Array.isArray(result)) return result;
-    return String(result);
+    return (result as { toString(): string }).toString();
 }
 
 function simple(symbol: unknown, extra: Record<string, unknown> = {}): unknown {
     return { ...extra, drawingInfo: { renderer: { type: 'simple', symbol } } };
+}
+
+function radiusPx(pt: number): number {
+    return Math.round(pt / 2 * 4 / 3 * 100) / 100;
+}
+
+function arcadeLabel(arcade: string): unknown {
+    return { labelExpressionInfo: { expression: arcade }, symbol: { type: 'esriTS' } };
+}
+
+function minzoomAt(minScale: number): unknown {
+    return build(simple(
+        { type: 'esriSLS', style: 'esriSLSSolid', color: [0, 0, 0, 255], width: 1 },
+        { minScale },
+    )).layers[0].minzoom;
 }
 
 test('StyleJSON - every fixture produces a valid style', () => {
@@ -405,7 +500,7 @@ test('StyleJSON - unique values on an integer field match numeric and string pro
     // https://sampleserver6.arcgisonline.com/arcgis/rest/services/LocalGovernment/Recreation/FeatureServer/1
     const metadata = fixture('recreation-trails');
     const renderer = metadata.drawingInfo.renderer;
-    assert.equal(metadata.fields.find((field: any) => field.name === renderer.field1).type, 'esriFieldTypeInteger');
+    assert.equal(metadata.fields.find((field) => field.name === renderer.field1)?.type, 'esriFieldTypeInteger');
 
     const style = build(metadata);
     assert.deepEqual(ids(style), ['esri-layer']);
@@ -516,7 +611,7 @@ test('StyleJSON - unique values with solid and dashed lines are split by dash pa
 
     for (const info of renderer.uniqueValueInfos) {
         if (info.value === '<Null>') continue;
-        const properties = { [metadata.fields.find((f: any) => f.name.toLowerCase() === renderer.field1.toLowerCase()).name]: info.value };
+        const properties = { [metadata.fields.find((f) => f.name.toLowerCase() === renderer.field1.toLowerCase())!.name]: info.value };
         const isDashed = info.symbol.style !== 'esriSLSSolid';
 
         assert.equal(shown(style, 'esri-layer-line', properties), !isDashed, info.value);
@@ -527,7 +622,7 @@ test('StyleJSON - unique values with solid and dashed lines are split by dash pa
 test('StyleJSON - unique values keyed on <Null> match missing properties', () => {
     // https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0
     const metadata = fixture('usfs-roads');
-    const info = metadata.drawingInfo.renderer.uniqueValueInfos.find((candidate: any) => candidate.value === '<Null>');
+    const info = metadata.drawingInfo.renderer.uniqueValueInfos.find((candidate) => candidate.value === '<Null>');
     assert.ok(info);
 
     const style = build(metadata);
@@ -546,7 +641,7 @@ test('StyleJSON - unique values across two fields', () => {
     const style = build(metadata);
 
     // Renderer field names are resolved to the casing used by the layer's fields
-    assert.ok(metadata.fields.some((field: any) => field.name === 'ftype'));
+    assert.ok(metadata.fields.some((field) => field.name === 'ftype'));
 
     for (const info of renderer.uniqueValueInfos) {
         const [ftype, fcode] = info.value.split(',').map(Number);
@@ -566,8 +661,8 @@ test('StyleJSON - unique values from uniqueValueGroups when uniqueValueInfos is 
     const metadata = fixture('nhd-flowline');
     const expected = build(metadata).layers;
 
-    assert.ok(metadata.drawingInfo.renderer.uniqueValueGroups.length);
-    delete metadata.drawingInfo.renderer.uniqueValueInfos;
+    assert.ok(metadata.drawingInfo.renderer.uniqueValueGroups.length > 0);
+    Reflect.deleteProperty(metadata.drawingInfo.renderer, 'uniqueValueInfos');
 
     assert.deepEqual(build(metadata).layers, expected);
 });
@@ -575,19 +670,17 @@ test('StyleJSON - unique values from uniqueValueGroups when uniqueValueInfos is 
 test('StyleJSON - unique values that mix numeric and text values, decimals and duplicates', () => {
     // Values are always serialised as strings regardless of the field type
     // Ref: https://developers.arcgis.com/rest/services-reference/enterprise/renderer-objects/#unique-value-renderer
-    const fill = (color: number[]): unknown => ({ type: 'esriSFS', style: 'esriSFSSolid', color });
-
     const style = build({
         drawingInfo: {
             renderer: {
                 type: 'uniqueValue',
                 field1: 'k',
-                defaultSymbol: fill([9, 9, 9, 255]),
+                defaultSymbol: fillSymbol([9, 9, 9, 255]),
                 uniqueValueInfos: [
-                    { value: '1', symbol: fill([1, 0, 0, 255]) },
-                    { value: 'A', symbol: fill([2, 0, 0, 255]) },
-                    { value: '1.5', symbol: fill([3, 0, 0, 255]) },
-                    { value: 'A', symbol: fill([4, 0, 0, 255]) },
+                    { value: '1', symbol: fillSymbol([1, 0, 0, 255]) },
+                    { value: 'A', symbol: fillSymbol([2, 0, 0, 255]) },
+                    { value: '1.5', symbol: fillSymbol([3, 0, 0, 255]) },
+                    { value: 'A', symbol: fillSymbol([4, 0, 0, 255]) },
                 ],
             },
         },
@@ -646,21 +739,20 @@ test('StyleJSON - class breaks select the class whose range contains the value',
     const metadata = fixture('census-block-points');
     const renderer = metadata.drawingInfo.renderer;
     assert.equal(renderer.minValue, 0);
-    assert.deepEqual(renderer.classBreakInfos.map((info: any) => info.classMaxValue), [61, 264, 759, 1900, 9409]);
+    assert.deepEqual(renderer.classBreakInfos.map((info) => info.classMaxValue), [61, 264, 759, 1900, 9409]);
 
     const style = build(metadata);
     const radius = (POP2000: unknown): unknown => evaluate(style, 'esri-layer', 'circle-radius', { POP2000 });
-    const px = (pt: number): number => Math.round(pt / 2 * 4 / 3 * 100) / 100;
 
     // Sizes are 4, 7.5, 11, 14.5 and 18pt; a class includes its upper bound
-    assert.equal(radius(0), px(4));
-    assert.equal(radius(61), px(4));
-    assert.equal(radius(61.5), px(7.5));
-    assert.equal(radius(264), px(7.5));
-    assert.equal(radius(265), px(11));
-    assert.equal(radius(1900), px(14.5));
-    assert.equal(radius(1901), px(18));
-    assert.equal(radius(9409), px(18));
+    assert.equal(radius(0), radiusPx(4));
+    assert.equal(radius(61), radiusPx(4));
+    assert.equal(radius(61.5), radiusPx(7.5));
+    assert.equal(radius(264), radiusPx(7.5));
+    assert.equal(radius(265), radiusPx(11));
+    assert.equal(radius(1900), radiusPx(14.5));
+    assert.equal(radius(1901), radiusPx(18));
+    assert.equal(radius(9409), radiusPx(18));
 });
 
 test('StyleJSON - class breaks without a default symbol hide out of range and null values', () => {
@@ -704,19 +796,17 @@ test('StyleJSON - class breaks with picture markers', () => {
 test('StyleJSON - class breaks with a default symbol and unsorted classes', () => {
     // "classMaxValue ... the minimum value is the previous class's max or minValue"
     // Ref: https://developers.arcgis.com/rest/services-reference/enterprise/renderer-objects/#class-breaks-renderer
-    const fill = (color: number[]): unknown => ({ type: 'esriSFS', style: 'esriSFSSolid', color });
-
     const style = build({
         drawingInfo: {
             renderer: {
                 type: 'classBreaks',
                 field: 'v',
                 minValue: 0,
-                defaultSymbol: fill([9, 9, 9, 255]),
+                defaultSymbol: fillSymbol([9, 9, 9, 255]),
                 classBreakInfos: [
-                    { classMaxValue: 30, symbol: fill([0, 0, 255, 255]) },
-                    { classMaxValue: 10, symbol: fill([255, 0, 0, 255]) },
-                    { classMaxValue: 20, symbol: fill([0, 255, 0, 255]) },
+                    { classMaxValue: 30, symbol: fillSymbol([0, 0, 255, 255]) },
+                    { classMaxValue: 10, symbol: fillSymbol([255, 0, 0, 255]) },
+                    { classMaxValue: 20, symbol: fillSymbol([0, 255, 0, 255]) },
                 ],
             },
         },
@@ -738,16 +828,14 @@ test('StyleJSON - class breaks with a default symbol and unsorted classes', () =
 
 test('StyleJSON - class breaks with explicit classMinValue gaps', () => {
     // Ref: https://developers.arcgis.com/rest/services-reference/enterprise/renderer-objects/#class-breaks-renderer
-    const line = (color: number[]): unknown => ({ type: 'esriSLS', style: 'esriSLSSolid', color, width: 1 });
-
     const style = build({
         drawingInfo: {
             renderer: {
                 type: 'classBreaks',
                 field: 'v',
                 classBreakInfos: [
-                    { classMinValue: 0, classMaxValue: 10, symbol: line([255, 0, 0, 255]) },
-                    { classMinValue: 20, classMaxValue: 30, symbol: line([0, 0, 255, 255]) },
+                    { classMinValue: 0, classMaxValue: 10, symbol: lineSymbol([255, 0, 0, 255]) },
+                    { classMinValue: 20, classMaxValue: 30, symbol: lineSymbol([0, 0, 255, 255]) },
                 ],
             },
         },
@@ -853,7 +941,8 @@ test('StyleJSON - sizeInfo scales picture markers with icon-size', () => {
     // https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/World_Cities/FeatureServer/0
     const metadata = fixture('world-cities');
     const renderer = metadata.drawingInfo.renderer;
-    const variable = renderer.visualVariables.find((candidate: any) => candidate.type === 'sizeInfo');
+    const variable = renderer.visualVariables.find((candidate) => candidate.type === 'sizeInfo');
+    assert.ok(variable);
     assert.equal(renderer.classBreakInfos[0].symbol.type, 'esriPMS');
 
     const style = build(metadata);
@@ -863,7 +952,7 @@ test('StyleJSON - sizeInfo scales picture markers with icon-size', () => {
     const size = (value: number): number => evaluate(style, 'esri-layer', 'icon-size', { [field]: value }) as number;
     const expected = (pt: number): number => pt * 4 / 3 / sprite.width;
 
-    if (variable.stops) {
+    if (Array.isArray(variable.stops)) {
         for (const stop of variable.stops) {
             assert.ok(Math.abs(size(stop.value) - expected(stop.size)) < 0.01);
         }
@@ -920,7 +1009,7 @@ test('StyleJSON - markers on polygons with size, transparency, normalisation and
     const renderer = metadata.drawingInfo.renderer;
     assert.equal(metadata.geometryType, 'esriGeometryPolygon');
     assert.equal(renderer.classBreakInfos[0].symbol.type, 'esriSMS');
-    assert.deepEqual(renderer.visualVariables.map((v: any) => v.type), ['colorInfo', 'transparencyInfo', 'sizeInfo']);
+    assert.deepEqual(renderer.visualVariables.map((v) => v.type), ['colorInfo', 'transparencyInfo', 'sizeInfo']);
 
     const style = build(metadata);
 
@@ -987,8 +1076,8 @@ test('StyleJSON - legacy rotationExpression', () => {
 test('StyleJSON - visual variables driven by Arcade are reported and ignored', () => {
     // https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/NOAA_METAR_current_wind_speed_direction_v1/FeatureServer/0
     const metadata = fixture('metar-stations');
-    const variable = metadata.drawingInfo.renderer.visualVariables.find((v: any) => v.type === 'rotationInfo');
-    assert.equal(typeof variable.valueExpression, 'string');
+    const variable = metadata.drawingInfo.renderer.visualVariables.find((v) => v.type === 'rotationInfo');
+    assert.equal(typeof variable?.valueExpression, 'string');
 
     const style = build(metadata);
 
@@ -1161,16 +1250,14 @@ test('StyleJSON - label expression functions and literals', () => {
 test('StyleJSON - Arcade label expressions', () => {
     // "expression": "$feature[\"NAME\"]"
     // Ref: https://developers.arcgis.com/web-map-specification/objects/labelExpressionInfo/
-    const label = (expression: string): unknown => ({ labelExpressionInfo: { expression }, symbol: { type: 'esriTS' } });
-
     const style = build({
         drawingInfo: {
             labelingInfo: [
-                label('$feature["NAME"]'),
-                label('$feature.NAME + TextFormatting.NewLine + Upper($feature.TYPE)'),
-                label('Round($feature.POP, 0) + " people"'),
-                label('DefaultValue($feature.ALT, \'n/a\')'),
-                label('$feature.A + $feature.B'),
+                arcadeLabel('$feature["NAME"]'),
+                arcadeLabel('$feature.NAME + TextFormatting.NewLine + Upper($feature.TYPE)'),
+                arcadeLabel('Round($feature.POP, 0) + " people"'),
+                arcadeLabel('DefaultValue($feature.ALT, \'n/a\')'),
+                arcadeLabel('$feature.A + $feature.B'),
                 { labelExpressionInfo: { value: '{NAME} ({TYPE})' }, symbol: { type: 'esriTS' } },
             ],
         },
@@ -1204,7 +1291,7 @@ test('StyleJSON - multi-statement Arcade label is skipped with a warning', () =>
 test('StyleJSON - label where clauses become filters', () => {
     // https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Freeway_System/FeatureServer/2
     const metadata = fixture('usa-freeways-detail');
-    assert.deepEqual(metadata.drawingInfo.labelingInfo.map((info: any) => info.where), [
+    assert.deepEqual(metadata.drawingInfo.labelingInfo.map((info) => info.where), [
         '"CLASS" = \'I\'',
         '"CLASS" = \'U\'',
         '"CLASS" <> \'I\' AND "CLASS" <> \'U\' AND "CLASS" <> \'O\'',
@@ -1316,17 +1403,12 @@ test('StyleJSON - label and layer scale ranges become zoom ranges', () => {
 test('StyleJSON - scale to zoom conversion matches the ArcGIS tiling scheme', () => {
     // LODs of the ArcGIS Online web mercator tiling scheme
     // Ref: https://developers.arcgis.com/documentation/mapping-and-location-services/reference/zoom-levels-and-scale/
-    const zoom = (minScale: number): unknown => build(simple(
-        { type: 'esriSLS', style: 'esriSLSSolid', color: [0, 0, 0, 255], width: 1 },
-        { minScale },
-    )).layers[0].minzoom;
-
-    assert.equal(zoom(591657527.591555), undefined);
-    assert.equal(zoom(295828763.795777), undefined);
-    assert.equal(zoom(577790.554289), 9);
-    assert.equal(zoom(72223.819286), 12);
-    assert.equal(zoom(1128.497176), 18);
-    assert.equal(zoom(1), 24);
+    assert.equal(minzoomAt(591657527.591555), undefined);
+    assert.equal(minzoomAt(295828763.795777), undefined);
+    assert.equal(minzoomAt(577790.554289), 9);
+    assert.equal(minzoomAt(72223.819286), 12);
+    assert.equal(minzoomAt(1128.497176), 18);
+    assert.equal(minzoomAt(1), 24);
 });
 
 test('StyleJSON - labels are limited to the layer scale range', () => {
@@ -1346,14 +1428,14 @@ test('StyleJSON - labels are limited to the layer scale range', () => {
 
 test('StyleJSON - options', () => {
     // https://sampleserver6.arcgisonline.com/arcgis/rest/services/Wildfire/FeatureServer/2
-    const style = StyleJSON(fixture('wildfire-polygons'), {
+    const style = StyleJSON(fixture('wildfire-polygons') as unknown as EsriMetadata, {
         source: 'wildfire',
         sourceLayer: 'polygons',
         tiles: ['https://example.com/{z}/{x}/{y}.mvt'],
         fontstack: (font) => [font.weight === 'bold' ? 'Open Sans Bold' : 'Open Sans Regular'],
     });
 
-    assert.deepEqual(validateStyleMin(style as any), []);
+    assert.deepEqual(validateStyleMin(style as unknown as StyleSpecification), []);
     assert.deepEqual(style.sources, { wildfire: { type: 'vector', tiles: ['https://example.com/{z}/{x}/{y}.mvt'] } });
     assert.equal(style.glyphs, undefined);
 

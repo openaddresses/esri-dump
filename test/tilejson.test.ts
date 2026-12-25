@@ -5,6 +5,8 @@ import proj4 from 'proj4';
 import EsriDump from '../index.js';
 import TileJSON from '../lib/tilejson.js';
 import Server from './server.js';
+import type { Stop } from './server.js';
+import type { EsriMetadata } from '../lib/types.js';
 
 function approx(actual: number, expected: number, delta: number, message: string) {
     assert.ok(Math.abs(actual - expected) <= delta, `${message}: expected ${expected}, got ${actual}`);
@@ -62,19 +64,19 @@ test('TileJSON builds a vector document from vector metadata', () => {
         }
     }]);
 
-    approx(doc.bounds![0], expectedBounds[0], 0.000001, 'min lon');
-    approx(doc.bounds![1], expectedBounds[1], 0.000001, 'min lat');
-    approx(doc.bounds![2], expectedBounds[2], 0.000001, 'max lon');
-    approx(doc.bounds![3], expectedBounds[3], 0.000001, 'max lat');
-    approx(doc.center![0], (expectedBounds[0] + expectedBounds[2]) / 2, 0.000001, 'center lon');
-    approx(doc.center![1], (expectedBounds[1] + expectedBounds[3]) / 2, 0.000001, 'center lat');
-    assert.equal(doc.center!.length, 2, 'center omits zoom coordinate');
+    approx(doc.bounds[0], expectedBounds[0], 0.000001, 'min lon');
+    approx(doc.bounds[1], expectedBounds[1], 0.000001, 'min lat');
+    approx(doc.bounds[2], expectedBounds[2], 0.000001, 'max lon');
+    approx(doc.bounds[3], expectedBounds[3], 0.000001, 'max lat');
+    approx(doc.center[0], (expectedBounds[0] + expectedBounds[2]) / 2, 0.000001, 'center lon');
+    approx(doc.center[1], (expectedBounds[1] + expectedBounds[3]) / 2, 0.000001, 'center lat');
+    assert.equal(doc.center.length, 2, 'center omits zoom coordinate');
 });
 
 test('TileJSON builds a raster document from ImageServer metadata', () => {
     const metadata = JSON.parse(String(
         fs.readFileSync(new URL('./fixtures/ImageServer_json_Download.json', import.meta.url))
-    ));
+    )) as EsriMetadata;
 
     const doc = TileJSON(metadata, {
         resourceType: 'ImageServer'
@@ -122,26 +124,22 @@ test('TileJSON falls back from unsupported latestWkid to wkid definition', () =>
 });
 
 test('EsriDump exposes tilejson() for ImageServer endpoints', async () => {
-    await new Promise<void>((resolve, reject) => {
-        Server({
-            mode: 'download'
-        }, async (stop: (cb: () => void) => void) => {
-            try {
-                const esri = new EsriDump('http://localhost:3000/arcgis/rest/services/images/ImageServer');
-                const doc = await esri.tilejson();
-
-                assert.equal(doc.type, 'raster');
-                assert.equal(doc.name, 'image/images');
-                assert.ok(Array.isArray(doc.bounds), 'includes bounds');
-                assert.ok(Array.isArray(doc.center), 'includes center');
-                assert.equal(doc.center.length, 2, 'center omits zoom coordinate');
-
-                stop(resolve);
-            } catch (err) {
-                stop(() => {
-                    reject(err);
-                });
-            }
-        });
+    const stop = await new Promise<Stop>((resolve) => {
+        Server({ mode: 'download' }, resolve);
     });
+
+    try {
+        const esri = new EsriDump('http://localhost:3000/arcgis/rest/services/images/ImageServer');
+        const doc = await esri.tilejson();
+
+        assert.equal(doc.type, 'raster');
+        assert.equal(doc.name, 'image/images');
+        assert.ok(Array.isArray(doc.bounds), 'includes bounds');
+        assert.ok(Array.isArray(doc.center), 'includes center');
+        assert.equal(doc.center.length, 2, 'center omits zoom coordinate');
+    } finally {
+        await new Promise<void>((resolve) => {
+            stop(resolve);
+        });
+    }
 });

@@ -1,39 +1,24 @@
-import type {
-    GeoJSON,
-    FeatureCollection,
-    GeometryCollection,
-    Feature,
-    Polygon,
-    MultiPolygon
-} from 'geojson';
+import type { GeoJSON, Position } from 'geojson';
 
-export default function rewind(gj: GeoJSON | null, outer?: any) {
-    const type = gj && gj.type;
+export default function rewind<T extends GeoJSON | null>(gj: T, outer = false): T {
+    if (gj === null) return gj;
 
-    if (type === 'FeatureCollection') {
-        gj = gj as FeatureCollection;
-        for (let i = 0; i < gj.features.length; i++) rewind(gj.features[i], outer);
-
-    } else if (type === 'GeometryCollection') {
-        gj = gj as GeometryCollection;
-        for (let i = 0; i < gj.geometries.length; i++) rewind(gj.geometries[i], outer);
-
-    } else if (type === 'Feature') {
-        gj = gj as Feature;
+    if (gj.type === 'FeatureCollection') {
+        for (const feature of gj.features) rewind(feature, outer);
+    } else if (gj.type === 'GeometryCollection') {
+        for (const geometry of gj.geometries) rewind(geometry, outer);
+    } else if (gj.type === 'Feature') {
         rewind(gj.geometry, outer);
-
-    } else if (type === 'Polygon') {
-        gj = gj as Polygon;
+    } else if (gj.type === 'Polygon') {
         rewindRings(gj.coordinates, outer);
-    } else if (type === 'MultiPolygon') {
-        gj = gj as MultiPolygon;
-        for (let i = 0; i < gj.coordinates.length; i++) rewindRings(gj.coordinates[i], outer);
+    } else if (gj.type === 'MultiPolygon') {
+        for (const rings of gj.coordinates) rewindRings(rings, outer);
     }
 
     return gj;
 }
 
-function rewindRings(rings: Array<any>, outer: any) {
+function rewindRings(rings: Position[][], outer: boolean): void {
     if (rings.length === 0) return;
 
     rewindRing(rings[0], outer);
@@ -42,13 +27,15 @@ function rewindRings(rings: Array<any>, outer: any) {
     }
 }
 
-function rewindRing(ring: Array<any>, dir: any) {
-    let area = 0, err = 0;
-    for (let i = 0, len = ring.length, j = len - 1; i < len; j = i++) {
+function rewindRing(ring: Position[], dir: boolean): void {
+    let area = 0;
+    let err = 0;
+    let j = ring.length - 1;
+    for (let i = 0; i < ring.length; j = i++) {
         const k = (ring[i][0] - ring[j][0]) * (ring[j][1] + ring[i][1]);
-        const  m = area + k;
+        const m = area + k;
         err += Math.abs(area) >= Math.abs(k) ? area - m + k : k - m + area;
         area = m;
     }
-    if (area + err >= 0 !== !!dir) ring.reverse();
+    if (area + err >= 0 !== dir) ring.reverse();
 }

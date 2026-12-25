@@ -1,21 +1,8 @@
 import { readFileSync } from 'node:fs';
 import proj4 from 'proj4';
+import type { EsriExtent, EsriMetadata, EsriSpatialReference } from './types.js';
 
 export type TileJSONResourceType = 'FeatureServer' | 'MapServer' | 'ImageServer';
-
-interface SpatialReference {
-    wkid?: number;
-    latestWkid?: number;
-    wkt?: string;
-}
-
-interface Extent {
-    xmin: number;
-    ymin: number;
-    xmax: number;
-    ymax: number;
-    spatialReference?: SpatialReference;
-}
 
 interface TileJSONVectorLayer {
     id: string;
@@ -37,6 +24,7 @@ export interface TileJSONDocument {
     vector_layers?: TileJSONVectorLayer[];
 }
 
+// oxlint-disable-next-line typescript/no-unsafe-type-assertion
 const WKID = JSON.parse(
     readFileSync(new URL('./wkid.json', import.meta.url), 'utf8')
 ) as Record<string, string>;
@@ -81,7 +69,7 @@ function stripVerticalReference(wkt: string): string {
     return wkt;
 }
 
-function projectionDefinition(spatialReference?: SpatialReference): string {
+function projectionDefinition(spatialReference?: EsriSpatialReference): string {
     if (!spatialReference) return 'EPSG:4326';
     if (spatialReference.wkt) return stripVerticalReference(spatialReference.wkt);
 
@@ -101,14 +89,11 @@ function projectionDefinition(spatialReference?: SpatialReference): string {
     return 'EPSG:4326';
 }
 
-function extentFromMetadata(metadata: any): Extent | undefined {
-    if (metadata.fullExtent) return metadata.fullExtent as Extent;
-    if (metadata.extent) return metadata.extent as Extent;
-    if (metadata.initialExtent) return metadata.initialExtent as Extent;
-    return undefined;
+function extentFromMetadata(metadata: EsriMetadata): EsriExtent | undefined {
+    return metadata.fullExtent ?? metadata.extent ?? metadata.initialExtent ?? undefined;
 }
 
-function boundsFromExtent(extent?: Extent): [number, number, number, number] | undefined {
+function boundsFromExtent(extent?: EsriExtent): [number, number, number, number] | undefined {
     if (!extent) return undefined;
 
     if (
@@ -135,11 +120,12 @@ function boundsFromExtent(extent?: Extent): [number, number, number, number] | u
     ];
 }
 
-function zoomRange(metadata: any): { minzoom: number; maxzoom: number } {
-    if (metadata.tileInfo && Array.isArray(metadata.tileInfo.lods) && metadata.tileInfo.lods.length) {
+function zoomRange(metadata: EsriMetadata): { minzoom: number; maxzoom: number } {
+    const lods = metadata.tileInfo?.lods;
+    if (Array.isArray(lods) && lods.length > 0) {
         return {
-            minzoom: Number(metadata.tileInfo.lods[0].level),
-            maxzoom: Number(metadata.tileInfo.lods[metadata.tileInfo.lods.length - 1].level)
+            minzoom: lods[0].level,
+            maxzoom: Number(lods.at(-1)?.level)
         };
     }
 
@@ -153,14 +139,14 @@ function zoomRange(metadata: any): { minzoom: number; maxzoom: number } {
     return { minzoom: 0, maxzoom: 22 };
 }
 
-function vectorLayers(metadata: any): TileJSONVectorLayer[] | undefined {
+function vectorLayers(metadata: EsriMetadata): TileJSONVectorLayer[] | undefined {
     if (!Array.isArray(metadata.fields)) return undefined;
 
     const fields = Object.fromEntries(
         metadata.fields
-            .filter((field: any) => !['esriFieldTypeGeometry', 'esriFieldTypeBlob', 'esriFieldTypeRaster'].includes(String(field.type)))
-            .map((field: any) => {
-                return [String(field.name), FIELD_TYPES[String(field.type)] || 'string'] as const;
+            .filter((field) => !['esriFieldTypeGeometry', 'esriFieldTypeBlob', 'esriFieldTypeRaster'].includes(field.type))
+            .map((field) => {
+                return [field.name, FIELD_TYPES[field.type] || 'string'] as const;
             })
     );
 
@@ -170,7 +156,7 @@ function vectorLayers(metadata: any): TileJSONVectorLayer[] | undefined {
     }];
 }
 
-function sourceType(metadata: any, resourceType?: TileJSONResourceType): 'vector' | 'raster' {
+function sourceType(metadata: EsriMetadata, resourceType?: TileJSONResourceType): 'vector' | 'raster' {
     if (resourceType === 'ImageServer') return 'raster';
     if (metadata.geometryType) return 'vector';
     if (metadata.serviceDataType) return 'raster';
@@ -178,7 +164,7 @@ function sourceType(metadata: any, resourceType?: TileJSONResourceType): 'vector
 }
 
 export default function TileJSON(
-    metadata: any,
+    metadata: EsriMetadata,
     opts: {
         resourceType?: TileJSONResourceType;
     } = {}
@@ -188,7 +174,7 @@ export default function TileJSON(
     const type = sourceType(metadata, opts.resourceType);
     const name = metadata.name || metadata.mapName || metadata.documentInfo?.Title;
     const description = metadata.description || metadata.serviceDescription || '';
-    const attribution = metadata.copyrightText || undefined;
+    const attribution = metadata.copyrightText;
 
     const doc: TileJSONDocument = {
         tilejson: '3.0.0',
@@ -199,9 +185,9 @@ export default function TileJSON(
         maxzoom
     };
 
-    if (name) doc.name = String(name);
-    if (description) doc.description = String(description);
-    if (attribution) doc.attribution = String(attribution);
+    if (name) doc.name = name;
+    if (description) doc.description = description;
+    if (attribution) doc.attribution = attribution;
 
     if (bounds) {
         doc.bounds = bounds;

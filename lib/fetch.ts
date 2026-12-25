@@ -1,6 +1,5 @@
 import type { EsriDumpConfig } from '../index.js';
 
-// TODO: Remove this once TypeScript has fetch definitions for core node
 export interface FetchRequest {
     method?: string;
     headers?: {
@@ -12,28 +11,27 @@ export default async function Fetch(
     config: EsriDumpConfig,
     url: URL,
     opts: FetchRequest = {}
-): Promise<any> {
+): Promise<Response> {
     url = new URL(url);
-
-    if (!config.headers) config.headers = {};
-    if (!config.params) config.params = {};
 
     for (const param in config.params) url.searchParams.append(param, config.params[param]);
 
     url.searchParams.append('f', 'json');
 
-    if (!opts.headers) opts.headers = {};
-    Object.assign(opts.headers, config.headers);
-
-    const headers: HeadersInit = new Headers();
+    const headers = new Headers();
     headers.set('Accept-Encoding', 'gzip');
 
-    for (const header in opts.headers) {
-        headers.set(header, opts.headers[header]);
+    for (const [header, value] of Object.entries({ ...opts.headers, ...config.headers })) {
+        headers.set(header, value);
     }
 
-    return await fetch(url, {
+    return (config.fetch ?? fetch)(url, {
         ...opts,
         headers
     });
+}
+
+export async function json<T>(res: Response): Promise<T> {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    return await res.json() as T;
 }

@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import type { GeoJSON } from 'geojson';
 
 const base = new URL(path.parse(import.meta.url).dir).pathname;
 
-function f(_: string) {
-    return JSON.parse(fs.readFileSync(_, 'utf8'));
+function f(name: string): GeoJSON {
+    return JSON.parse(fs.readFileSync(name, 'utf8')) as GeoJSON;
 }
 
 function fixture(name: string, title: string) {

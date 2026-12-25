@@ -1,7 +1,6 @@
 import EsriDump from '../index.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-// @ts-expect-error No Type Defs
 import geojsonhint from 'geojsonhint';
 import type { Feature } from 'geojson';
 
@@ -21,7 +20,7 @@ test('FeatureServer with points geometry', async () => {
             assert.equal(type, 'FeatureServer', 'recognizes FeatureServer');
         });
 
-        esri.on('feature', (feature) => {
+        esri.on('feature', (feature: Feature) => {
             data.features.push(feature);
         });
 
@@ -34,7 +33,7 @@ test('FeatureServer with points geometry', async () => {
             resolve();
         });
 
-        esri.fetch();
+        esri.fetch().catch(reject);
     });
 });
 
@@ -54,7 +53,7 @@ test('FeatureServer with polygon geometry', async () => {
             assert.equal(type, 'FeatureServer', 'recognizes FeatureServer');
         });
 
-        esri.on('feature', (feature) => {
+        esri.on('feature', (feature: Feature) => {
             data.features.push(feature);
         });
 
@@ -67,6 +66,6 @@ test('FeatureServer with polygon geometry', async () => {
             resolve();
         });
 
-        esri.fetch();
+        esri.fetch().catch(reject);
     });
 });

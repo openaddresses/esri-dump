@@ -1,16 +1,20 @@
 import EventEmitter from 'node:events';
-import Fetch from './fetch.js';
+import type { JSONSchema6 } from 'json-schema';
+import Fetch, { json } from './fetch.js';
 import type { EsriDumpConfig } from '../index.js';
 import Schema from './schema.js';
+import type { EsriMetadata, EsriServiceRef } from './types.js';
 
 export interface DiscoveryDocument {
     version?: string,
     collections: object[]
 }
 
+export type DiscoveryLayer = EsriMetadata & { schema: JSONSchema6 };
+
 interface InternalService {
     name: string;
-    service: string;
+    type: string;
     url: URL;
 }
 
@@ -31,11 +35,15 @@ export default class Discovery extends EventEmitter {
 
     }
 
-    async fetch(config: EsriDumpConfig): Promise<any> {
+    async fetch(config: EsriDumpConfig): Promise<DiscoveryDocument> {
         if (process.env.DEBUG) console.error(String(this.baseUrl));
-        let base = await Fetch(config, this.baseUrl);
-        if (!base.ok) return this.emit('error', await base.text());
-        base = await base.json();
+        const res = await Fetch(config, this.baseUrl);
+        if (!res.ok) {
+            this.emit('error', await res.text());
+            return this.document;
+        }
+
+        const base = await json<EsriMetadata>(res);
 
         this.document.version = String(base.version);
 
@@ -46,94 +54,72 @@ export default class Discovery extends EventEmitter {
         return this.document;
     }
 
-    async #request(config: EsriDumpConfig, base: any)  {
-        const services: InternalService[] = base.services.map((service: any) => {
-            const url = new URL(this.baseUrl);
-            url.pathname = url.pathname + '/' + service.name + '/' + service.type;
-            return {
-                url,
-                name: String(service.name),
-                type: String(service.type),
-            };
-        });
+    async #request(config: EsriDumpConfig, base: EsriMetadata): Promise<void> {
+        const services = (base.services ?? []).map((service) => this.#service(service));
 
-        services.push(...(await this.#folders(config, base.folders)));
+        services.push(...(await this.#folders(config, base.folders ?? [])));
 
         for (const service_meta of services) {
-            const service = await this.#service(config, service_meta);
+            const service = await this.#metadata(config, service_meta.url);
             this.emit('service', service);
 
-            if (!service.layers) service.layers = [];
+            service.layers ??= [];
             for (const layer_meta of service.layers) {
                 const url = new URL(service_meta.url)
-                url.pathname = url.pathname + '/' + layer_meta.id;
+                url.pathname = `${url.pathname}/${layer_meta.id}`;
 
-                const layer = await this.#layer(config, url);
-                layer.schema = Schema(layer);
+                const metadata = await this.#metadata(config, url);
+                const layer: DiscoveryLayer = { ...metadata, schema: Schema(metadata) };
                 this.emit('layer', layer);
             }
         }
     }
 
-    async #layer(config: EsriDumpConfig, layer_url: URL): Promise<any> {
-        if (process.env.DEBUG) console.error(String(layer_url));
+    #service(service: EsriServiceRef): InternalService {
+        const url = new URL(this.baseUrl);
+        url.pathname = `${url.pathname}/${service.name}/${service.type}`;
 
-        const req = await Fetch(config, layer_url);
-        if (!req.ok) {
-            this.emit('error', await req.text());
-        }
-
-        const service = await req.json();
-
-        return service;
+        return {
+            url,
+            name: service.name,
+            type: service.type,
+        };
     }
 
-    async #service(config: EsriDumpConfig, service_meta: InternalService): Promise<any> {
-        const url = new URL(service_meta.url);
+    async #metadata(config: EsriDumpConfig, url: URL): Promise<EsriMetadata> {
         if (process.env.DEBUG) console.error(String(url));
 
-        const req = await Fetch(config, url);
-        if (!req.ok) {
-            this.emit('error', await req.text());
+        const res = await Fetch(config, url);
+        if (!res.ok) {
+            this.emit('error', await res.text());
         }
 
-        const service = await req.json();
-
-        return service;
+        return json<EsriMetadata>(res);
     }
 
-    async #folders(config: EsriDumpConfig, folders: string[]): Promise<any> {
-        const services: any[] = [];
+    async #folders(config: EsriDumpConfig, folders: string[]): Promise<InternalService[]> {
+        const services: InternalService[] = [];
 
         for (const folder of folders) {
             const url = new URL(this.baseUrl);
-            url.pathname = url.pathname + '/' + folder;
+            url.pathname = `${url.pathname}/${folder}`;
             if (process.env.DEBUG) console.error(String(url));
 
-            let req = await Fetch(config, url);
-            if (!req.ok) {
-                this.emit('error', await req.text());
+            const res = await Fetch(config, url);
+            if (!res.ok) {
+                this.emit('error', await res.text());
                 return services;
             }
 
-            req = await req.json();
+            const body = await json<EsriMetadata>(res);
 
-            if (req.folders && Array.isArray(req.folders) && req.folders.length) {
-                services.push(...await this.#folders(config, req.folders));
+            if (Array.isArray(body.folders) && body.folders.length > 0) {
+                services.push(...await this.#folders(config, body.folders));
             }
 
-            services.push(...req.services.map((service: any) => {
-                const url = new URL(this.baseUrl);
-                url.pathname = url.pathname + '/' + service.name + '/' + service.type;
-                return {
-                    url,
-                    name: service.name,
-                    type: service.type,
-                };
-            }));
+            services.push(...(body.services ?? []).map((service) => this.#service(service)));
         }
 
         return services;
     }
 }
-

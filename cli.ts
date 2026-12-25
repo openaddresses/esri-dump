@@ -3,12 +3,15 @@
 import { parseArgs } from 'node:util';
 import EsriDump, { EsriDumpConfigApproach } from './index.js';
 
+const APPROACHES = new Map<string, EsriDumpConfigApproach>(
+    Object.values(EsriDumpConfigApproach).map((approach) => [approach, approach])
+);
+
 function parseApproach(value?: string): EsriDumpConfigApproach | undefined {
     if (!value) return undefined;
 
-    if (Object.values(EsriDumpConfigApproach).includes(value as EsriDumpConfigApproach)) {
-        return value as EsriDumpConfigApproach;
-    }
+    const approach = APPROACHES.get(value);
+    if (approach !== undefined) return approach;
 
     throw new Error(`Unknown approach: ${value}`);
 }
@@ -67,8 +70,8 @@ if (!url) throw new Error('url required');
 
 const headers: Record<string, string> = {};
 for (const header of argv.values.header) {
-        const parsed = header.split('=');
-        headers[parsed[0]] = parsed.slice(1, parsed.length).join('=');
+    const parsed = header.split('=');
+    headers[parsed[0]] = parsed.slice(1).join('=');
 }
 
 

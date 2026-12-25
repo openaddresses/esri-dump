@@ -9,6 +9,7 @@ import {
 import type { Expr } from './stylejson-expression.js';
 import { hatchSprite, isHatch, markerSprite, spriteHash } from './stylejson-sprite.js';
 import type { MarkerShape, SpriteImage, SpriteStroke } from './stylejson-sprite.js';
+import type { EsriMetadata } from './types.js';
 
 export type { SpriteImage } from './stylejson-sprite.js';
 
@@ -179,7 +180,7 @@ export interface EsriSimpleRenderer extends EsriRendererBase {
 
 export interface EsriUniqueValueInfo {
     symbol?: EsriSymbol | null;
-    value: string;
+    value: string | number;
     label?: string;
     description?: string;
 }
@@ -303,6 +304,10 @@ function round(n: number, places = 3): number {
     return Math.round(n * factor) / factor;
 }
 
+function present(value: unknown): boolean {
+    return typeof value === 'object' && value !== null;
+}
+
 function ptToPx(pt: number): number {
     return round(pt * 4 / 3, 2);
 }
@@ -313,7 +318,8 @@ function visible(color?: EsriColor | null): color is EsriColor {
 
 function rgba(color?: EsriColor | null): string {
     if (!Array.isArray(color) || color.length < 3) return TRANSPARENT;
-    const [r, g, b, a = 255] = color;
+    const [r, g, b] = color;
+    const a = color.length > 3 ? color[3] : 255;
     return `rgba(${r},${g},${b},${round(a / 255)})`;
 }
 
@@ -361,7 +367,7 @@ class Context {
     warnings: string[] = [];
     fields = new Map<string, string>();
 
-    constructor(metadata: any, opts: StyleJSONOptions) {
+    constructor(metadata: EsriMetadata | null | undefined, opts: StyleJSONOptions) {
         this.opts = opts;
         this.source = opts.source || 'esri';
         this.sourceLayer = opts.sourceLayer || 'out';
@@ -382,7 +388,7 @@ class Context {
 
     field = (name: string): string => {
         return this.fields.get(name.toLowerCase())
-            ?? this.fields.get(name.split('.').pop()!.toLowerCase())
+            ?? this.fields.get(name.slice(name.lastIndexOf('.') + 1).toLowerCase())
             ?? name;
     };
 
@@ -501,17 +507,21 @@ function linePart(line: EsriOutline | EsriSimpleLineSymbol | null | undefined, o
 
 function offset(symbol: { xoffset?: number; yoffset?: number }): [number, number] {
     // ESRI offsets are positive up, MapLibre offsets are positive down
-    return [ptToPx(symbol.xoffset || 0), -ptToPx(symbol.yoffset || 0) || 0];
+    return [ptToPx(symbol.xoffset ?? 0), -ptToPx(symbol.yoffset ?? 0) || 0];
 }
 
 function rotation(symbol: { angle?: number }): number {
     // ESRI angles are counter-clockwise, MapLibre rotation is clockwise
-    return -(symbol.angle || 0) || 0;
+    return -(symbol.angle ?? 0) || 0;
+}
+
+function scaleFactor(value?: number): number {
+    return typeof value === 'number' && value !== 0 ? value : 1;
 }
 
 function pictureSprite(ctx: Context, symbol: EsriPictureMarkerSymbol | EsriPictureFillSymbol): SpriteImage | undefined {
     const scale = symbol.type === 'esriPFS'
-        ? [symbol.xscale || 1, symbol.yscale || 1]
+        ? [scaleFactor(symbol.xscale), scaleFactor(symbol.yscale)]
         : [1, 1];
 
     const image: SpriteImage = {
@@ -565,7 +575,7 @@ function markerParts(ctx: Context, symbol: EsriSimpleMarkerSymbol): Part[] {
     }
 
     const stroke: SpriteStroke | undefined = outline
-        ? { color: symbol.outline!.color, width: outline.width }
+        ? { color: symbol.outline?.color, width: outline.width }
         : undefined;
 
     const image = markerSprite(shape, size, symbol.color, stroke);
@@ -631,6 +641,9 @@ function symbolParts(ctx: Context, symbol: EsriSymbol | null | undefined): Part[
             if (outline) parts.push(outline);
             return parts;
         }
+        case 'esriTS':
+            ctx.warn(`Unsupported symbol type ${symbol.type}`);
+            return [];
         default:
             ctx.warn(`Unsupported symbol type ${String((symbol as { type?: unknown }).type)}`);
             return [];
@@ -688,7 +701,7 @@ function numericValue(
         return { value: ['log10', get], guard: ['all', isNumber(get), ['>', get, 0]] };
     }
 
-    if (normalizationType === 'esriNormalizeByPercentOfTotal' && normalizationTotal) {
+    if (normalizationType === 'esriNormalizeByPercentOfTotal' && typeof normalizationTotal === 'number' && normalizationTotal !== 0) {
         return { value: ['*', ['/', get, normalizationTotal], 100], guard: isNumber(get) };
     }
 
@@ -696,14 +709,14 @@ function numericValue(
 }
 
 function uniqueValueInfos(renderer: EsriUniqueValueRenderer, delimiter: string): EsriUniqueValueInfo[] {
-    if (Array.isArray(renderer.uniqueValueInfos) && renderer.uniqueValueInfos.length) {
+    if (Array.isArray(renderer.uniqueValueInfos) && renderer.uniqueValueInfos.length > 0) {
         return renderer.uniqueValueInfos;
     }
 
     const infos: EsriUniqueValueInfo[] = [];
-    for (const group of renderer.uniqueValueGroups || []) {
-        for (const cls of group.classes || []) {
-            for (const values of cls.values || []) {
+    for (const group of renderer.uniqueValueGroups ?? []) {
+        for (const cls of group.classes ?? []) {
+            for (const values of cls.values ?? []) {
                 infos.push({ symbol: cls.symbol, value: values.join(delimiter) });
             }
         }
@@ -713,7 +726,7 @@ function uniqueValueInfos(renderer: EsriUniqueValueRenderer, delimiter: string):
 
 function uniqueValueClassifier(ctx: Context, renderer: EsriUniqueValueRenderer): Classifier {
     const delimiter = renderer.fieldDelimiter || ',';
-    const infos = uniqueValueInfos(renderer, delimiter).filter((info) => info && info.value !== undefined);
+    const infos = uniqueValueInfos(renderer, delimiter).filter((info) => present(info) && info.value !== undefined);
 
     let fields = [renderer.field1, renderer.field2, renderer.field3]
         .filter((field): field is string => typeof field === 'string' && field.length > 0);
@@ -734,11 +747,12 @@ function uniqueValueClassifier(ctx: Context, renderer: EsriUniqueValueRenderer):
     if (fields.length === 1) {
         key = ['to-string', ['get', ctx.field(fields[0])]];
     } else {
-        key = ['concat'];
+        const concat: Expr[] = ['concat'];
         fields.forEach((field, i) => {
-            if (i > 0) (key as Expr[]).push(delimiter);
-            (key as Expr[]).push(['get', ctx.field(field)]);
+            if (i > 0) concat.push(delimiter);
+            concat.push(['get', ctx.field(field)]);
         });
+        key = concat;
     }
 
     const seen = new Set<string>();
@@ -764,8 +778,9 @@ function uniqueValueClassifier(ctx: Context, renderer: EsriUniqueValueRenderer):
             classes.forEach((cls, i) => {
                 if (same(outputs[i], fallback)) return;
                 const id = JSON.stringify(outputs[i]);
-                if (!branches.has(id)) branches.set(id, { output: outputs[i], labels: [] });
-                branches.get(id)!.labels.push(cls.label);
+                const branch = branches.get(id) ?? { output: outputs[i], labels: [] };
+                branches.set(id, branch);
+                branch.labels.push(cls.label);
             });
 
             if (branches.size === 0) return fallback;
@@ -781,9 +796,9 @@ function uniqueValueClassifier(ctx: Context, renderer: EsriUniqueValueRenderer):
 }
 
 function classBreaksClassifier(ctx: Context, renderer: EsriClassBreaksRenderer): Classifier {
-    const infos = (renderer.classBreakInfos || [])
-        .filter((info) => info && typeof info.classMaxValue === 'number')
-        .sort((a, b) => a.classMaxValue - b.classMaxValue);
+    const infos = (renderer.classBreakInfos ?? [])
+        .filter((info) => present(info) && typeof info.classMaxValue === 'number')
+        .toSorted((a, b) => a.classMaxValue - b.classMaxValue);
 
     const field = renderer.field || arcadeField(renderer.valueExpression);
 
@@ -851,15 +866,15 @@ function classBreaksClassifier(ctx: Context, renderer: EsriClassBreaksRenderer):
 interface VisualVariables {
     color?: (base: Expr) => Expr;
     /** Size in pixels multiplied by `factor` */
-    size?: (base: Expr, factor: number) => Expr;
+    resize?: (base: Expr, factor: number) => Expr;
     opacity?: (base: number) => Expr;
     rotation?: (base: Expr) => Expr;
 }
 
-function interpolate(value: Expr, stops: Array<[number, Expr]>): Expr | undefined {
+function interpolate(value: Expr, stops: Array<[number, Expr]>): Expr[] | undefined {
     const sorted = stops
         .filter(([stop]) => typeof stop === 'number' && Number.isFinite(stop))
-        .sort((a, b) => a[0] - b[0])
+        .toSorted((a, b) => a[0] - b[0])
         .filter(([stop], i, all) => i === 0 || stop !== all[i - 1][0]);
 
     if (sorted.length === 0) return undefined;
@@ -878,8 +893,8 @@ function rotationVariable(ctx: Context, field: string, type?: string): (base: Ex
 function visualVariables(ctx: Context, renderer: EsriRendererBase): VisualVariables {
     const vars: VisualVariables = {};
 
-    for (const variable of renderer.visualVariables || []) {
-        if (!variable || typeof variable !== 'object') continue;
+    for (const variable of renderer.visualVariables ?? []) {
+        if (!present(variable)) continue;
 
         if (!variable.field) {
             ctx.warn(`Visual variable ${variable.type} is driven by an expression and was ignored`);
@@ -907,7 +922,7 @@ function visualVariables(ctx: Context, renderer: EsriRendererBase): VisualVariab
             }
 
             let sizes: Array<[number, number]>;
-            if (stops.length) {
+            if (stops.length > 0) {
                 sizes = stops.map((stop) => [stop.value, stop.size ?? 0]);
             } else if (
                 typeof variable.minSize === 'number' && typeof variable.maxSize === 'number'
@@ -922,7 +937,7 @@ function visualVariables(ctx: Context, renderer: EsriRendererBase): VisualVariab
                 continue;
             }
 
-            vars.size = (base, factor) => {
+            vars.resize = (base, factor) => {
                 const expr = interpolate(value, sizes.map(([stop, size]) => [stop, round(ptToPx(size) * factor, 4)]));
                 return expr ? ['case', guard, expr, base] : base;
             };
@@ -948,7 +963,7 @@ function renderLayers(ctx: Context, classifier: Classifier, prefix: string, vars
     const fallbackParts = symbolParts(ctx, classifier.fallback);
 
     const groups = [...new Set([...parts.flat(), ...fallbackParts].map((part) => part.group))]
-        .sort((a, b) => GROUP_ORDER.indexOf(groupKind(a)) - GROUP_ORDER.indexOf(groupKind(b)));
+        .toSorted((a, b) => GROUP_ORDER.indexOf(groupKind(a)) - GROUP_ORDER.indexOf(groupKind(b)));
 
     const primary = groups.filter((group) => groupKind(group) !== 'outline');
 
@@ -966,20 +981,22 @@ function renderLayers(ctx: Context, classifier: Classifier, prefix: string, vars
     for (const group of groups) {
         const members = parts.map((list) => list.find((part) => part.group === group));
         const fallback = fallbackParts.find((part) => part.group === group);
-        const first = members.find((member) => member !== undefined) ?? fallback!;
+        const first = members.find((member) => member !== undefined) ?? fallback;
+        if (!first) continue;
 
         const filter = classifier.pick(members.map((member) => member !== undefined), fallback !== undefined);
         if (filter === false) continue;
 
-        const prop = <P extends Part>(fn: (part: P) => Expr): Expr => classifier.pick(
-            members.map((member) => fn((member ?? first) as P)),
-            fn((fallback ?? first) as P),
-        );
+        const prop = <P extends Part>(like: P, fn: (part: P) => Expr): Expr => {
+            const matches = (part: Part | undefined): part is P => part?.kind === like.kind;
+            const select = (part: Part | undefined): P => matches(part) ? part : like;
+            return classifier.pick(members.map((member) => fn(select(member))), fn(select(fallback)));
+        };
 
         const base = ctx.base(layerId(group), filter);
 
         if (first.kind === 'fill') {
-            const color = prop<FillPart>((part) => part.color);
+            const color = prop(first, (part) => part.color);
             layers.push({
                 ...base,
                 type: 'fill',
@@ -993,31 +1010,31 @@ function renderLayers(ctx: Context, classifier: Classifier, prefix: string, vars
                 ...base,
                 type: 'fill',
                 paint: {
-                    'fill-pattern': prop<PatternPart>((part) => part.image),
+                    'fill-pattern': prop(first, (part) => part.image),
                     'fill-opacity': opacity(),
                 },
             });
         } else if (first.kind === 'line') {
-            const color = prop<LinePart>((part) => part.color);
-            const width = prop<LinePart>((part) => part.width);
+            const color = prop(first, (part) => part.color);
+            const width = prop(first, (part) => part.width);
             const paint: Record<string, unknown> = {
                 'line-color': vars.color && !first.outline ? vars.color(color) : color,
-                'line-width': vars.size && !first.outline ? vars.size(width, 1) : width,
+                'line-width': vars.resize && !first.outline ? vars.resize(width, 1) : width,
                 'line-opacity': opacity(),
             };
             if (first.dash) paint['line-dasharray'] = first.dash;
             layers.push({ ...base, type: 'line', paint });
         } else if (first.kind === 'circle') {
-            const color = prop<CirclePart>((part) => part.color);
-            const radius = prop<CirclePart>((part) => part.radius);
-            const translate = prop<CirclePart>((part) => ['literal', part.translate]);
+            const color = prop(first, (part) => part.color);
+            const radius = prop(first, (part) => part.radius);
+            const translate = prop(first, (part) => ['literal', part.translate]);
 
             const paint: Record<string, unknown> = {
                 'circle-color': vars.color ? vars.color(color) : color,
-                'circle-radius': vars.size ? vars.size(radius, 0.5) : radius,
+                'circle-radius': vars.resize ? vars.resize(radius, 0.5) : radius,
                 'circle-opacity': opacity(),
-                'circle-stroke-color': prop<CirclePart>((part) => part.strokeColor),
-                'circle-stroke-width': prop<CirclePart>((part) => part.strokeWidth),
+                'circle-stroke-color': prop(first, (part) => part.strokeColor),
+                'circle-stroke-width': prop(first, (part) => part.strokeWidth),
                 'circle-stroke-opacity': opacity(),
             };
 
@@ -1030,18 +1047,18 @@ function renderLayers(ctx: Context, classifier: Classifier, prefix: string, vars
             if (vars.color) ctx.warn('Visual variable colorInfo cannot be applied to image symbols');
 
             const layout: Record<string, unknown> = {
-                'icon-image': prop<IconPart>((part) => part.image),
+                'icon-image': prop(first, (part) => part.image),
                 'icon-allow-overlap': true,
             };
 
-            if (vars.size) {
-                const width = prop<IconPart>((part) => part.width);
+            if (vars.resize) {
+                const width = prop(first, (part) => part.width);
                 layout['icon-size'] = typeof width === 'number'
-                    ? vars.size(1, 1 / width)
-                    : ['/', vars.size(width, 1), width];
+                    ? vars.resize(1, 1 / width)
+                    : ['/', vars.resize(width, 1), width];
             }
 
-            const rotate = prop<IconPart>((part) => part.rotate);
+            const rotate = prop(first, (part) => part.rotate);
             if (vars.rotation) {
                 layout['icon-rotate'] = vars.rotation(rotate);
                 layout['icon-rotation-alignment'] = 'map';
@@ -1049,7 +1066,7 @@ function renderLayers(ctx: Context, classifier: Classifier, prefix: string, vars
                 layout['icon-rotate'] = rotate;
             }
 
-            const iconOffset = prop<IconPart>((part) => ['literal', part.offset]);
+            const iconOffset = prop(first, (part) => ['literal', part.offset]);
             if (!same(iconOffset, ['literal', [0, 0]])) layout['icon-offset'] = iconOffset;
 
             const iconOpacity = opacity();
@@ -1073,7 +1090,7 @@ function heatmapLayers(ctx: Context, renderer: EsriHeatmapRenderer): MapLibreLay
 
     const color = interpolate(
         ['heatmap-density'],
-        (renderer.colorStops || []).map((stop) => [stop.ratio, rgba(stop.color)]),
+        (renderer.colorStops ?? []).map((stop) => [stop.ratio, rgba(stop.color)]),
     );
     if (color) paint['heatmap-color'] = color;
 
@@ -1087,7 +1104,7 @@ function heatmapLayers(ctx: Context, renderer: EsriHeatmapRenderer): MapLibreLay
 }
 
 function rendererLayers(ctx: Context, renderer: EsriRenderer): MapLibreLayer[] {
-    if (!renderer || typeof renderer !== 'object') return [];
+    if (!present(renderer)) return [];
 
     let classifier: Classifier;
 
@@ -1125,7 +1142,7 @@ function rendererLayers(ctx: Context, renderer: EsriRenderer): MapLibreLayer[] {
 
 const EM = 0.5;
 
-const POINT_PLACEMENT: Record<string, { anchor: string; offset: [number, number] }> = {
+const POINT_PLACEMENT: Partial<Record<string, { anchor: string; offset: [number, number] }>> = {
     esriServerPointLabelPlacementAboveCenter: { anchor: 'bottom', offset: [0, -EM] },
     esriServerPointLabelPlacementAboveLeft: { anchor: 'bottom-right', offset: [-EM, -EM] },
     esriServerPointLabelPlacementAboveRight: { anchor: 'bottom-left', offset: [EM, -EM] },
@@ -1165,7 +1182,7 @@ function labelLayers(ctx: Context, labelingInfo: EsriLabelingInfo[]): MapLibreLa
     const layers: MapLibreLayer[] = [];
 
     labelingInfo.forEach((info, i) => {
-        if (!info || typeof info !== 'object') return;
+        if (!present(info)) return;
 
         const symbol: EsriTextSymbol = info.symbol ?? { type: 'esriTS' };
         const id = `esri-label-${i}`;
@@ -1184,11 +1201,11 @@ function labelLayers(ctx: Context, labelingInfo: EsriLabelingInfo[]): MapLibreLa
 
         if (filter === false) return;
 
-        const font = symbol.font || {};
+        const font = symbol.font ?? {};
 
         const layout: Record<string, unknown> = {
             'text-field': text,
-            'text-font': (ctx.opts.fontstack || defaultFontstack)(font),
+            'text-font': (ctx.opts.fontstack ?? defaultFontstack)(font),
             'text-size': ptToPx(typeof font.size === 'number' ? font.size : 10),
         };
 
@@ -1204,7 +1221,7 @@ function labelLayers(ctx: Context, labelingInfo: EsriLabelingInfo[]): MapLibreLa
             else if (placement.includes('Below')) layout['text-anchor'] = 'top';
         }
 
-        if (symbol.angle) layout['text-rotate'] = -symbol.angle;
+        if (typeof symbol.angle === 'number' && symbol.angle !== 0) layout['text-rotate'] = -symbol.angle;
 
         if (symbol.horizontalAlignment === 'left' || symbol.horizontalAlignment === 'right') {
             layout['text-justify'] = symbol.horizontalAlignment;
@@ -1242,9 +1259,9 @@ function labelLayers(ctx: Context, labelingInfo: EsriLabelingInfo[]): MapLibreLa
 // Main Export
 // =====================================================================
 
-export default function StyleJSON(metadata: any, opts: StyleJSONOptions = {}): MapLibreStyle {
+export default function StyleJSON(metadata: EsriMetadata | null | undefined, opts: StyleJSONOptions = {}): MapLibreStyle {
     const ctx = new Context(metadata, opts);
-    const drawingInfo: EsriDrawingInfo | undefined = metadata?.drawingInfo;
+    const drawingInfo = metadata?.drawingInfo;
 
     const layers: MapLibreLayer[] = [];
 
@@ -1266,12 +1283,12 @@ export default function StyleJSON(metadata: any, opts: StyleJSONOptions = {}): M
     };
 
     const name = metadata?.name || metadata?.mapName || metadata?.documentInfo?.Title;
-    if (name) style.name = String(name);
+    if (name) style.name = name;
 
-    if (ctx.sprites.length || ctx.warnings.length) {
+    if (ctx.sprites.length > 0 || ctx.warnings.length > 0) {
         style.metadata = {};
-        if (ctx.sprites.length) style.metadata['esri:sprites'] = ctx.sprites;
-        if (ctx.warnings.length) style.metadata['esri:warnings'] = ctx.warnings;
+        if (ctx.sprites.length > 0) style.metadata['esri:sprites'] = ctx.sprites;
+        if (ctx.warnings.length > 0) style.metadata['esri:warnings'] = ctx.warnings;
     }
 
     return style;

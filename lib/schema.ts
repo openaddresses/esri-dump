@@ -1,4 +1,5 @@
 import type { JSONSchema6 } from 'json-schema';
+import type { EsriMetadata } from './types.js';
 
 // Ref: https://help.arcgis.com/en/sdk/10.0/java_ao_adf/api/arcgiswebservices/com/esri/arcgisws/EsriFieldType.html
 const Types: Map<string, JSONSchema6> = new Map([
@@ -17,7 +18,7 @@ const Types: Map<string, JSONSchema6> = new Map([
     ['esriFieldTypeXML', { type: 'string' }],
 ]);
 
-export default function FieldToSchema(metadata: any): JSONSchema6 {
+export default function FieldToSchema(metadata: EsriMetadata): JSONSchema6 {
     const properties: Record<string, JSONSchema6> = {};
     const doc: JSONSchema6 = {
         type: 'object',
@@ -26,20 +27,16 @@ export default function FieldToSchema(metadata: any): JSONSchema6 {
         properties
     };
 
-    if (!metadata.fields || !Array.isArray(metadata.fields)) {
+    if (!Array.isArray(metadata.fields)) {
         return doc;
     }
 
     for (const field of metadata.fields) {
-        const name = String(field.name);
-
         const type: JSONSchema6 = Types.get(field.type) ?? { type: 'string' };
 
-        const prop: JSONSchema6 = properties[name] = {
-            ...JSON.parse(JSON.stringify(type))
-        };
+        const prop: JSONSchema6 = properties[field.name] = { ...type };
 
-        if (!isNaN(field.length) && type.type === 'string') {
+        if (typeof field.length === 'number' && !Number.isNaN(field.length) && type.type === 'string') {
             prop.maxLength = field.length;
         }
     }

@@ -7,7 +7,8 @@
     "scripts": {
         "test": "tsx --test test/*.test.ts",
         "build": "tsc --build && cp lib/wkid.json dist/lib/wkid.json",
-        "lint": "eslint *.ts test/*.ts lib/*.ts"
+        "lint": "oxlint --type-aware --deny-warnings --report-unused-disable-directives",
+        "pretest": "npm run lint"
     },
     "repository": {
         "type": "git",
@@ -23,14 +24,14 @@
         "node": ">=24"
     },
     "devDependencies": {
-        "@eslint/js": "^10.0.1",
         "@maplibre/maplibre-gl-style-spec": "^27.0.0",
         "@types/geojson": "^7946.0.10",
-        "eslint": "^10.0.0",
+        "@types/node": "^26.6.12",
         "geojsonhint": "^2.0.0",
-        "tsx": "^4.20.6",
-        "typescript": "^6.0.0",
-        "typescript-eslint": "^8.0.0"
+        "oxlint": "^1.99.0",
+        "oxlint-tsgolint": "^7.1.2000",
+        "tsx": "^4.23.16",
+        "typescript": "^7.1.2"
     },
     "dependencies": {
         "@openaddresses/batch-error": "^2.2.0",
